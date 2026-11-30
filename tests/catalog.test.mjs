@@ -167,6 +167,39 @@ function timelineStops(html) {
     .filter(([, , , content]) => /<img\b/.test(content));
 }
 
+test('Each circular poster is one accessible action that opens its own film', async () => {
+  const page = new URL('../docs/linea-del-tiempo.html', import.meta.url);
+  const {app, location, clickControl} = await openPresentation('', page);
+  const map = app.innerHTML;
+  const stops = timelineStops(map);
+  assert.equal(stops.length, mcu.length);
+  assert.doesNotMatch(map, /<header class="bar"|class="mmap-(?:summary|station-note)"/,
+    'The map opens without the old site header or card summaries');
+  const menu = map.match(/<details\b[^>]*class="mmap-menu"[^>]*>/);
+  assert.ok(menu && !/\bopen\b/.test(menu[0]), 'Secondary navigation starts closed');
+  const css = await readFile(new URL('../src/mcu-map.css', import.meta.url), 'utf8');
+  assert.match(css, /\.mmap-poster\s*\{[^}]*border-radius\s*:\s*50%/, 'Poster crops are circular');
+  assert.match(css, /\.mmap-label\s*\{[^}]*visibility\s*:\s*hidden/, 'Titles start hidden');
+  for (const state of ['hover', 'focus-visible']) {
+    const selector = '\\.mmap-stop:' + state + '\\s+';
+    assert.match(css, new RegExp(selector + '\\.mmap-label\\s*\\{[^}]*visibility:\\s*visible'), state);
+    const scale = css.match(new RegExp(selector + '\\.mmap-poster\\s*\\{[^}]*scale\\(([\\d.]+)\\)'));
+    assert.ok(Number(scale?.[1]) > 1, 'Poster enlarges on ' + state);
+  }
+  for (const [index, [, attributes, id, content]] of stops.entries()) {
+    const title = escapeHtml(mcu[index].title);
+    assert.match(attributes, /\btype="button"/, id);
+    assert.doesNotMatch(attributes, /\bdisabled\b|tabindex="-1"/, id);
+    assert.ok(attributes.match(/\baria-label="([^"]+)"/)?.[1].includes(title), id + ': accessible name');
+    assert.ok(content.includes('<strong>' + title + '</strong>'), id + ': visible title when focused');
+    assert.ok(content.includes('class="mmap-poster"') && content.includes('data-map-poster="' + id + '"'), id);
+    clickControl({mapMovie:id}, 'data-map-movie');
+    assert.equal(location.hash, '#movie/' + id + '/1');
+    assert.ok(app.innerHTML.includes('>' + title + '</h1>'), id + ': matching slide');
+    clickControl({action:'timeline'}, 'data-action');
+  }
+});
+
 test('All six phases share one timeline with a distinct matching poster in each clickable stop', async () => {
   const { app } = await openPresentation();
   const html = app.innerHTML;

@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f6f3ec" />
-    <meta name="description" content="Recorre las fases del MCU en un mapa de franquicias y abre el resumen de cada película desde su punto en la línea del tiempo." />
-    <title>Marvel Atlas · Mapa del MCU</title>
+    <meta name="description" content="Recorre la cronología del MCU y abre el resumen de cada película desde su portada en la línea del tiempo." />
+    <title>Cronología del MCU | Marvel Atlas</title>
     
     <link rel="preconnect" href="https://image.tmdb.org" />
     <link rel="preconnect" href="https://upload.wikimedia.org" />
@@ -25,122 +25,255 @@
 .photo-status{align-self:center;text-align:center;padding:24px;color:#ede9e0;font-size:15px}.image-box>img{object-fit:contain;background:#201f1d}
 </style>
     <style>.mmap {
-  --map-rule:#cac4b9; --map-paper:#f6f3ec; --map-ink:#24211e; --map-red:#a8292b;
-  --map-secondary:#57554f; --cell:clamp(175px,16vw,229px);
-  --poster-width:clamp(139px,12.8vw,183px); --poster-height:clamp(208.5px,19.2vw,274.5px);
-  --wire-height:82px; width:min(91%,1570px); margin:auto; padding-bottom:40px;
-  color:var(--map-ink);
+  --axis: #ae3534;
+  --paper: var(--map-paper, #f6f3ec);
+  --graphite: #272521;
+  --muted-ink: #716b62;
+  --dot: 56px;
+  --cell: clamp(108px, 8.4vw, 140px);
+  --caption-width: 206px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--paper);
+  color: var(--graphite);
 }
-.mmap *, .mmap *::before, .mmap *::after {box-sizing:border-box}
-.mmap-intro {display:grid; grid-template-columns:minmax(0,1fr) minmax(270px,.69fr); align-items:end;
-  gap:5vw; padding:clamp(25px,3.4vw,55px) 0 clamp(20px,2.4vw,39px)}
-.mmap-kicker,.mmap-year {color:var(--map-red); font:700 12px/1.45 'DM Sans',Arial,sans-serif; text-transform:uppercase; letter-spacing:.095em}
-.mmap-kicker {margin:0 0 8px}
-.mmap-intro h1 {font:800 clamp(50px,6.1vw,102px)/.95 var(--display,Impact,sans-serif); letter-spacing:-.035em;
-  text-transform:uppercase; margin:0}
-.mmap-intro h1 em {color:var(--map-red); font:inherit}
-.mmap-summary {margin:0; color:var(--map-secondary); font-size:clamp(14px,1.04vw,18px); line-height:1.55; max-width:61ch}
-.mmap-toolbar {border-block:1px solid #756e64; display:flex; align-items:center; gap:18px; padding:10px 0}
-.mmap-jumps,.mmap-arrows {display:flex; align-items:center; gap:6px}
-.mmap .mmap-jumps button,.mmap .mmap-alternate,.mmap-more button {
-  font:600 13px/1.35 'DM Sans',Arial,sans-serif; padding:7px 13px; min-height:34px;
-  border:1px solid var(--map-rule); border-radius:4px; color:var(--map-ink); background:transparent;
+.mmap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: start;
+  padding: clamp(15px, 2.8vw, 38px) clamp(20px, 5vw, 96px) 0;
 }
-.mmap .mmap-jumps button:hover,.mmap .mmap-jumps button:focus-visible,.mmap .mmap-jumps button[aria-current="step"] {color:var(--map-paper); background:var(--map-ink); border-color:var(--map-ink)}
-.mmap .mmap-alternate {border:0; margin-left:auto; color:var(--map-red); text-decoration:underline; text-underline-offset:4px}
-.mmap-instructions {display:flex; gap:20px; align-items:center; justify-content:space-between; padding:18px 0 12px}
-.mmap-instructions h2 {font:600 clamp(23px,2vw,34px)/1.13 Georgia,serif; margin:0; letter-spacing:-.035em}
-.mmap-instructions p {font-size:13px; line-height:1.5; color:var(--map-secondary); margin:5px 0 0}
-.mmap-arrows button {width:42px; height:42px; display:grid; place-items:center; background:var(--map-ink); color:var(--map-paper); border-radius:50%; border:1px solid var(--map-ink)}
-.mmap-arrows button:disabled {opacity:.35; cursor:default; color:var(--map-ink); background:transparent}
-.mmap-arrows button:not(:disabled):hover {background:var(--map-red); border-color:var(--map-red)}
-.mmap-arrows svg {width:21px;height:21px}
-.mmap-rail {position:relative; overflow-x:auto; overflow-y:hidden; overscroll-behavior-inline:contain;
-  scrollbar-color:#8f8172 #e6e1d7; scrollbar-width:auto; margin:0;
-  border:1px solid var(--map-rule); border-radius:5px; background:#ede9df; isolation:isolate;}
-.mmap-rail:focus-visible {outline:3px solid var(--map-red);outline-offset:3px}
-.mmap-filmstrip {width:max-content; min-width:100%}
-.mmap-bands,.mmap-track {display:flex; position:relative; width:max-content; min-width:100%}
-.mmap-bands {background:#292825; color:var(--map-paper); border-bottom:1px solid #161514;}
-.mmap-band {width:calc(var(--cell) * var(--films)); flex:none; border-left:1px solid #7b756d; padding:0 1px; }
-.mmap-band:first-child {border-left:0}
-.mmap-band>span {position:sticky; left:0; display:inline-flex; align-items:baseline; gap:9px; padding:8px 14px; max-width:100%;
-  font:500 13px/1.4 'DM Sans',sans-serif; white-space:nowrap}
-.mmap-band b {text-transform:uppercase; letter-spacing:.085em; font-size:11px; color:#fff}
-.mmap-band small {color:#d5cfc6;font-size:12px}
-.mmap-story-caption {font-size:13px;font-weight:650;color:var(--map-secondary)}
-.mmap-story .mmap-bands {align-items:stretch}
-.mmap-story .mmap-band {display:flex;align-items:center}
-.mmap-story .mmap-band>span {white-space:normal;font-weight:650}
-.mmap-story .mmap-year {text-transform:none;letter-spacing:.015em}
-.mmap-track {padding-top:16px; padding-bottom:7px; isolation:isolate;}
-.mmap .mmap-stop {width:var(--cell); flex:0 0 var(--cell); position:relative; align-self:stretch; padding:0 10px 8px;
-  display:grid; justify-items:center; align-content:start; grid-template-rows:var(--poster-height) var(--wire-height) auto;
-  background:transparent; border:0; border-radius:3px; color:var(--map-ink); cursor:pointer; text-align:left;
-  scroll-margin-inline-start:0; -webkit-tap-highlight-color:transparent}
-.mmap .mmap-stop:focus-visible {outline:3px solid var(--map-red); outline-offset:-3px}
-.mmap-poster {grid-row:1; display:grid; place-items:center; min-width:0; width:var(--poster-width); height:var(--poster-height);
-  position:relative; isolation:isolate; overflow:hidden; border:1px solid #302e29; border-bottom:3px solid var(--cover-rule);
-  border-radius:3px; background:#34332f; box-shadow:0 4px 9px #261b111f; transform-origin:bottom center;
-  transition:transform .16s ease,box-shadow .16s ease}
-.mmap-poster img {position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; background:#34332f}
-.mmap-poster img[hidden]{display:none}
-.mmap-missing {color:#e3ded4; text-align:center; padding:14px; font-size:13px}
-.mmap-stop:hover .mmap-poster,.mmap-stop:focus-visible .mmap-poster {
-  transform:scale(1.015); box-shadow:0 5px 12px #241e163b;
+.mmap-head h1 {
+  margin: 0;
+  font: 500 clamp(16px, 1.35vw, 20px)/1.3 'DM Sans', Arial, sans-serif;
+  letter-spacing: -.035em;
 }
-.mmap-wires {position:absolute; top:calc(16px + var(--poster-height)); left:0; width:100%; height:var(--wire-height); pointer-events:none; z-index:1; overflow:visible}
-.mmap-label {grid-row:3; display:flex; flex-direction:column; align-items:flex-start; width:var(--poster-width); color:var(--map-ink);}
-.mmap-year {font-variant-numeric:tabular-nums; font-size:13px;letter-spacing:.07em}
-.mmap-label strong {margin-top:4px; font:700 clamp(17px,1.35vw,22px)/1.14 'DM Sans',Arial,sans-serif; letter-spacing:-.028em}
-.mmap-station-note {display:block; margin-top:6px; font-size:13px; line-height:1.38; color:var(--map-secondary);}
-.mmap-stop:hover .mmap-label strong,.mmap-stop:focus-visible .mmap-label strong {color:var(--map-red);text-decoration:underline;text-underline-offset:3px}
-.mmap-legend-box {margin:10px 0 18px;color:var(--map-secondary)}
-.mmap-legend-box summary,.mmap-phase-guide>summary {cursor:pointer;font-weight:650;padding:5px 2px}
-.mmap-legend-box summary{font-size:13px}
-.mmap-legend {list-style:none; margin:6px 0 0; padding:0;display:flex;flex-wrap:wrap;gap:7px 16px}
-.mmap-legend li {display:flex;align-items:center;gap:6px;font-size:13px}
-.mmap-legend i {width:22px;height:3px;border-radius:3px;background:var(--route)}
-.mmap-phase-guide,.mcu-crossings {border-top:1px solid var(--map-rule);padding:0 1px}
-.mmap-phase-guide>summary,.mcu-crossings>summary {font:550 22px/1.35 Georgia,serif;padding:12px 0}
-.mmap-phase-notes {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding:15px 0 25px}
-.mmap-phase-notes small {color:var(--map-red);font-size:12px;font-weight:700;}
-.mmap-phase-notes h3 {font:600 22px/1.2 Georgia,serif;margin:10px 0 6px}
-.mmap-phase-notes p {color:var(--map-secondary);font-size:14px;line-height:1.5;margin:0}
-.mcu-crossings summary {cursor:pointer}
-.mcu-crossings>summary small {font:500 12px/1.3 'DM Sans',Arial,sans-serif;color:var(--map-secondary);padding-left:9px}
-.mcu-crossing {border-top:1px solid var(--map-rule);padding:10px 9px}
-.mcu-crossing summary span {font-size:12px;color:var(--map-red)}
-.mcu-crossing summary strong {display:block;font:600 17px/1.45 'DM Sans',Arial,sans-serif;margin-top:4px}
-.mcu-crossing>p {max-width:78ch;line-height:1.65;font-size:15px}
-.mcu-crossing-films {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.mcu-crossing-films span {font-size:12px;color:var(--map-secondary);margin-right:5px}
-.mcu-crossing-films button {font-size:13px;border:1px solid var(--map-rule);border-radius:2px;padding:5px 9px;color:var(--map-ink)}
-.mcu-crossing-films button:hover,.mmap-more button {background:var(--map-ink);color:var(--map-paper)}
-.mmap-more {margin:4px 0 0; padding-top:20px; border-top:1px solid var(--map-rule); display:flex;align-items:center;flex-wrap:wrap;gap:14px}
-.mmap-more p {margin:0;font:500 18px/1.3 Georgia,serif}
-@media(max-width:760px) {
-  .mmap {width:92%;--cell:158px;--poster-width:129px;--poster-height:193.5px;--wire-height:66px}
-  .mmap-intro {display:block;padding:25px 0 17px}
-  .mmap-intro h1 {font-size:clamp(48px,10vw,74px)}
-  .mmap-summary {margin-top:11px;font-size:14px;line-height:1.5}
-  .mmap-kicker {font-size:11px}
-  .mmap-toolbar {display:flex;flex-wrap:wrap;gap:5px;padding:7px 0}
-  .mmap-jumps {gap:4px;flex-wrap:wrap}
-  .mmap .mmap-jumps button {padding:7px 9px;font-size:12px}
-  .mmap .mmap-alternate {padding:5px 1px;min-height:28px;margin-left:0;font-size:12px}
-  .mmap-story .mmap-alternate {margin-left:auto}
-  .mmap-instructions {align-items:flex-end;padding:13px 0 9px;gap:8px}
-  .mmap-instructions h2 {font-size:23px}
-  .mmap-instructions p {font-size:12px}
-  .mmap-arrows {gap:4px}
-  .mmap-arrows button {width:34px;height:34px}
-  .mmap-arrows svg {width:17px;height:17px}
-  .mmap-label strong {font-size:16px}
-  .mmap-station-note {font-size:12px}
-  .mmap-band>span {font-size:12px}
+.mmap-head h1 b { font-weight: 750; color: var(--axis); }
+.mmap svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+
+.mmap-stage {
+  align-self: center;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: clamp(2px, 1vw, 18px);
+  padding: 0 clamp(10px, 3vw, 58px) clamp(36px, 5vh, 72px);
 }
-@media(prefers-reduced-motion:reduce) {.mmap-poster {transition:none}}
+.mmap-arrow, .mmap-menu > summary {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted-ink);
+  cursor: pointer;
+}
+.mmap-arrow:disabled { opacity: .2; }
+.mmap-arrow:not(:disabled):hover, .mmap-menu > summary:hover, .mmap-menu[open] > summary {
+  color: var(--axis);
+  background: #ebe5da;
+}
+.mmap-rail {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+.mmap-rail::-webkit-scrollbar { display: none; }
+.mmap-rail:focus-visible { outline: 2px solid var(--axis); outline-offset: 2px; }
+.mmap-track {
+  position: relative;
+  isolation: isolate;
+  width: max-content;
+  min-width: 100%;
+  height: clamp(228px, 38vh, 328px);
+  display: flex;
+  align-items: center;
+}
+/* The axis and every station share the same centerline. */
+.mmap-track::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 4px;
+  transform: translateY(-50%);
+  background: var(--axis);
+}
+.mmap-station {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--cell);
+  width: var(--cell);
+  height: 100%;
+}
+.mmap-stop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--dot);
+  height: var(--dot);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--graphite);
+  background: none;
+  scroll-margin-inline: calc((var(--cell) - var(--dot)) / 2);
+  -webkit-tap-highlight-color: transparent;
+}
+.mmap-poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  background: #49433e;
+  box-shadow: 0 0 0 1px #61564a;
+  transition: transform .18s ease-out, box-shadow .18s ease-out;
+}
+.mmap-initial { color: white; font: 600 19px/1 'DM Sans', Arial, sans-serif; }
+.mmap-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.mmap-poster img[hidden] { display: none; }
+.mmap-label {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% + var(--label-shift, 0px));
+  bottom: calc(100% + 18px);
+  width: var(--caption-width);
+  max-width: calc(100vw - 88px);
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity .15s ease, transform .15s ease, visibility .15s;
+  pointer-events: none;
+  text-align: center;
+  text-wrap: balance;
+}
+.mmap-label strong { font: 650 18px/1.16 'DM Sans', Arial, sans-serif; letter-spacing: -.035em; }
+.mmap-station:first-of-type .mmap-stop { --label-shift: calc((var(--caption-width) - var(--cell)) / 2 + 2px); }
+.mmap-station:last-of-type .mmap-stop { --label-shift: calc((var(--cell) - var(--caption-width)) / 2 - 2px); }
+.mmap-stop:focus-visible { outline: 0; }
+.mmap-stop:focus-visible .mmap-poster {
+  transform: scale(1.34);
+  box-shadow: 0 0 0 2px var(--axis);
+}
+.mmap-stop:focus-visible .mmap-label { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+@media (hover: hover) {
+  .mmap-stop:hover .mmap-poster { transform: scale(1.34); box-shadow: 0 0 0 2px var(--axis); }
+  .mmap-stop:hover .mmap-label { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+}
+.mmap-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mmap-period {
+  position: absolute;
+  top: calc(50% + var(--dot) / 2 + 17px);
+  inset-inline: 2px;
+  text-align: center;
+  color: var(--muted-ink);
+  font: 500 12px/1.35 'DM Sans', Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+  pointer-events: none;
+}
+.mmap-period small { display: block; margin-top: 3px; font-size: 11px; font-weight: 650; color: var(--axis); }
+.mmap .mmap-wires { display: none; position: absolute; top: 50%; left: 0; width: 100%; height: 40px; pointer-events: none; }
+.mmap:has(.mmap-route-switch input:checked) .mmap-wires { display: block; }
+
+/* Everything secondary stays in a disclosure, outside the scrollable timeline. */
+.mmap-menu { position: relative; z-index: 3; font: 500 14px/1.4 'DM Sans', Arial, sans-serif; }
+.mmap-menu > summary { list-style: none; }
+.mmap-menu > summary::-webkit-details-marker { display: none; }
+.mmap-menu-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 5px);
+  width: min(310px, calc(100vw - 32px));
+  max-height: min(65vh, 540px);
+  overflow: auto;
+  padding: 9px;
+  border: 1px solid #cfc6b8;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px #211f1c1a;
+  background: var(--paper);
+}
+.mmap-menu-panel > button, .mmap-menu-panel > .mcu-crossings > summary, .mmap-route-switch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.mmap-menu-panel > button:hover, .mmap-menu-panel summary:hover, .mmap-route-switch:hover, .mmap-jumps button:hover {
+  background: #e7e0d5;
+}
+.mmap-jumps { display: flex; align-items: center; gap: 2px; padding: 3px 6px; }
+.mmap-jumps span { margin: 0 6px 0 4px; }
+.mmap-jumps button { border-radius: 50%; width: 29px; height: 29px; padding: 0; }
+.mmap-jumps [aria-current="step"] { background: var(--graphite); color: white; }
+.mmap-route-switch input { accent-color: var(--axis); }
+.mmap-route-key { display: none; list-style: none; margin: 8px 10px; padding: 0; }
+.mmap-route-switch:has(input:checked) + .mmap-route-key { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+.mmap-route-key li { display: flex; align-items: baseline; gap: 5px; font-size: 11px; }
+.mmap-route-key i { width: 10px; height: 2px; flex: none; background: var(--route); }
+.mcu-crossings > summary { flex-wrap: wrap; row-gap: 0; }
+.mcu-crossings > summary::after { content: '▾'; }
+.mcu-crossings > summary small { font-size: 10px; color: var(--muted-ink); }
+.mcu-crossings-list { padding: 0 9px 8px; }
+.mcu-crossing { padding: 7px 0; border-block-start: 1px solid #d4ccbf; }
+.mcu-crossing summary { cursor: pointer; }
+.mcu-crossing summary span { font-size: 11px; color: var(--axis); }
+.mcu-crossing summary strong { display: block; font-size: 13px; }
+.mcu-crossing p, .mcu-crossing-films { font-size: 12px; }
+.mcu-crossing-films { margin-top: 7px; }
+.mcu-crossing-films span { display: block; color: var(--muted-ink); }
+.mcu-crossing-films button { text-decoration: underline; text-underline-offset: 3px; padding: 3px 5px 3px 0; }
+
+@media (max-width: 650px) {
+  .mmap { --dot: 48px; --cell: 85px; --caption-width: 164px; }
+  .mmap-stage { grid-template-columns: 32px minmax(0,1fr) 32px; gap: 0; padding-inline: 2px; }
+  .mmap-arrow { width: 32px; height: 44px; }
+  .mmap-label strong { font-size: 16px; }
+  .mmap-period { font-size: 11px; }
+}
+@media (max-height: 450px) {
+  .mmap-head { padding-block-start: 8px; }
+  .mmap-stage { padding-bottom: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mmap-poster, .mmap-label { transition: none; }
+}
 </style>
   </head>
   <body>
@@ -462,80 +595,61 @@ const routes = {
   four: ['Los Cuatro Fantásticos', '#4c79a5'], thunder: ['Thunderbolts', '#6d704a']
 };
 
-// Each entry names the featured story threads that meet at this film.
-const stations = {
-  'iron-man': [['stark'], 'Tony Stark construye su primera armadura.'],
-  'incredible-hulk': [['banner'], 'Bruce Banner huye del ejército y de su propia transformación.'],
-  'iron-man-2': [['stark', 'widow'], 'Natasha Romanoff evalúa a Tony para S.H.I.E.L.D.'],
-  'thor': [['odin'], 'El destierro de Thor vincula Asgard con la Tierra.'],
-  'first-avenger': [['cap'], 'Steve Rogers combate a Hydra durante la Segunda Guerra Mundial.'],
-  'avengers': [['stark', 'cap', 'odin', 'banner', 'widow'], 'La invasión de Loki reúne al primer equipo de Avengers en Nueva York.'],
-  'iron-man-3': [['stark'], 'Tony arrastra el trauma de la batalla de Nueva York.'],
-  'dark-world': [['odin'], 'El Éter saca a la luz otra Gema del Infinito.'],
-  'winter-soldier': [['cap', 'widow'], 'Steve y Natasha descubren que Hydra se infiltró en S.H.I.E.L.D.'],
-  'guardians': [['guardians'], 'Un orbe que contiene la Gema del Poder reúne a los Guardianes.'],
-  'age-of-ultron': [['stark', 'banner', 'cap', 'odin', 'widow'], 'El proyecto de Tony y Bruce da origen a Ultrón. La batalla de Sokovia tiene consecuencias políticas.'],
-  'ant-man': [['quantum'], 'Scott Lang hereda el traje de Hank Pym y entra al Reino Cuántico.'],
-  'civil-war': [['stark', 'cap', 'wakanda', 'spider', 'quantum', 'widow'], 'Los Acuerdos de Sokovia dividen al equipo. T’Challa y Peter Parker entran al conflicto.'],
-  'doctor-strange': [['mystic'], 'Stephen Strange aprende a proteger la Tierra de amenazas dimensionales.'],
-  'guardians-2': [['guardians'], 'El encuentro con Ego pone a prueba la lealtad de Peter Quill.'],
-  'homecoming': [['spider', 'stark'], 'Peter intenta demostrar a Tony que puede ser un Avenger.'],
-  'ragnarok': [['odin', 'banner'], 'Thor encuentra a Hulk en Sakaar. Juntos regresan para salvar al pueblo de Asgard.'],
-  'black-panther': [['wakanda'], 'Tras la muerte de su padre, T’Challa regresa a Wakanda para asumir el trono.'],
-  'infinity-war': [['stark', 'cap', 'odin', 'guardians', 'mystic', 'spider', 'wakanda', 'banner', 'widow'], 'La búsqueda de las Gemas lleva a los Avengers, los Guardianes y Strange a la misma guerra.'],
-  'ant-man-wasp': [['quantum'], 'Scott y Hope intentan rescatar a Janet antes de que el Blip cambie su destino.'],
-  'captain-marvel': [['marvel'], 'En 1995, Carol Danvers conoce a Nick Fury y toma partido por los refugiados skrull.'],
-  'endgame': [['stark', 'cap', 'odin', 'banner', 'widow', 'quantum', 'marvel', 'guardians', 'wakanda', 'spider', 'mystic'], 'El Reino Cuántico permite recuperar las Gemas. Los héroes vuelven a reunirse frente a Thanos.'],
-  'far-from-home': [['spider', 'stark'], 'Peter carga con el legado de Tony mientras Mysterio se gana su confianza.'],
-  'black-widow': [['widow'], 'Después de Civil War, Natasha y Yelena regresan a la Habitación Roja.'],
-  'shang-chi': [['rings'], 'Shang-Chi hereda los Diez Anillos. Wong estudia la señal que emiten.'],
-  'eternals': [['eternals'], 'Los Eternos se dividen al conocer el precio del nacimiento de un Celestial.'],
-  'no-way-home': [['spider', 'mystic'], 'Un hechizo de Strange trae a Nueva York a visitantes de otras realidades.'],
-  'multiverse-madness': [['mystic'], 'Strange protege a América Chávez mientras Wanda persigue su poder de viajar entre universos.'],
-  'love-thunder': [['odin'], 'Gorr obliga a Thor y a Jane Foster a enfrentarse al destino de los dioses.'],
-  'wakanda-forever': [['wakanda'], 'La disputa por el vibranio enfrenta a Wakanda y Talokan después de la muerte de T’Challa.'],
-  'quantumania': [['quantum'], 'La familia de Scott queda atrapada en el Reino Cuántico con Kang.'],
-  'guardians-3': [['guardians'], 'El pasado de Rocket conduce a los Guardianes hasta el Alto Evolucionador.'],
-  'the-marvels': [['marvel'], 'Los poderes de Carol, Monica y Kamala quedan entrelazados.'],
-  'deadpool-wolverine': [['mutant'], 'Wade busca a una variante de Logan para evitar que desaparezca su universo.'],
-  'brave-new-world': [['cap', 'banner'], 'Sam Wilson hereda el escudo y se enfrenta al legado de los experimentos gamma.'],
-  'thunderbolts': [['widow', 'cap', 'thunder'], 'Yelena y Bucky reúnen a un equipo marcado por las operaciones de Valentina.'],
-  'fantastic-four-first-steps': [['four'], 'En la Tierra-828, la familia de Reed Richards intenta salvar su mundo de Galactus.'],
-  'brand-new-day': [['spider', 'banner'], 'Años después del hechizo de Strange, Peter protege Nueva York mientras sus poderes cambian.']
+const movieRoutes = {
+  'iron-man': ['stark'],
+  'incredible-hulk': ['banner'],
+  'iron-man-2': ['stark', 'widow'],
+  'thor': ['odin'],
+  'first-avenger': ['cap'],
+  'avengers': ['stark', 'cap', 'odin', 'banner', 'widow'],
+  'iron-man-3': ['stark'],
+  'dark-world': ['odin'],
+  'winter-soldier': ['cap', 'widow'],
+  'guardians': ['guardians'],
+  'age-of-ultron': ['stark', 'banner', 'cap', 'odin', 'widow'],
+  'ant-man': ['quantum'],
+  'civil-war': ['stark', 'cap', 'wakanda', 'spider', 'quantum', 'widow'],
+  'doctor-strange': ['mystic'],
+  'guardians-2': ['guardians'],
+  'homecoming': ['spider', 'stark'],
+  'ragnarok': ['odin', 'banner'],
+  'black-panther': ['wakanda'],
+  'infinity-war': ['stark', 'cap', 'odin', 'guardians', 'mystic', 'spider', 'wakanda', 'banner', 'widow'],
+  'ant-man-wasp': ['quantum'],
+  'captain-marvel': ['marvel'],
+  'endgame': ['stark', 'cap', 'odin', 'banner', 'widow', 'quantum', 'marvel', 'guardians', 'wakanda', 'spider', 'mystic'],
+  'far-from-home': ['spider', 'stark'],
+  'black-widow': ['widow'],
+  'shang-chi': ['rings'],
+  'eternals': ['eternals'],
+  'no-way-home': ['spider', 'mystic'],
+  'multiverse-madness': ['mystic'],
+  'love-thunder': ['odin'],
+  'wakanda-forever': ['wakanda'],
+  'quantumania': ['quantum'],
+  'guardians-3': ['guardians'],
+  'the-marvels': ['marvel'],
+  'deadpool-wolverine': ['mutant'],
+  'brave-new-world': ['cap', 'banner'],
+  'thunderbolts': ['widow', 'cap', 'thunder'],
+  'fantastic-four-first-steps': ['four'],
+  'brand-new-day': ['spider', 'banner']
 };
 
 const phases = [
-  ['Nace el equipo', 'Las aventuras empiezan por separado. Fury lleva a los héroes a Nueva York, donde Loki les da una razón para luchar juntos.', '2008–2012'],
-  ['El costo de ser héroes', 'Hydra derriba la confianza en S.H.I.E.L.D. y Ultrón deja Sokovia en ruinas. Más allá de la Tierra, los Guardianes descubren el poder de las Gemas.', '2013–2015'],
-  ['La guerra por las Gemas', 'Los Acuerdos de Sokovia separan a los Avengers. Cuando Thanos reúne las Gemas, las historias de la Tierra, Asgard y el espacio desembocan en una misma batalla.', '2016–2019'],
-  ['Vivir después del Blip', 'Los supervivientes intentan reconstruir sus vidas. Mientras Wakanda afronta una sucesión, Peter Parker y Stephen Strange abren puertas hacia otros universos.', '2021–2022'],
-  ['Nuevos equipos y legados', 'Las alianzas cambian en la Tierra y en el espacio. Sam asume el escudo, los Guardianes cierran una etapa y Yelena encuentra un nuevo equipo.', '2023–2025'],
-  ['Historias de otras Tierras', 'Los Cuatro Fantásticos defienden una Tierra alternativa. En la realidad de Peter Parker, Nueva York sigue viviendo las consecuencias del hechizo de Strange.', '2025–2026']
+  'Nace el equipo', 'El costo de ser héroes', 'La guerra por las Gemas',
+  'Vivir después del Blip', 'Nuevos equipos y legados', 'Historias de otras Tierras'
 ];
 const escape = escapeHtml;
 const laneHeight = 82;
 const stationUnit = 100;
 
-function posterFor(movie, posters) {
-  const direct = posters[movie.id];
-  if (direct?.url && (!direct.year || direct.year === movie.year)) return direct;
-  return Object.values(posters).find(poster =>
-    poster.title === movie.originalTitle && (!poster.year || poster.year === movie.year)
-  );
-}
-
-function stationInfo(movie) {
-  return stations[movie.id] || [[], movie.tagline];
-}
-
-// X coordinates are measured in whole card cells. Each route leaves the
-// previous poster, follows its own lane and rises to the next matching poster.
 function connectionLines(movies) {
   const paths = [];
   Object.entries(routes).forEach(([route, [, color]], laneIndex) => {
     const stops = [];
     movies.forEach((movie, index) => {
-      const threads = stationInfo(movie)[0];
+      const threads = movieRoutes[movie.id] || [];
       const port = threads.indexOf(route);
       if (port < 0) return;
       const spread = Math.min(36, (threads.length - 1) * 6);
@@ -556,64 +670,71 @@ function connectionLines(movies) {
     }
     paths.push('<path stroke="'+color+'" d="'+d+'" vector-effect="non-scaling-stroke"/>');
   });
-  return '<svg class="mmap-wires" aria-hidden="true" viewBox="0 0 '+movies.length*stationUnit+' '+laneHeight+'" preserveAspectRatio="none"><g fill="none" stroke-width="2.6" stroke-linecap="round">'+paths.join('')+'</g></svg>';
+  return '<svg class="mmap-wires" aria-hidden="true" viewBox="0 0 '+movies.length*stationUnit+' '+laneHeight+'" preserveAspectRatio="none"><g fill="none" stroke-width="2" stroke-linecap="round">'+paths.join('')+'</g></svg>';
 }
 
-function stationCard(movie, index, posters, lane, firstInLane, story) {
-  const era = story ? movie.era : movie.year;
-  const attributes = story ? '' : ' data-station-phase="'+movie.phase+'"'+(firstInLane?' id="mcu-phase-'+movie.phase+'"':'');
-  const poster = posterFor(movie, posters);
-  const [threads, note] = stationInfo(movie);
-  const franchiseNames = threads.map(route => routes[route][0]).join(', ');
+function station(movie, posters, index, lane, indexInLane, story) {
+  const era = story ? movie.era : String(movie.year);
+  const previous = lane.items[indexInLane - 1];
+  const previousEra = previous && (story ? previous.era : String(previous.year));
+  const first = indexInLane === 0;
+  const group = story ? lane.title : 'Fase '+movie.phase;
+  const poster = posters[movie.id] || Object.values(posters).find(entry =>
+    entry.title === movie.originalTitle && (!entry.year || entry.year === movie.year)
+  );
   const imageSource = poster?.file || poster?.url;
-  const posterTag = imageSource ? '<img data-map-poster="'+escape(movie.id)+'" src="'+escape(imageSource)+'" referrerpolicy="no-referrer" alt="Portada de '+escape(movie.title)+'" width="160" height="240" loading="'+(index<6?'eager':'lazy')+'" decoding="async">' : '';
-  const opening = '<button type="button" class="mmap-stop" data-map-movie="'+escape(movie.id)+'"'+attributes+' aria-label="Abrir resumen de '+escape(movie.title)+', '+escape(era)+(story?', '+escape(lane.title):'')+'" title="'+escape(franchiseNames)+'">';
-  return opening+'<span class="mmap-poster" style="--cover-rule:'+(routes[threads[0]]?.[1] || '#555')+'"><span class="mmap-missing" aria-hidden="true">Portada no disponible</span>'+posterTag+'</span>'+
-    '<span class="mmap-label"><span class="mmap-year">'+escape(era)+'</span><strong>'+escape(movie.title)+'</strong><span class="mmap-station-note">'+escape(note)+'</span></span></button>';
-}
-
-function timelineBands(lanes) {
-  return '<div class="mmap-bands" aria-hidden="true">'+lanes.map(({title, phase, years, items})=>{
-    const caption = phase ? '<b>Fase '+phase+'</b> '+escape(title)+' <small>'+escape(years)+'</small>' : escape(title);
-    return '<div class="mmap-band" style="--films:'+items.length+'"><span>'+caption+'</span></div>';
-  }).join('')+'</div>';
+  const image = imageSource
+    ? '<img data-map-poster="'+escape(movie.id)+'" src="'+escape(imageSource)+'" alt="Portada de '+escape(movie.title)+'" width="56" height="56" loading="'+(index < 15 ? 'eager' : 'lazy')+'" decoding="async" referrerpolicy="no-referrer">'
+    : '';
+  const phase = story ? '' : ' data-station-phase="'+movie.phase+'"'+(first ? ' id="mcu-phase-'+movie.phase+'"' : '');
+  return '<div class="mmap-station">'+
+    '<button type="button" class="mmap-stop" data-map-movie="'+escape(movie.id)+'"'+phase+' aria-label="Abrir '+escape(movie.title)+', '+escape(era)+', '+escape(group)+'">'+
+      '<span class="mmap-poster"><span class="mmap-initial" aria-hidden="true">'+escape(movie.title.slice(0,1))+'</span>'+image+'</span>'+
+      '<span class="mmap-label"><strong>'+escape(movie.title)+'</strong><span class="mmap-sr">'+escape(era)+'</span></span>'+
+    '</button>'+
+    '<span class="mmap-period" aria-hidden="true">'+(era !== previousEra ? '<span>'+escape(era)+'</span>' : '')+(first ? '<small>'+escape(group)+'</small>' : '')+'</span>'+
+  '</div>';
 }
 
 function arrow(direction) {
-  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+(direction<0?'M19 12H5m6-6-6 6 6 6':'M5 12h14m-6-6 6 6-6 6')+'"/></svg>';
+  const path = direction < 0 ? 'M19 12H5m6-6-6 6 6 6' : 'M5 12h14m-6-6 6 6-6 6';
+  return '<button class="mmap-arrow" type="button" data-map-step="'+direction+'" aria-controls="mcu-rail" aria-label="'+(direction < 0 ? 'Retroceder' : 'Avanzar')+' por la línea del tiempo"'+(direction < 0 ? ' disabled' : '')+'><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg></button>';
+}
+
+function mapMenu(story) {
+  const phaseButtons = phases.map((name,i) =>
+    '<button type="button" data-map-phase="'+(i+1)+'" aria-label="Ir a la fase '+(i+1)+', '+escape(name)+'" title="'+escape(name)+'">'+(i+1)+'</button>'
+  ).join('');
+  const legend = Object.values(routes).map(([name,color]) =>
+    '<li><i style="--route:'+color+'"></i>'+escape(name)+'</li>'
+  ).join('');
+  return '<details class="mmap-menu"><summary aria-label="Opciones de la cronología" title="Opciones de la cronología">'+
+    '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h9m4 0h5M3 17h4m4 0h10"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></summary>'+
+    '<div class="mmap-menu-panel"><button data-map-order="'+(story ? 'release' : 'story')+'" type="button">'+(story ? 'Ver orden de estreno' : 'Ver orden de la historia')+'</button>'+
+    (story ? '' : '<div class="mmap-jumps" role="group" aria-label="Ir a una fase"><span>Fase</span>'+phaseButtons+'</div>')+
+    '<button type="button" data-action="index">Buscar película</button><button type="button" data-map-other>Otros universos</button>'+
+    '<label class="mmap-route-switch"><input type="checkbox"> Ver líneas de las franquicias</label><ul class="mmap-route-key">'+legend+'</ul>'+
+    renderCrossings()+'<button type="button" data-action="full">Pantalla completa</button></div></details>';
 }
 
 function renderMcuMap(movies, assets = {}, order = 'release') {
   const story = order === 'story';
   const released = movies.filter(m => m.universe === 'mcu');
-  const posters = assets.posters || {};
-  const lanes = story ? narrativeLanes(released) : phases.map(([title,,years], i) => ({
-    title, years, phase:i+1, items:released.filter(movie => movie.phase === i+1)
-  })).filter(lane => lane.items.length);
+  const lanes = story ? narrativeLanes(released) : phases.map((title,i) => ({
+    title, items:released.filter(movie => movie.phase === i+1)
+  }));
   const ordered = lanes.flatMap(lane => lane.items);
   let index = 0;
-  const cards = lanes.map(lane => lane.items.map((movie, i) =>
-    stationCard(movie, index++, posters, lane, i === 0, story)
+  const stations = lanes.map(lane => lane.items.map((movie,i) =>
+    station(movie, assets.posters || {}, index++, lane, i, story)
   ).join('')).join('');
-  const heading = story ? 'Películas en orden de la historia' : 'Películas en orden de estreno';
-  const hint = story ? 'Sigue primero la historia principal y después las realidades alternativas. Abre una portada para ver el resumen.' : 'Abre una portada para ver el resumen. Las líneas de color conectan sus franquicias.';
-  const shortcuts = phases.map(([name],i)=>'<button type="button" data-map-phase="'+(i+1)+'" aria-label="Ir a la fase '+(i+1)+': '+escape(name)+'">Fase '+(i+1)+'</button>').join('');
-  const legend = Object.values(routes).map(([name,color])=>'<li><i style="--route:'+color+'"></i>'+escape(name)+'</li>').join('');
-  const phaseNotes = phases.map(([name,description,years],i)=>'<div><small>Fase '+(i+1)+' &middot; '+escape(years)+'</small><h3>'+escape(name)+'</h3><p>'+escape(description)+'</p></div>').join('');
-  return `<main id="content" class="mmap">
-    <header class="mmap-intro"><div><p class="mmap-kicker">Universo Cinematográfico de Marvel</p><h1>Línea del <em>tiempo</em></h1></div><p class="mmap-summary">Los primeros héroes se unen en los Avengers. Los Acuerdos de Sokovia los dividen antes de la llegada de Thanos. Tras <i>Endgame</i>, otros héroes heredan su legado y las historias se extienden a realidades paralelas.</p></header>
-    <section aria-label="${heading}" class="mmap-cinema${story?' mmap-story':''}">
-      <nav class="mmap-toolbar" aria-label="Navegación de la línea del tiempo">${story?'<span class="mmap-story-caption">Cronología por continuidad</span>':'<div class="mmap-jumps">'+shortcuts+'</div>'}<button class="mmap-alternate" type="button" data-map-order="${story?'release':'story'}">${story?'Ver orden de estreno':'Ver orden de la historia'}</button></nav>
-      <div class="mmap-instructions"><div><h2>${heading}</h2><p>${hint}</p></div><div class="mmap-arrows"><button type="button" data-map-step="-1" aria-label="Desplazar la línea del tiempo a la izquierda" aria-controls="mcu-rail" disabled>${arrow(-1)}</button><button type="button" data-map-step="1" aria-label="Desplazar la línea del tiempo a la derecha" aria-controls="mcu-rail">${arrow(1)}</button></div></div>
-      <div id="mcu-rail" class="mmap-rail" tabindex="0" role="region" aria-label="Línea del tiempo horizontal. Selecciona una portada para abrir la película.">
-        <div class="mmap-filmstrip">${timelineBands(lanes)}<div class="mmap-track">${cards}${connectionLines(ordered)}</div></div>
-      </div>
-      <details class="mmap-legend-box"><summary>Colores de las franquicias</summary><ul class="mmap-legend">${legend}</ul></details>
-    </section>
-    ${story?'':'<details class="mmap-phase-guide"><summary>Qué ocurre en cada fase</summary><div class="mmap-phase-notes">'+phaseNotes+'</div></details>'}
-    ${renderCrossings()}
-    <div class="mmap-more"><p>Otras películas de Marvel</p><button type="button" data-map-other>Explorar otros universos</button></div>
-  </main>`;
+  return '<main id="content" class="mmap">'+
+    '<header class="mmap-head"><h1>Cronología del <b>MCU</b></h1>'+mapMenu(story)+'</header>'+
+    '<section class="mmap-stage" aria-label="'+(story ? 'Orden de la historia, por continuidad' : 'Orden de estreno')+'">'+
+      arrow(-1)+'<div id="mcu-rail" class="mmap-rail" tabindex="0" role="region" aria-label="Línea del tiempo. Selecciona una portada para abrir el resumen.">'+
+        '<div class="mmap-track">'+connectionLines(ordered)+stations+'</div>'+
+      '</div>'+arrow(1)+
+    '</section></main>';
 }
 
 return {renderMcuMap};
@@ -678,13 +799,34 @@ let railObserver;
 function bindTimeline() {
   const rail = q('#mcu-rail');
   if (!rail) return;
+  function positionLabel(stop) {
+    const width = stop?.querySelector('.mmap-label')?.offsetWidth;
+    if (!width) return;
+    const viewport = rail.getBoundingClientRect();
+    const circle = stop.getBoundingClientRect();
+    if (circle.right <= viewport.left || circle.left >= viewport.right) {
+      stop.style.removeProperty('--label-shift');
+      return;
+    }
+    const center = circle.left + circle.width / 2;
+    const margin = width / 2 + 4;
+    const visibleCenter = Math.min(viewport.right - margin, Math.max(viewport.left + margin, center));
+    stop.style.setProperty('--label-shift', Math.round(visibleCenter - center) + 'px');
+  }
+  function positionEventLabel(event) {
+    positionLabel(event.target.closest('.mmap-stop'));
+  }
+  rail.addEventListener('pointerover', positionEventLabel);
+  rail.addEventListener('focusin', positionEventLabel);
   let scheduled = false;
   function scheduleUpdate() {
     if (scheduled) return;
     scheduled = true;
     requestAnimationFrame(() => {
       scheduled = false;
-      if (rail.isConnected) syncTimelineControls(rail);
+      if (!rail.isConnected) return;
+      syncTimelineControls(rail);
+      rail.querySelectorAll('.mmap-stop:hover, .mmap-stop:focus-visible').forEach(positionLabel);
     });
   }
   rail.addEventListener('scroll',scheduleUpdate,{passive:true});
@@ -710,7 +852,7 @@ function bindTimeline() {
 function slideRail(direction) {
   const rail=q('#mcu-rail');
   if (!rail) return;
-  const stops = [...rail.querySelectorAll('.mmap-stop')];
+  const stops = [...rail.querySelectorAll('.mmap-station')];
   const left = rail.getBoundingClientRect().left;
   const origins = stops.map(stop=>rail.scrollLeft+stop.getBoundingClientRect().left-left);
   const destination = rail.scrollLeft + direction * rail.clientWidth * .85;
@@ -827,24 +969,24 @@ function slideCopy(movie) {
   return '<h2>'+esc(special?.heading || 'Lo que deja esta película')+'</h2><p class="narration">'+esc(movie.connection)+'</p><div class="era"><small>En la cronología</small><span>'+esc(movie.era)+'</span></div>';
 }
 
-function header() {
-  return `<header class="bar"><a class="brand" href="#timeline" aria-label="Marvel Atlas, mapa del MCU"><b>MARVEL</b><span>ATLAS</span></a><span class="brand-divider"></span><span class="edition">Guía del MCU</span><nav><button data-action="index">${glyph('index')}<span>Buscar película</span></button>${viewingFilm?'<button data-action="timeline">'+glyph('time')+'<span>Volver al mapa</span></button>':''}<button class="square" data-action="full" aria-label="Pantalla completa" title="Pantalla completa (F)">${glyph('expand')}</button></nav></header>`;
+function filmHeader() {
+  return `<header class="bar"><a class="brand" href="${mapHash()}" aria-label="Marvel Atlas, línea del tiempo"><b>MARVEL</b><span>ATLAS</span></a><nav><button data-action="index">${glyph('index')}<span>Buscar película</span></button><button data-action="timeline">${glyph('time')}<span>Volver a la línea</span></button><button class="square" data-action="full" aria-label="Pantalla completa" title="Pantalla completa (F)">${glyph('expand')}</button></nav></header>`;
 }
 
 function render() {
   railObserver?.disconnect();
   const token = ++generation;
   if (!viewingFilm) {
-    app.innerHTML = header()+renderMcuMap(films,assets,mapOrder);
+    app.innerHTML = renderMcuMap(films,assets,mapOrder);
     bindTimeline();
-    document.title='Mapa del MCU | Marvel Atlas';
+    document.title='Cronología del MCU | Marvel Atlas';
     return;
   }
   const movie = deck[filmIndex];
   const frames = filmFrames(movie);
   const frame = frames[0];
   const universe = universes.find(u=>u.id===movie.universe);
-  app.innerHTML = header()+`
+  app.innerHTML = filmHeader()+`
 
   <main id="content" class="sheet"><div class="running"><span><i></i>${esc(universe?.short)} <em>/</em> ${esc(movie.saga)}</span><span>Película <b>${pad(filmIndex+1)}</b> de ${deck.length}</span></div>
   <section class="spread" aria-labelledby="film-title"><div class="copy"><div class="film-meta"><span>${movie.year}</span>${movie.phase ? '<span>Fase '+movie.phase+'</span>' : ''}${movie.duration ? '<span>'+movie.duration+' min</span>' : ''}</div><h1 id="film-title" tabindex="-1" class="${movie.title.length>27?'long':''}">${esc(movie.title)}</h1><div class="part-label">${pad(chapter+1)} <i></i> ${chapters[chapter]}</div>${slideCopy(movie)}${movie.note?'<small class="film-note">'+esc(movie.note)+'</small>':''}</div>
@@ -884,8 +1026,14 @@ async function fullscreen() {
   } catch { q('#toast').textContent='La pantalla completa no está disponible en esta ventana.'; }
 }
 document.addEventListener('click', event => {
+  const menu = q('.mmap-menu[open]');
+  if (menu && !menu.contains(event.target)) menu.open = false;
   const control = event.target.closest('button,[data-map-movie],[data-map-phase],[data-map-other],[data-map-order]');
   if (!control || !app.contains(control)) return;
+  if (menu?.contains(control)) {
+    menu.open = false;
+    menu.querySelector('summary')?.focus({preventScroll:true});
+  }
   if (control.hasAttribute('data-map-movie')) { event.preventDefault(); openMapFilm(control.dataset.mapMovie); return; }
   if (control.hasAttribute('data-map-step')) {slideRail(Number(control.dataset.mapStep));return;}
   if (control.hasAttribute('data-map-phase')) {
@@ -900,7 +1048,7 @@ document.addEventListener('click', event => {
     timelineOffset = 0;
     lastMapMovie = null;
     render();
-    q('[data-map-order]')?.focus({preventScroll:true});
+    q('.mmap-menu > summary')?.focus({preventScroll:true});
     return;
   }
   if (control.dataset.part !== undefined) { navigate(filmIndex,Number(control.dataset.part)); q('[data-part="'+chapter+'"]')?.focus({preventScroll:true}); return; }
@@ -916,6 +1064,21 @@ document.addEventListener('click', event => {
 });
 document.addEventListener('keydown', event => {
   if (!deck.length || document.querySelector('dialog[open]') || event.ctrlKey || event.metaKey || event.altKey || event.target.matches('input,select,textarea')) return;
+  if (!viewingFilm && event.key === 'Escape') {
+    const menu = q('.mmap-menu[open]');
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  }
+  const station = !viewingFilm && event.target.closest?.('.mmap-stop');
+  if (station && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+    const stops = [...q('#mcu-rail').querySelectorAll('.mmap-stop')];
+    const next = stops[stops.indexOf(station) + (event.key === 'ArrowRight' ? 1 : -1)];
+    event.preventDefault();
+    next?.focus({preventScroll:true});
+    next?.scrollIntoView({block:'nearest', inline:'nearest'});
+  }
   if (viewingFilm && (event.key==='ArrowRight' || event.key==='ArrowLeft')) {event.preventDefault();advance(event.key==='ArrowRight'?1:-1);}
   if (event.key.toLowerCase()==='f') fullscreen();
 });

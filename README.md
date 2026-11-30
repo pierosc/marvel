@@ -2,7 +2,7 @@
 
 [Abrir el mapa del MCU](https://pierosc.github.io/marvel/)
 
-La línea del tiempo recorre el MCU de izquierda a derecha. Cada portada abre las diapositivas de esa película con su argumento, sus momentos clave y sus consecuencias. Puedes deslizar la línea en el móvil o recorrerla con las flechas. Las líneas de colores muestran dónde se cruzan las franquicias. Cada resumen tiene su propio enlace, como el de [Iron Man](https://pierosc.github.io/marvel/#movie/iron-man/1).
+Cada círculo de la línea del tiempo contiene la portada de una película. Pasa el puntero por un círculo o enfócalo con el teclado para ampliarlo y ver el título. Haz clic o toca la portada para abrir sus diapositivas. En el móvil puedes recorrer la línea deslizando el dedo. El menú reúne los saltos de fase, el orden narrativo y los cruces entre franquicias. Cada resumen tiene su propio enlace, como el de [Iron Man](https://pierosc.github.io/marvel/#movie/iron-man/1).
 
 - El orden de estreno comienza con *Iron Man* y permite saltar directamente a cualquiera de las seis fases. [Ver los estrenos](https://pierosc.github.io/marvel/#timeline)
 - El orden de la historia empieza con Steve Rogers en la Segunda Guerra Mundial. Las portadas muestran en qué época sucede cada aventura. Las historias de Deadpool y de los Cuatro Fantásticos tienen tramos propios. [Ver la cronología narrativa](https://pierosc.github.io/marvel/#timeline/story)

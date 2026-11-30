@@ -58,13 +58,34 @@ let railObserver;
 function bindTimeline() {
   const rail = q('#mcu-rail');
   if (!rail) return;
+  function positionLabel(stop) {
+    const width = stop?.querySelector('.mmap-label')?.offsetWidth;
+    if (!width) return;
+    const viewport = rail.getBoundingClientRect();
+    const circle = stop.getBoundingClientRect();
+    if (circle.right <= viewport.left || circle.left >= viewport.right) {
+      stop.style.removeProperty('--label-shift');
+      return;
+    }
+    const center = circle.left + circle.width / 2;
+    const margin = width / 2 + 4;
+    const visibleCenter = Math.min(viewport.right - margin, Math.max(viewport.left + margin, center));
+    stop.style.setProperty('--label-shift', Math.round(visibleCenter - center) + 'px');
+  }
+  function positionEventLabel(event) {
+    positionLabel(event.target.closest('.mmap-stop'));
+  }
+  rail.addEventListener('pointerover', positionEventLabel);
+  rail.addEventListener('focusin', positionEventLabel);
   let scheduled = false;
   function scheduleUpdate() {
     if (scheduled) return;
     scheduled = true;
     requestAnimationFrame(() => {
       scheduled = false;
-      if (rail.isConnected) syncTimelineControls(rail);
+      if (!rail.isConnected) return;
+      syncTimelineControls(rail);
+      rail.querySelectorAll('.mmap-stop:hover, .mmap-stop:focus-visible').forEach(positionLabel);
     });
   }
   rail.addEventListener('scroll',scheduleUpdate,{passive:true});
@@ -90,7 +111,7 @@ function bindTimeline() {
 function slideRail(direction) {
   const rail=q('#mcu-rail');
   if (!rail) return;
-  const stops = [...rail.querySelectorAll('.mmap-stop')];
+  const stops = [...rail.querySelectorAll('.mmap-station')];
   const left = rail.getBoundingClientRect().left;
   const origins = stops.map(stop=>rail.scrollLeft+stop.getBoundingClientRect().left-left);
   const destination = rail.scrollLeft + direction * rail.clientWidth * .85;
@@ -207,24 +228,24 @@ function slideCopy(movie) {
   return '<h2>'+esc(special?.heading || 'Lo que deja esta película')+'</h2><p class="narration">'+esc(movie.connection)+'</p><div class="era"><small>En la cronología</small><span>'+esc(movie.era)+'</span></div>';
 }
 
-function header() {
-  return `<header class="bar"><a class="brand" href="#timeline" aria-label="Marvel Atlas, mapa del MCU"><b>MARVEL</b><span>ATLAS</span></a><span class="brand-divider"></span><span class="edition">Guía del MCU</span><nav><button data-action="index">${glyph('index')}<span>Buscar película</span></button>${viewingFilm?'<button data-action="timeline">'+glyph('time')+'<span>Volver al mapa</span></button>':''}<button class="square" data-action="full" aria-label="Pantalla completa" title="Pantalla completa (F)">${glyph('expand')}</button></nav></header>`;
+function filmHeader() {
+  return `<header class="bar"><a class="brand" href="${mapHash()}" aria-label="Marvel Atlas, línea del tiempo"><b>MARVEL</b><span>ATLAS</span></a><nav><button data-action="index">${glyph('index')}<span>Buscar película</span></button><button data-action="timeline">${glyph('time')}<span>Volver a la línea</span></button><button class="square" data-action="full" aria-label="Pantalla completa" title="Pantalla completa (F)">${glyph('expand')}</button></nav></header>`;
 }
 
 function render() {
   railObserver?.disconnect();
   const token = ++generation;
   if (!viewingFilm) {
-    app.innerHTML = header()+renderMcuMap(films,assets,mapOrder);
+    app.innerHTML = renderMcuMap(films,assets,mapOrder);
     bindTimeline();
-    document.title='Mapa del MCU | Marvel Atlas';
+    document.title='Cronología del MCU | Marvel Atlas';
     return;
   }
   const movie = deck[filmIndex];
   const frames = filmFrames(movie);
   const frame = frames[0];
   const universe = universes.find(u=>u.id===movie.universe);
-  app.innerHTML = header()+`
+  app.innerHTML = filmHeader()+`
 
   <main id="content" class="sheet"><div class="running"><span><i></i>${esc(universe?.short)} <em>/</em> ${esc(movie.saga)}</span><span>Película <b>${pad(filmIndex+1)}</b> de ${deck.length}</span></div>
   <section class="spread" aria-labelledby="film-title"><div class="copy"><div class="film-meta"><span>${movie.year}</span>${movie.phase ? '<span>Fase '+movie.phase+'</span>' : ''}${movie.duration ? '<span>'+movie.duration+' min</span>' : ''}</div><h1 id="film-title" tabindex="-1" class="${movie.title.length>27?'long':''}">${esc(movie.title)}</h1><div class="part-label">${pad(chapter+1)} <i></i> ${chapters[chapter]}</div>${slideCopy(movie)}${movie.note?'<small class="film-note">'+esc(movie.note)+'</small>':''}</div>
@@ -264,8 +285,14 @@ async function fullscreen() {
   } catch { q('#toast').textContent='La pantalla completa no está disponible en esta ventana.'; }
 }
 document.addEventListener('click', event => {
+  const menu = q('.mmap-menu[open]');
+  if (menu && !menu.contains(event.target)) menu.open = false;
   const control = event.target.closest('button,[data-map-movie],[data-map-phase],[data-map-other],[data-map-order]');
   if (!control || !app.contains(control)) return;
+  if (menu?.contains(control)) {
+    menu.open = false;
+    menu.querySelector('summary')?.focus({preventScroll:true});
+  }
   if (control.hasAttribute('data-map-movie')) { event.preventDefault(); openMapFilm(control.dataset.mapMovie); return; }
   if (control.hasAttribute('data-map-step')) {slideRail(Number(control.dataset.mapStep));return;}
   if (control.hasAttribute('data-map-phase')) {
@@ -280,7 +307,7 @@ document.addEventListener('click', event => {
     timelineOffset = 0;
     lastMapMovie = null;
     render();
-    q('[data-map-order]')?.focus({preventScroll:true});
+    q('.mmap-menu > summary')?.focus({preventScroll:true});
     return;
   }
   if (control.dataset.part !== undefined) { navigate(filmIndex,Number(control.dataset.part)); q('[data-part="'+chapter+'"]')?.focus({preventScroll:true}); return; }
@@ -296,6 +323,21 @@ document.addEventListener('click', event => {
 });
 document.addEventListener('keydown', event => {
   if (!deck.length || document.querySelector('dialog[open]') || event.ctrlKey || event.metaKey || event.altKey || event.target.matches('input,select,textarea')) return;
+  if (!viewingFilm && event.key === 'Escape') {
+    const menu = q('.mmap-menu[open]');
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  }
+  const station = !viewingFilm && event.target.closest?.('.mmap-stop');
+  if (station && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+    const stops = [...q('#mcu-rail').querySelectorAll('.mmap-stop')];
+    const next = stops[stops.indexOf(station) + (event.key === 'ArrowRight' ? 1 : -1)];
+    event.preventDefault();
+    next?.focus({preventScroll:true});
+    next?.scrollIntoView({block:'nearest', inline:'nearest'});
+  }
   if (viewingFilm && (event.key==='ArrowRight' || event.key==='ArrowLeft')) {event.preventDefault();advance(event.key==='ArrowRight'?1:-1);}
   if (event.key.toLowerCase()==='f') fullscreen();
 });
