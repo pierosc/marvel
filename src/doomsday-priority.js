@@ -8,7 +8,7 @@ export const doomsdayLevels = {
 // Film selection draws on the official Countdown to Doomsday and announced cast.
 const priorities = new Map([
   ['iron-man', ['recap', 'Presenta a Tony Stark y la iniciativa que dará pie a los Avengers.']],
-  ['incredible-hulk', ['recap', 'Presenta la relación entre Bruce Banner, el general Ross y el Abominación.']],
+  ['incredible-hulk', ['recap', 'Presenta el conflicto entre Bruce Banner, el general Ross y Emil Blonsky.']],
   ['iron-man-2', ['recap', 'Presenta a Natasha Romanoff y amplía el papel de S.H.I.E.L.D. en la iniciativa Avengers.']],
   ['thor', ['recap', 'Presenta Asgard y la rivalidad entre Thor y Loki antes de que los Avengers se reúnan.']],
   ['first-avenger', ['essential', 'Presenta a Steve, Peggy y Bucky, y explica cómo empieza el legado del escudo.']],
@@ -39,8 +39,8 @@ const priorities = new Map([
   ['wakanda-forever', ['essential', 'Shuri, Namor y Talokan redefinen el papel de Wakanda y sus alianzas.']],
   ['quantumania', ['recap', 'Explora el Reino Cuántico y la relación de Scott con Cassie, ya adulta.']],
   ['guardians-3', ['optional', 'Cierra el recorrido de Rocket y desarrolla el futuro de los Guardianes.']],
-  ['the-marvels', ['recap', 'La escena de créditos de Mónica es la referencia clave para el cruce con los mutantes.']],
-  ['deadpool-wolverine', ['essential', 'La AVT y el Gambito de Channing Tatum enlazan el mundo de Fox con el multiverso del MCU.']],
+  ['the-marvels', ['recap', 'La escena de créditos de Mónica da contexto para entender el cruce entre universos.']],
+  ['deadpool-wolverine', ['essential', 'La AVT interviene en la historia de Wade y conecta la continuidad de Fox con el multiverso del MCU.']],
   ['brave-new-world', ['essential', 'Muestra a Sam como Capitán América y el nuevo papel de Joaquín Torres.']],
   ['thunderbolts', ['essential', 'Reúne a Yelena, Bucky y los demás integrantes del equipo anunciado para Doomsday.']],
   ['fantastic-four-first-steps', ['essential', 'Presenta a la familia Richards y a los Cuatro Fantásticos de la Tierra-828.']],
@@ -69,14 +69,14 @@ const priorities = new Map([
   ['venom', ['optional', 'Presenta a Eddie Brock y su vínculo con el simbionte en su propio universo.']],
   ['venom-carnage', ['recap', 'La escena de créditos explica el breve cruce de Eddie Brock con la ruta de Peter.']],
   ['venom-last-dance', ['optional', 'Continúa la aventura de Eddie y Venom tras su breve visita a otro universo.']],
-  ['blade', ['recap', 'Presenta al Blade de Wesley Snipes antes de su aparición en Deadpool & Wolverine.']],
+  ['blade', ['recap', 'Presenta al Blade de Wesley Snipes, una referencia de las películas de Marvel anteriores al MCU.']],
   ['blade-2', ['optional', 'Amplía el mundo de los vampiros y las alianzas que Blade acepta para combatirlos.']],
   ['blade-trinity', ['optional', 'Presenta a los Nightstalkers y desarrolla la última aventura de esa trilogía.']],
-  ['fantastic-four-2005', ['recap', 'Presenta al Johnny Storm de Chris Evans, la interpretación que retoma Deadpool & Wolverine.']],
+  ['fantastic-four-2005', ['recap', 'Presenta al equipo original de Fox y ayuda a distinguirlo de la familia de la Tierra-828.']],
   ['silver-surfer', ['optional', 'Ofrece la versión de Fox de Silver Surfer y su relación con Galactus.']],
   ['fantastic-four-2015', ['optional', 'Reimagina el origen del equipo con un viaje a otra dimensión.']],
   ['daredevil-2003', ['optional', 'Explora la historia de Matt Murdock y Elektra en la continuidad de Fox.']],
-  ['elektra', ['recap', 'Presenta la aventura en solitario de la Elektra que reaparece en Deadpool & Wolverine.']]
+  ['elektra', ['recap', 'Completa la historia de la Elektra de Fox y su relación con la Mano.']]
 ]);
 
 export function getDoomsdayPriority(id) {
