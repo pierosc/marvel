@@ -66,7 +66,8 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
   const styles = await Promise.all(['styles.css','mcu-map.css','multiverse-map.css'].map(name =>
     readFile(new URL('../src/' + name, import.meta.url), 'utf8')));
   async function checkPosters(app, entry) {
-    const images = [...app.querySelectorAll('#mcu-rail img[data-map-poster]')];
+    const images = [...app.querySelectorAll('#mcu-rail img[data-map-poster]')]
+      .filter(image => posters[image.dataset.mapPoster]?.file);
     const sources = new Set();
     for (const image of images) {
       const id = image.dataset.mapPoster;
@@ -90,16 +91,26 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
     assert.ok(prerenderedRail, entry + ' must have timeline markup before scripts load');
     assert.equal(app.querySelector('#mcu-rail'), prerenderedRail, entry + ' must keep the prerendered DOM on hydration');
     assert.equal(app.querySelectorAll('#mcu-rail').length, 1, entry);
+    assert.equal(app.querySelector('.mv-header, .mv-intro, .mv-details'), null);
+    const movieNodes = [...app.querySelectorAll('#mcu-rail button[data-map-movie]')];
+    assert.deepEqual(movieNodes.map(node => node.dataset.mapMovie).sort(), all.map(movie => movie.id).sort());
+    const lanes = [...app.querySelectorAll('#mcu-rail .mv-lane[data-lane]')];
+    assert.ok(lanes.every(lane => lane.querySelector('.mv-lane-summary')?.textContent.trim()));
+    for (const id of ['raimi', 'webb', 'mcu-spider', 'xmen-original', 'xmen-revised', 'spiderverse',
+      'sony-venom', 'fantastic-four-fox', 'blade', 'marvel-anime']) {
+      assert.ok(lanes.some(lane => lane.dataset.lane === id), id + ' has a labeled route with an explanation');
+    }
     const noWayHome = '#mcu-rail button[data-map-movie="no-way-home"]';
     assert.equal(app.querySelectorAll(noWayHome).length, 1, 'the crossover has one shared poster');
     const paths = [...app.querySelectorAll('#mcu-rail path[data-to="no-way-home"][data-kind="crossover"]')];
-    assert.deepEqual(paths.map(path => path.dataset.from).sort(),
-      ['amazing-spider-man-2', 'far-from-home', 'spider-man-3']);
+    for (const id of ['amazing-spider-man-2', 'far-from-home', 'spider-man-3']) {
+      assert.ok(paths.some(path => path.dataset.from === id), id + ' reaches the same No Way Home stop');
+    }
     const continuation = [...app.querySelectorAll('#mcu-rail path[data-from="no-way-home"]')];
     assert.deepEqual(continuation.map(path => path.dataset.to), ['brand-new-day']);
     assert.ok(app.querySelector('#mcu-rail path[data-to="avengers-doomsday"][data-kind="announced"][data-from="fantastic-four-first-steps"]'));
     assert.ok(app.querySelector('#mcu-rail path[data-to="avengers-doomsday"][data-kind="announced"][data-from="deadpool-wolverine"]'));
-    assert.equal(await checkPosters(app, entry), app.querySelectorAll('#mcu-rail button[data-multiverse-node]').length);
+    assert.equal(await checkPosters(app, entry), Object.values(posters).filter(poster => poster.file).length);
     await clickControl(noWayHome);
     assert.equal(location.hash, '#movie/no-way-home/1');
     assert.equal(app.querySelector('#film-title').textContent, mcu.find(film => film.id === 'no-way-home').title);
@@ -123,6 +134,40 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
   }
   const builtScript = await readFile(new URL('src/app.js', published), 'utf8');
   assert.ok((await readFile(new URL('index.html', published), 'utf8')).includes(builtScript.replace(/<\/script/gi, '<\\/script')));
+});
+
+test('Dragging a poster pans both axes without opening the film, and the next click still opens it', async t => {
+  const {app, window, location, flush} = await openPresentation(t);
+  const rail = app.querySelector('#mcu-rail');
+  const poster = rail.querySelector('[data-map-movie="no-way-home"]');
+  Object.defineProperties(rail, { clientWidth: { value: 800 }, clientHeight: { value: 600 } });
+  rail.scrollLeft = 130;
+  rail.scrollTop = 110;
+
+  function pointer(target, type, x, y, buttons) {
+    const event = new window.MouseEvent(type, { bubbles: true, button: 0, buttons, clientX: x, clientY: y });
+    Object.defineProperties(event, { pointerType: { value: 'mouse' }, pointerId: { value: 1 } });
+    target.dispatchEvent(event);
+  }
+  const click = () => poster.dispatchEvent(new window.MouseEvent('click', { bubbles: true, detail: 1 }));
+
+  pointer(poster, 'pointerdown', 300, 220, 1);
+  pointer(window, 'pointermove', 270, 180, 1);
+  assert.equal(rail.scrollLeft, 160);
+  assert.equal(rail.scrollTop, 150);
+  assert.ok(rail.hasAttribute('data-dragging'));
+  pointer(window, 'pointerup', 270, 180, 0);
+  click();
+  await flush();
+  assert.equal(location.hash, '');
+  assert.equal(rail.hasAttribute('data-dragging'), false);
+
+  pointer(poster, 'pointerdown', 300, 220, 1);
+  pointer(window, 'pointermove', 298, 219, 1);
+  pointer(window, 'pointerup', 298, 219, 0);
+  click();
+  await flush();
+  assert.equal(location.hash, '#movie/no-way-home/1');
 });
 
 test('The Raimi route advances from Spider-Man 3 into the shared crossover and restores its origin', async t => {

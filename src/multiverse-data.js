@@ -4,130 +4,319 @@ const spiderCrossover = sony + 'spidermannowayhome';
 const doomsdayCast = 'https://www.disneyplus.com/explore/articles/avengers-doomsday-cast-characters';
 const doomsdayDirectors = 'https://thewaltdisneycompany.com/news/russo-brothers-avengers-endgame-doomsday/';
 const doomsdayGuide = 'https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday';
+const futurePast = fox + 'x-men-days-of-future-past';
+const deadpoolCameos = 'https://au.variety.com/2024/film/features/shawn-levy-deadpool-and-wolverine-spoilers-cameos-16778/';
+const deadpoolScript = 'https://assets.debut.disney.com/documents/Deadpool_Book_Single_Pages.pdf';
+const venomCrossover = 'https://www.syfy.com/syfy-wire/spider-man-no-way-home-writers-explain-venom-mystery';
 
-export const multiverseLanes = [
-  { id: 'raimi', label: 'Tobey Maguire', subtitle: 'Trilogía de Sam Raimi', color: '#ff8177', y: 92 },
-  { id: 'webb', label: 'Andrew Garfield', subtitle: 'Películas de Marc Webb', color: '#71ccfa', y: 183 },
-  { id: 'mcu-spider', label: 'Tom Holland', subtitle: 'Spider-Man del MCU', color: '#ffca70', y: 276 },
-  { id: 'crossover', label: 'Cruce Spider-Man', color: '#f8ebc5' },
-  { id: 'fox', label: 'X-Men y Deadpool', subtitle: 'Películas de Fox y Marvel', color: '#d3a7ff', y: 365 },
-  { id: 'mcu', label: 'Avengers y aliados', subtitle: 'MCU principal', color: '#78dfc1', y: 448 },
-  { id: 'fantastic-four', label: 'Tierra-828', color: '#8bc9fb' },
-  { id: 'doomsday', label: 'Avengers: Doomsday', color: '#d9ec80' }
+const routes = [
+  {
+    id: 'raimi', label: 'Tobey Maguire', color: '#ff8177',
+    summary: 'El Peter de Sam Raimi afronta al Duende Verde, al Doctor Octopus y al Hombre de Arena.',
+    films: ['spider-man-2002', 'spider-man-2', 'spider-man-3']
+  },
+  {
+    id: 'webb', label: 'Andrew Garfield', color: '#71ccfa',
+    summary: 'El Peter de Marc Webb investiga a Oscorp y pierde a Gwen Stacy.',
+    films: ['amazing-spider-man', 'amazing-spider-man-2']
+  },
+  {
+    id: 'mcu-spider', label: 'Tom Holland', color: '#ffca70',
+    summary: 'Tony Stark recluta al Peter del MCU. Mysterio revela su identidad y los tres Spider-Man se encuentran.',
+    films: ['civil-war', 'homecoming', 'far-from-home', 'no-way-home', 'brand-new-day'],
+    singles: ['no-way-home', 'brand-new-day']
+  },
+  {
+    id: 'sony-venom', label: 'Sony · Venom', color: '#b3c8dc',
+    summary: 'Eddie convive con el simbionte y visita brevemente el MCU en las escenas de créditos.',
+    films: ['venom', 'venom-carnage', 'venom-last-dance']
+  },
+  {
+    id: 'spiderverse', label: 'Spider-Verse · Miles Morales', color: '#70dbee',
+    summary: 'Miles conoce a otros Spider-Man y desafía las reglas de la Sociedad Araña.',
+    films: ['into-spider-verse', 'across-spider-verse']
+  },
+  {
+    id: 'avengers', label: 'Avengers · Saga del Infinito', color: '#78dfc1',
+    summary: 'Los Avengers se forman, se enfrentan a Ultrón y reúnen las Gemas para revertir la victoria de Thanos.',
+    films: ['avengers', 'age-of-ultron', 'infinity-war', 'endgame']
+  },
+  {
+    id: 'mcu-iron', label: 'Iron Man', color: '#ff965d',
+    summary: 'Tony Stark construye una armadura y decide qué hacer con el poder de su tecnología.',
+    films: ['iron-man', 'iron-man-2', 'iron-man-3']
+  },
+  {
+    id: 'mcu-cap', label: 'Capitán América y aliados', color: '#79abbc',
+    summary: 'Steve y Bucky afrontan el legado de Hydra. Sam toma el escudo y Yelena se une a los Nuevos Avengers.',
+    films: ['first-avenger', 'winter-soldier', 'black-widow', 'brave-new-world', 'thunderbolts']
+  },
+  {
+    id: 'mcu-asgard', label: 'Thor y Asgard', color: '#b9a6ec',
+    summary: 'Thor pasa de aspirar al trono a defender a los supervivientes de Asgard.',
+    films: ['thor', 'dark-world', 'ragnarok', 'love-thunder']
+  },
+  {
+    id: 'mcu-guardians', label: 'Guardianes de la Galaxia', color: '#b6d67a',
+    summary: 'Un grupo de fugitivos se convierte en familia a lo largo de tres aventuras cósmicas.',
+    films: ['guardians', 'guardians-2', 'guardians-3']
+  },
+  {
+    id: 'mcu-quantum', label: 'Ant-Man · Reino Cuántico', color: '#ff918f',
+    summary: 'Scott y Hope exploran el Reino Cuántico hasta enfrentarse allí a Kang.',
+    films: ['ant-man', 'ant-man-wasp', 'quantumania']
+  },
+  {
+    id: 'mcu-marvels', label: 'Capitana Marvel y las Marvels', color: '#93b7fb',
+    summary: 'Carol recupera su pasado y después forma equipo con Monica Rambeau y Kamala Khan.',
+    films: ['captain-marvel', 'the-marvels']
+  },
+  {
+    id: 'mcu-wakanda', label: 'Wakanda y Talokan', color: '#b287e8',
+    summary: 'T’Challa abre Wakanda al mundo. Shuri asume su legado cuando aparece Namor.',
+    films: ['black-panther', 'wakanda-forever']
+  },
+  {
+    id: 'mcu-magic', label: 'Doctor Strange · Multiverso', color: '#f0c57a',
+    summary: 'Strange aprende las artes místicas y después atraviesa realidades con América Chávez.',
+    films: ['doctor-strange', 'multiverse-madness']
+  },
+  {
+    id: 'mcu-world', label: 'Otras historias del MCU', color: '#a9bccf', connected: false,
+    summary: 'Hulk, Shang-Chi y los Eternos comparten el MCU y protagonizan historias independientes.',
+    films: ['incredible-hulk', 'shang-chi', 'eternals']
+  },
+  {
+    id: 'fantastic-four-828', label: 'Cuatro Fantásticos · Tierra-828', color: '#8bc9fb',
+    summary: 'Reed, Sue, Johnny y Ben protegen un mundo retrofuturista. Es la familia anunciada para Doomsday.',
+    films: ['fantastic-four-first-steps']
+  },
+  {
+    id: 'doomsday', label: 'Avengers: Doomsday', color: '#d9ec80',
+    summary: 'Avengers, Nuevos Avengers, X-Men, Wakanda, Talokan y los Cuatro Fantásticos están anunciados.',
+    films: ['avengers-doomsday']
+  },
+  {
+    id: 'xmen-original', label: 'X-Men · Línea original', color: '#d3a7ff',
+    summary: 'Xavier y Magneto se enfrentan por el futuro de los mutantes hasta la amenaza de los Centinelas.',
+    films: ['x-men', 'x2', 'x-men-last-stand', 'days-of-future-past']
+  },
+  {
+    id: 'xmen-revised', label: 'X-Men · Pasado reescrito', color: '#c995ef', connected: false,
+    summary: 'Primera generación presenta a los jóvenes Xavier y Magneto. El viaje de 1973 cambia su futuro.',
+    films: ['x-men-first-class', 'x-men-apocalypse', 'dark-phoenix']
+  },
+  {
+    id: 'wolverine', label: 'Wolverine de Fox', color: '#e7b36d',
+    summary: 'Las aventuras de Logan exploran su pasado y su retiro en Japón.',
+    films: ['wolverine-origins', 'the-wolverine']
+  },
+  {
+    id: 'logan', label: 'El futuro de Logan', color: '#c39e82',
+    summary: 'En 2029, un Logan envejecido protege a Laura. Ambos son relevantes para Deadpool & Wolverine.',
+    films: ['logan']
+  },
+  {
+    id: 'deadpool', label: 'Deadpool', color: '#f49ba6',
+    summary: 'Wade se convierte en Deadpool, forma X-Force y acaba saltando entre realidades con Wolverine.',
+    films: ['deadpool', 'deadpool-2', 'deadpool-wolverine']
+  },
+  {
+    id: 'new-mutants', label: 'Los nuevos mutantes', color: '#b4a3c6',
+    summary: 'Un grupo de jóvenes mutantes intenta escapar de una instalación que los mantiene aislados.',
+    films: ['new-mutants']
+  },
+  {
+    id: 'sony-others', label: 'Sony · Otras historias', color: '#a9bac9', connected: false,
+    summary: 'Morbius, Madame Web y Kraven protagonizan historias individuales del catálogo de Sony.',
+    films: ['morbius', 'madame-web', 'kraven']
+  },
+  {
+    id: 'fantastic-four-fox', label: 'Cuatro Fantásticos · Fox', color: '#9aacfd',
+    summary: 'El equipo de 2005 descubre sus poderes y se enfrenta a la amenaza que trae Silver Surfer.',
+    films: ['fantastic-four-2005', 'silver-surfer']
+  },
+  {
+    id: 'fantastic-four-2015', label: 'Cuatro Fantásticos · 2015', color: '#a8b3de',
+    summary: 'Un reinicio vuelve a contar el origen del equipo con otro reparto.',
+    films: ['fantastic-four-2015']
+  },
+  {
+    id: 'blade', label: 'Blade', color: '#fa8a92',
+    summary: 'El cazador de Wesley Snipes defiende a los humanos y se alía con los Nightstalkers.',
+    films: ['blade', 'blade-2', 'blade-trinity']
+  },
+  {
+    id: 'daredevil', label: 'Daredevil y Elektra', color: '#df9aaf',
+    summary: 'Elektra conoce a Matt Murdock y continúa su historia en una película propia.',
+    films: ['daredevil-2003', 'elektra']
+  },
+  {
+    id: 'ghost-rider', label: 'Ghost Rider', color: '#f3a976',
+    summary: 'Johnny Blaze carga con un pacto demoníaco y busca librarse de su maldición.',
+    films: ['ghost-rider', 'ghost-rider-spirit']
+  },
+  {
+    id: 'punisher', label: 'Tres versiones de The Punisher', color: '#c4cbd3', connected: false,
+    summary: 'Tres repartos vuelven a contar por separado la cruzada de Frank Castle.',
+    films: ['punisher-1989', 'punisher-2004', 'punisher-war-zone']
+  },
+  {
+    id: 'standalones', label: 'Otros clásicos en acción real', color: '#bdc1ce', connected: false,
+    summary: 'Howard, Capitán América, Hulk y Man-Thing tienen adaptaciones independientes.',
+    films: ['howard-duck', 'captain-america-1990', 'hulk-2003', 'man-thing']
+  },
+  {
+    id: 'ultimate-avengers', label: 'Ultimate Avengers', color: '#85d7c2',
+    summary: 'El Capitán América reúne a los Avengers animados. En la secuela viajan a Wakanda.',
+    films: ['ultimate-avengers', 'ultimate-avengers-2']
+  },
+  {
+    id: 'animated-features', label: 'Marvel Animated Features', color: '#9bc9c5', connected: false,
+    summary: 'Seis aventuras animadas de Iron Man, Strange, Hulk, Thor y la siguiente generación de héroes.',
+    films: ['invincible-iron-man', 'doctor-strange-animated', 'next-avengers', 'hulk-vs', 'planet-hulk', 'thor-tales-asgard']
+  },
+  {
+    id: 'marvel-anime', label: 'Marvel Anime', color: '#c996d1', connected: false,
+    summary: 'El estudio Madhouse firma dos historias animadas de Iron Man y los Avengers.',
+    films: ['rise-technovore', 'avengers-confidential']
+  },
+  {
+    id: 'heroes-united', label: 'Iron Man · Heroes United', color: '#fcc88c',
+    summary: 'Iron Man se asocia primero con Hulk y luego con el Capitán América.',
+    films: ['heroes-united-hulk', 'heroes-united-cap']
+  },
+  {
+    id: 'animation-others', label: 'Otras aventuras animadas', color: '#a9bccf', connected: false,
+    summary: 'Tres especiales y películas con equipos y protagonistas de historias independientes.',
+    films: ['big-hero-6', 'frost-fight', 'hulk-monsters']
+  }
 ];
 
-export const multiverseNodes = [
+const highlights = [
   {
-    id: 'spider-man-2002', movieId: 'spider-man-2002', label: 'Spider-Man', year: 2002, lane: 'raimi', x: 190, y: 92,
+    id: 'spider-man-2002', label: 'Spider-Man',
     summary: 'Peter Parker adquiere sus poderes y se enfrenta a Norman Osborn, el Duende Verde que reaparece en No Way Home.',
     source: sony + 'spiderman'
   },
   {
-    id: 'spider-man-2', movieId: 'spider-man-2', label: 'Spider-Man 2', year: 2004, lane: 'raimi', x: 305, y: 92,
+    id: 'spider-man-2', label: 'Spider-Man 2',
     summary: 'Los experimentos del doctor Otto Octavius lo convierten en Doctor Octopus. Otto volverá a cruzarse con Peter en No Way Home.',
     source: sony + 'spiderman2'
   },
   {
-    id: 'spider-man-3', movieId: 'spider-man-3', label: 'Spider-Man 3', year: 2007, lane: 'raimi', x: 420, y: 92,
+    id: 'spider-man-3', label: 'Spider-Man 3',
     summary: 'Flint Marko se convierte en el Hombre de Arena y se cruza con el Peter de Tobey Maguire antes de regresar en No Way Home.',
     source: sony + 'spiderman3'
   },
   {
-    id: 'amazing-spider-man', movieId: 'amazing-spider-man', label: 'The Amazing Spider-Man', year: 2012, lane: 'webb', x: 255, y: 183,
+    id: 'amazing-spider-man', label: 'The Amazing Spider-Man',
     summary: 'El Peter de Andrew Garfield investiga el pasado de sus padres y se enfrenta al doctor Curt Connors, el Lagarto.',
     source: sony + 'theamazingspiderman'
   },
   {
-    id: 'amazing-spider-man-2', movieId: 'amazing-spider-man-2', label: 'The Amazing Spider-Man 2', year: 2014, lane: 'webb', x: 420, y: 183,
+    id: 'amazing-spider-man-2', label: 'The Amazing Spider-Man 2',
     summary: 'Electro amenaza a Nueva York. La muerte de Gwen Stacy marca a este Peter y da sentido a su rescate de MJ en No Way Home.',
     source: sony + 'theamazingspiderman2'
   },
   {
-    id: 'civil-war', movieId: 'civil-war', label: 'Civil War', year: 2016, lane: 'mcu-spider', x: 190, y: 276,
+    id: 'civil-war', label: 'Civil War',
     summary: 'Tony Stark recluta al Peter Parker de Tom Holland cuando los Avengers se dividen. Es su debut en el MCU.',
     source: sony + 'spidermanhomecoming'
   },
   {
-    id: 'homecoming', movieId: 'homecoming', label: 'Homecoming', year: 2017, lane: 'mcu-spider', x: 305, y: 276,
+    id: 'homecoming', label: 'Homecoming',
     summary: 'Peter vuelve a Queens y se enfrenta al Buitre mientras descubre qué clase de héroe quiere ser.',
     source: sony + 'spidermanhomecoming'
   },
   {
-    id: 'far-from-home', movieId: 'far-from-home', label: 'Far From Home', year: 2019, lane: 'mcu-spider', x: 420, y: 276,
+    id: 'far-from-home', label: 'Far From Home',
     summary: 'Tras Endgame, Peter se enfrenta a Mysterio. La revelación pública de su identidad desencadena No Way Home.',
     source: sony + 'spidermanfarfromhome'
   },
   {
-    id: 'no-way-home', movieId: 'no-way-home', label: 'No Way Home', year: 2021, lane: 'crossover', x: 565, y: 185,
+    id: 'no-way-home', label: 'No Way Home',
     summary: 'Un hechizo de Doctor Strange abre el paso a otras realidades. Los Peter Parker de Tobey Maguire, Andrew Garfield y Tom Holland se reúnen para ayudar a los villanos que llegaron de sus mundos.',
     source: spiderCrossover, status: 'crossover'
   },
   {
-    id: 'brand-new-day', movieId: 'brand-new-day', label: 'Brand New Day', year: 2026, lane: 'mcu-spider', x: 805, y: 92,
+    id: 'brand-new-day', label: 'Brand New Day',
     summary: 'La historia de Tom Holland continúa después del hechizo. Peter protege Nueva York en un mundo que ya no lo recuerda.',
     source: sony + 'spidermanbrandnewday'
   },
   {
-    id: 'x-men', movieId: 'x-men', label: 'X-Men', year: 2000, lane: 'fox', x: 190, y: 365,
+    id: 'x-men', label: 'X-Men',
     summary: 'La saga de Fox presenta el conflicto entre Charles Xavier y Magneto. Doomsday recupera a varios intérpretes de estos X-Men, entre ellos Patrick Stewart, Ian McKellen y James Marsden.',
     source: doomsdayCast
   },
   {
-    id: 'days-of-future-past', movieId: 'days-of-future-past', label: 'Days of Future Past', year: 2014, lane: 'fox', x: 380, y: 365,
+    id: 'days-of-future-past', label: 'Days of Future Past',
     summary: 'Wolverine viaja al pasado para impedir un futuro dominado por los Centinelas. La película reúne a dos generaciones de los X-Men de Fox.',
-    source: fox + 'x-men-days-of-future-past'
+    source: futurePast, status: 'crossover'
   },
   {
-    id: 'deadpool-wolverine', movieId: 'deadpool-wolverine', label: 'Deadpool & Wolverine', year: 2024, lane: 'fox', x: 685, y: 365,
+    id: 'deadpool-wolverine', label: 'Deadpool & Wolverine',
     summary: 'Wade cruza realidades con ayuda de una variante de Wolverine y conoce al Gambito de Channing Tatum. Disney confirma que ese Gambito vuelve en Doomsday.',
-    source: doomsdayCast
+    source: doomsdayCast, status: 'crossover'
   },
   {
-    id: 'endgame', movieId: 'endgame', label: 'Endgame', year: 2019, lane: 'mcu', x: 430, y: 448,
+    id: 'endgame', label: 'Endgame',
     summary: 'La derrota de Thanos cambia el equipo original. Los hermanos Russo explican que retomaron la historia de Doomsday desde el desenlace de Endgame.',
     source: doomsdayDirectors
   },
   {
-    id: 'multiverse-madness', movieId: 'multiverse-madness', label: 'Multiverse of Madness', year: 2022, lane: 'mcu', x: 815, y: 242,
+    id: 'multiverse-madness', label: 'Multiverse of Madness',
     summary: 'Doctor Strange y América Chávez exploran realidades alternativas. Disney+ incluye esta película en su guía previa a Doomsday para repasar el multiverso.',
     source: doomsdayGuide
   },
   {
-    id: 'wakanda-forever', movieId: 'wakanda-forever', label: 'Wakanda Forever', year: 2022, lane: 'mcu', x: 605, y: 448,
+    id: 'wakanda-forever', label: 'Wakanda Forever',
     summary: 'Shuri asume el manto de Black Panther y Wakanda conoce a Namor y Talokan. Wakandianos y talokaniles figuran en el reparto oficial de Doomsday.',
     source: doomsdayCast
   },
   {
-    id: 'thunderbolts', movieId: 'thunderbolts', label: 'Thunderbolts*', year: 2025, lane: 'mcu', x: 785, y: 448,
+    id: 'thunderbolts', label: 'Thunderbolts*',
     summary: 'Yelena, Bucky y los demás integrantes forman los Nuevos Avengers. Doomsday reúne a ese equipo con los Avengers y otros grupos.',
     source: doomsdayCast
   },
   {
-    id: 'fantastic-four-first-steps', movieId: 'fantastic-four-first-steps', label: 'Los Cuatro Fantásticos', year: 2025, lane: 'fantastic-four', x: 980, y: 448,
+    id: 'fantastic-four-first-steps', label: 'Los Cuatro Fantásticos',
     summary: 'Reed, Sue, Johnny y Ben defienden la Tierra-828 de Galactus. Los cuatro integrantes regresan en el reparto anunciado de Doomsday.',
     source: 'https://thewaltdisneycompany.com/news/fantastic-four-first-steps-cast/'
   },
   {
-    id: 'avengers-doomsday', label: 'Avengers: Doomsday', year: 2026, lane: 'doomsday', x: 1170, y: 250, status: 'announced',
+    id: 'avengers-doomsday', label: 'Avengers: Doomsday', year: 2026, status: 'announced',
     summary: 'Marvel anuncia el encuentro de los Avengers, los Nuevos Avengers, los Cuatro Fantásticos, los X-Men, Wakanda y Talokan frente a Doctor Doom, interpretado por Robert Downey Jr.',
     source: doomsdayCast
   }
 ];
 
-export const multiverseEdges = [
-  { from: 'spider-man-2002', to: 'spider-man-2', kind: 'continuity' },
-  { from: 'spider-man-2', to: 'spider-man-3', kind: 'continuity' },
-  { from: 'amazing-spider-man', to: 'amazing-spider-man-2', kind: 'continuity' },
-  { from: 'civil-war', to: 'homecoming', kind: 'continuity' },
-  { from: 'homecoming', to: 'far-from-home', kind: 'continuity' },
+const specialEdges = [
   { from: 'spider-man-3', to: 'no-way-home', kind: 'crossover', label: 'Llega Peter de Tobey Maguire', source: spiderCrossover },
   { from: 'amazing-spider-man-2', to: 'no-way-home', kind: 'crossover', label: 'Llega Peter de Andrew Garfield', source: spiderCrossover },
   { from: 'far-from-home', to: 'no-way-home', kind: 'crossover', label: 'El hechizo de Doctor Strange abre el cruce', source: spiderCrossover },
+  { from: 'venom-carnage', to: 'no-way-home', kind: 'crossover', label: 'Eddie Brock pasa brevemente al MCU durante los créditos', source: venomCrossover },
   { from: 'no-way-home', to: 'brand-new-day', kind: 'continuity', label: 'Continúa el Peter de Tom Holland' },
-  { from: 'x-men', to: 'days-of-future-past', kind: 'continuity' },
+  { from: 'iron-man-2', to: 'avengers', kind: 'continuity', label: 'Tony Stark se incorpora al equipo', source: doomsdayGuide },
+  { from: 'thor', to: 'avengers', kind: 'continuity', label: 'Thor se une a los Avengers para detener a Loki', source: doomsdayGuide },
+  { from: 'first-avenger', to: 'avengers', kind: 'continuity', label: 'Steve Rogers se incorpora al equipo', source: doomsdayGuide },
+  { from: 'incredible-hulk', to: 'avengers', kind: 'continuity', label: 'Bruce Banner se incorpora al equipo', source: doomsdayGuide },
+  { from: 'age-of-ultron', to: 'civil-war', kind: 'continuity', label: 'La destrucción de Sokovia divide al equipo' },
+  { from: 'winter-soldier', to: 'civil-war', kind: 'continuity', label: 'La historia de Steve y Bucky continúa' },
+  { from: 'ragnarok', to: 'infinity-war', kind: 'continuity', label: 'Thanos intercepta a los supervivientes de Asgard' },
+  { from: 'guardians-2', to: 'infinity-war', kind: 'continuity', label: 'Los Guardianes y los Avengers luchan contra Thanos', source: doomsdayGuide },
+  { from: 'black-panther', to: 'infinity-war', kind: 'continuity', label: 'Los Avengers y Wakanda defienden la Gema de la Mente' },
+  { from: 'ant-man-wasp', to: 'endgame', kind: 'continuity', label: 'Scott propone recurrir al Reino Cuántico', source: doomsdayGuide },
+  { from: 'captain-marvel', to: 'endgame', kind: 'continuity', label: 'Carol Danvers acude en ayuda de los Avengers', source: doomsdayGuide },
+  { from: 'endgame', to: 'far-from-home', kind: 'continuity', label: 'Peter asume la pérdida de Tony Stark', source: sony + 'spidermanfarfromhome' },
+  { from: 'x-men-first-class', to: 'days-of-future-past', kind: 'crossover', label: 'Dos generaciones de X-Men coinciden por el viaje de 1973', source: futurePast },
+  { from: 'days-of-future-past', to: 'x-men-apocalypse', kind: 'continuity', label: 'La saga sigue el pasado reescrito', source: futurePast },
+  { from: 'x-men-apocalypse', to: 'dark-phoenix', kind: 'continuity' },
   { from: 'days-of-future-past', to: 'deadpool-wolverine', kind: 'context', label: 'Variantes y legado de los X-Men de Fox' },
-  { from: 'endgame', to: 'wakanda-forever', kind: 'continuity' },
-  { from: 'wakanda-forever', to: 'thunderbolts', kind: 'continuity' },
+  { from: 'logan', to: 'deadpool-wolverine', kind: 'crossover', label: 'Wade visita la tumba de Logan y se encuentra con Laura', source: deadpoolScript },
+  { from: 'silver-surfer', to: 'deadpool-wolverine', kind: 'crossover', label: 'Chris Evans reaparece como Johnny Storm', source: deadpoolCameos },
+  { from: 'blade-trinity', to: 'deadpool-wolverine', kind: 'crossover', label: 'Wesley Snipes vuelve como Blade', source: deadpoolCameos },
+  { from: 'elektra', to: 'deadpool-wolverine', kind: 'crossover', label: 'Jennifer Garner vuelve como Elektra', source: deadpoolCameos },
   { from: 'days-of-future-past', to: 'avengers-doomsday', kind: 'announced', label: 'Regresan intérpretes de los X-Men de Fox', source: doomsdayCast },
   { from: 'deadpool-wolverine', to: 'avengers-doomsday', kind: 'announced', label: 'Gambito de Channing Tatum', source: doomsdayCast },
   { from: 'endgame', to: 'avengers-doomsday', kind: 'context', label: 'El desenlace de Endgame es el punto de partida', source: doomsdayDirectors },
@@ -136,3 +325,64 @@ export const multiverseEdges = [
   { from: 'thunderbolts', to: 'avengers-doomsday', kind: 'announced', label: 'Los Nuevos Avengers', source: doomsdayCast },
   { from: 'fantastic-four-first-steps', to: 'avengers-doomsday', kind: 'announced', label: 'Los Cuatro Fantásticos de la Tierra-828', source: doomsdayDirectors }
 ];
+
+const filmStart = 326;
+const filmSpacing = 140;
+const laneStart = 94;
+const laneSpacing = 112;
+const horizontalStops = {
+  'no-way-home': 856,
+  'brand-new-day': 1020,
+  'x-men-apocalypse': 900,
+  'dark-phoenix': 1040,
+  'deadpool-wolverine': 1100,
+  'fantastic-four-first-steps': 1060,
+  'avengers-doomsday': 1580
+};
+const highlightById = new Map(highlights.map(node => [node.id, node]));
+const assignedFilms = new Set(routes.flatMap(route => route.films));
+
+export function createMultiverseGraph(movies) {
+  const movieById = new Map(movies.map(movie => [movie.id, movie]));
+  const available = routes.map(route => ({
+    ...route, films: route.films.filter(id => movieById.has(id) || id === 'avengers-doomsday')
+  })).filter(route => route.films.length);
+  const unassigned = [...movieById.keys()].filter(id => !assignedFilms.has(id));
+  if (unassigned.length) available.push({
+    id: 'more-films', label: 'Otras películas del catálogo', color: '#a9bccf', connected: false,
+    summary: 'Películas del catálogo que aún no tienen una conexión asignada.',
+    films: unassigned
+  });
+
+  const lanes = available.map((route, index) => ({
+    ...route, y: laneStart + index * laneSpacing, connected: route.connected ?? true
+  }));
+  const laneById = new Map(lanes.map(lane => [lane.id, lane]));
+  const nodes = lanes.flatMap(lane => lane.films.map((id, index) => {
+    const movie = movieById.get(id);
+    const anchorLane = id === 'no-way-home' ? laneById.get('webb') ?? lane : lane;
+    return {
+      id, movieId: movie?.id, label: movie?.title, year: movie?.year,
+      source: movie?.source,
+      ...highlightById.get(id),
+      lane: lane.id,
+      x: horizontalStops[id] ?? filmStart + index * filmSpacing,
+      y: anchorLane.y
+    };
+  }));
+
+  const connectedIds = new Set(nodes.map(node => node.id));
+  const edges = lanes.filter(lane => lane.connected).flatMap(lane =>
+    lane.films.slice(1).flatMap((to, index) => (
+      lane.singles?.includes(to) ? [] : [{ from: lane.films[index], to, kind: 'continuity' }]
+    ))
+  ).concat(specialEdges.filter(edge => connectedIds.has(edge.from) && connectedIds.has(edge.to)));
+
+  return {
+    width: Math.max(...nodes.map(node => node.x)) + 188,
+    height: lanes.at(-1).y + 94,
+    lanes,
+    nodes,
+    edges
+  };
+}

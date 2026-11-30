@@ -405,8 +405,11 @@
     },
     "venom": {
       "title": "Venom",
-      "url": "https://i.etsystatic.com/15375993/r/il/493ed1/1487346648/il_fullxfull.1487346648_9yti.jpg",
-      "source": "https://www.etsy.com/in-en/listing/596234604/poster-of-venom-2018-digital-download"
+      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venom_onesheet_1400x2100_0.jpg?itok=1I2LVyst",
+      "source": "https://www.sonypictures.com/movies/venom",
+      "year": 2018,
+      "file": "assets/posters/venom.jpg",
+      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venom_onesheet_1400x2100_0.jpg?itok=1I2LVyst"
     },
     "spider-man-into-the-spider-verse": {
       "title": "Spider-Man: Into the Spider-Verse",
@@ -552,6 +555,38 @@
       "year": 2026,
       "file": "assets/posters/avengers-doomsday.jpg",
       "fileSource": "https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_final_poster_53e86aac.jpeg?region=370,0,560,730&width=420"
+    },
+    "venom-carnage": {
+      "title": "Venom: Let There Be Carnage",
+      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venomlettherebecarnage_onesheet_1400x2100.jpg?itok=L-1lbMYu",
+      "source": "https://www.sonypictures.com/movies/venomlettherebecarnage",
+      "year": 2021,
+      "file": "assets/posters/venom-carnage.jpg",
+      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venomlettherebecarnage_onesheet_1400x2100.jpg?itok=L-1lbMYu"
+    },
+    "venom-last-dance": {
+      "title": "Venom: The Last Dance",
+      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venomthelastdance_onesheet_1400x2100_rating.jpg?itok=FaJYCWE4",
+      "source": "https://www.sonypictures.com/movies/venomthelastdance",
+      "year": 2024,
+      "file": "assets/posters/venom-last-dance.jpg",
+      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venomthelastdance_onesheet_1400x2100_rating.jpg?itok=FaJYCWE4"
+    },
+    "into-spider-verse": {
+      "title": "Spider-Man: Into the Spider-Verse",
+      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spidermanintothespiderverse_onesheet_1400x2100_2026.jpg?itok=C7PWnY6k",
+      "source": "https://www.sonypictures.com/movies/spidermanintothespiderverse",
+      "year": 2018,
+      "file": "assets/posters/into-spider-verse.jpg",
+      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spidermanintothespiderverse_onesheet_1400x2100_2026.jpg?itok=C7PWnY6k"
+    },
+    "across-spider-verse": {
+      "title": "Spider-Man: Across the Spider-Verse",
+      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spidermanacrossthespiderverse_onesheet_1400x2100_2026.jpg?itok=VxkNuB00",
+      "source": "https://www.sonypictures.com/movies/spidermanacrossthespiderverse",
+      "year": 2023,
+      "file": "assets/posters/across-spider-verse.jpg",
+      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spidermanacrossthespiderverse_onesheet_1400x2100_2026.jpg?itok=VxkNuB00"
     }
   },
   "credit": "Imágenes promocionales de las películas; derechos de sus respectivos estudios. Las páginas de origen de cada imagen están incluidas en este archivo."

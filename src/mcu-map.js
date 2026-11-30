@@ -96,7 +96,7 @@ function ConnectionLines({ movies }) {
   }, h('g', { fill: 'none', strokeWidth: 2, strokeLinecap: 'round' }, paths));
 }
 
-export function Poster({ movie, poster, index }) {
+export function Poster({ movie, poster, index, imageAlt = 'Portada de ' + movie.title }) {
   const sources = [...new Set([poster?.file, poster?.url, poster?.fallbackUrl].filter(Boolean))];
   const [sourceIndex, setSourceIndex] = useState(0);
   const image = useRef(null);
@@ -112,7 +112,8 @@ export function Poster({ movie, poster, index }) {
       ref: image,
       'data-map-poster': movie.id,
       src: source,
-      alt: 'Portada de ' + movie.title,
+      alt: imageAlt,
+      draggable: false,
       width: 56,
       height: 56,
       loading: index < 15 ? 'eager' : 'lazy',

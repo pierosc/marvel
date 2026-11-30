@@ -210,7 +210,8 @@ export function App({ dataset, initialHash = '' }) {
 
   const map = order === 'multiverse'
     ? h(MultiverseMap, {
-      movies: films, assets, onOpenMovie: openMapFilm, onOpenIndex: openGuide,
+      movies: films, assets, stills,
+      onOpenMovie: openMapFilm, onOpenIndex: openGuide,
       onOpenTimeline: () => switchMap('release'), onFullscreen: fullscreen
     })
     : h(McuMap, {

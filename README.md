@@ -2,9 +2,9 @@
 
 [Abrir el mapa del multiverso](https://pierosc.github.io/marvel/)
 
-Las películas de Tobey Maguire, Andrew Garfield y Tom Holland tienen líneas propias que se unen en *Spider-Man: No Way Home*. Las rutas de los X-Men, los Avengers y los Cuatro Fantásticos aportan contexto para *Avengers: Doomsday*. La leyenda distingue continuidad, cruces en pantalla, anuncios del estudio y contexto narrativo.
+El mapa abarca las 96 películas del catálogo. Cada línea explica la historia que recorre. Las películas de Tobey Maguire, Andrew Garfield y Tom Holland se unen en *Spider-Man: No Way Home*. Las rutas de los X-Men, los Avengers y los Cuatro Fantásticos aportan contexto para *Avengers: Doomsday*.
 
-Selecciona una portada para abrir las diapositivas de la película. Desliza el mapa para recorrerlo en el móvil o usa los saltos a *No Way Home* y *Doomsday*. Desde el encabezado puedes abrir el índice completo o la cronología del MCU. Cada resumen tiene su propio enlace. [Abrir No Way Home](https://pierosc.github.io/marvel/#movie/no-way-home/1)
+Mantén pulsado el botón izquierdo del mouse y arrastra el mapa en cualquier dirección. En el móvil puedes deslizarlo con el dedo. El menú **Rutas** te lleva directamente a una línea. Selecciona una película para abrir sus diapositivas. [Abrir No Way Home](https://pierosc.github.io/marvel/#movie/no-way-home/1)
 
 - El orden de estreno comienza con *Iron Man* y permite saltar directamente a cualquiera de las seis fases. [Ver los estrenos](https://pierosc.github.io/marvel/#timeline)
 - El orden de la historia empieza con Steve Rogers en la Segunda Guerra Mundial. Las portadas muestran en qué época sucede cada aventura. Las historias de Deadpool y de los Cuatro Fantásticos tienen tramos propios. [Ver la cronología narrativa](https://pierosc.github.io/marvel/#timeline/story)
@@ -27,7 +27,7 @@ La portada de Pages y la entrada `linea-del-tiempo.html` incluyen el código, lo
 
 ## Abrir en una computadora
 
-Abre `Marvel-Atlas.html` directamente para presentar sin instalar dependencias. El mapa, las portadas integradas, los textos y los controles funcionan sin conexión. Los fotogramas de las diapositivas se cargan desde sus fuentes y requieren Internet. Cada fotograma tiene un pie y un enlace a la fuente.
+Abre `Marvel-Atlas.html` directamente para presentar sin instalar dependencias. El mapa, las portadas integradas, los textos y los controles funcionan sin conexión. Las imágenes externas del mapa y los fotogramas de las diapositivas se cargan desde sus fuentes y requieren Internet. Cada fotograma de las diapositivas tiene un pie y un enlace a la fuente.
 
 Para usar el servidor de desarrollo, ejecuta `npm ci`, luego `npm run dev`, y abre `http://localhost:4173`.
 
