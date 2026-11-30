@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 export const root = fileURLToPath(new URL('../', import.meta.url));
 export const browserScript = 'src/app.js';
 export const dataFiles = ['movies.json', 'other-movies.json', 'assets.json', 'stills.json'];
-export const styleFiles = ['styles.css', 'mcu-map.css'];
+export const styleFiles = ['styles.css', 'mcu-map.css', 'multiverse-map.css'];
 
 export function browserBuildOptions(production) {
   return {

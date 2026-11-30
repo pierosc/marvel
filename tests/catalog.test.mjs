@@ -60,11 +60,27 @@ test('User-visible text is escaped for safe HTML insertion', () => {
   assert.equal(escapeHtml('<img src=x onerror="alert(1)"> &'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp;');
 });
 
-test('Both Pages URLs hydrate the prerendered timeline and open movie slides using the code and styles in the document', async t => {
+test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', async t => {
   const published = new URL('../docs/', import.meta.url);
   const site = new URL('https://pierosc.github.io/marvel/');
-  const styles = await Promise.all(['styles.css','mcu-map.css'].map(name =>
+  const styles = await Promise.all(['styles.css','mcu-map.css','multiverse-map.css'].map(name =>
     readFile(new URL('../src/' + name, import.meta.url), 'utf8')));
+  async function checkPosters(app, entry) {
+    const images = [...app.querySelectorAll('#mcu-rail img[data-map-poster]')];
+    const sources = new Set();
+    for (const image of images) {
+      const id = image.dataset.mapPoster;
+      const source = image.getAttribute('src');
+      const expected = posters[id].file;
+      assert.equal(new URL(source, new URL(entry, site)).href, new URL(expected, site).href, id);
+      assert.match(expected, /^assets\/posters\/[a-z0-9-]+\.jpg$/, id);
+      assert.ok((await readFile(new URL(expected, published))).length, id);
+      sources.add(source);
+    }
+    assert.equal(sources.size, images.length);
+    return images.length;
+  }
+
   for (const entry of ['index.html', 'linea-del-tiempo.html']) {
     const page = new URL(entry, published);
     const {html, app, location, clickControl, prerenderedRail} = await openPresentation(t, '', page);
@@ -74,29 +90,52 @@ test('Both Pages URLs hydrate the prerendered timeline and open movie slides usi
     assert.ok(prerenderedRail, entry + ' must have timeline markup before scripts load');
     assert.equal(app.querySelector('#mcu-rail'), prerenderedRail, entry + ' must keep the prerendered DOM on hydration');
     assert.equal(app.querySelectorAll('#mcu-rail').length, 1, entry);
+    const noWayHome = '#mcu-rail button[data-map-movie="no-way-home"]';
+    assert.equal(app.querySelectorAll(noWayHome).length, 1, 'the crossover has one shared poster');
+    const paths = [...app.querySelectorAll('#mcu-rail path[data-to="no-way-home"][data-kind="crossover"]')];
+    assert.deepEqual(paths.map(path => path.dataset.from).sort(),
+      ['amazing-spider-man-2', 'far-from-home', 'spider-man-3']);
+    const continuation = [...app.querySelectorAll('#mcu-rail path[data-from="no-way-home"]')];
+    assert.deepEqual(continuation.map(path => path.dataset.to), ['brand-new-day']);
+    assert.ok(app.querySelector('#mcu-rail path[data-to="avengers-doomsday"][data-kind="announced"][data-from="fantastic-four-first-steps"]'));
+    assert.ok(app.querySelector('#mcu-rail path[data-to="avengers-doomsday"][data-kind="announced"][data-from="deadpool-wolverine"]'));
+    assert.equal(await checkPosters(app, entry), app.querySelectorAll('#mcu-rail button[data-multiverse-node]').length);
+    await clickControl(noWayHome);
+    assert.equal(location.hash, '#movie/no-way-home/1');
+    assert.equal(app.querySelector('#film-title').textContent, mcu.find(film => film.id === 'no-way-home').title);
+    assert.ok([...app.querySelectorAll('img')].some(img => img.src === stillsByFilm['no-way-home'][0].url), entry);
+    await clickControl('[data-action="timeline"]');
+    assert.equal(location.hash, '#multiverse');
+    assert.equal(app.ownerDocument.activeElement, app.querySelector(noWayHome));
+
+    await clickControl('[data-action="timeline"]');
+    assert.equal(location.hash, '#timeline');
     const stops = timelineStops(app);
     assert.deepEqual(stops.map(stop => stop.dataset.mapMovie), mcu.map(movie => movie.id));
-    const sources = new Set();
-    for (const stop of stops) {
-      const id = stop.dataset.mapMovie;
-      const source = stop.querySelector('img').getAttribute('src');
-      const expected = posters[id].file;
-      assert.equal(new URL(source, new URL(entry, site)).href, new URL(expected, site).href, id);
-      assert.match(expected, /^assets\/posters\/[a-z0-9-]+\.jpg$/, id);
-      assert.ok((await readFile(new URL(expected, published))).length, id);
-      sources.add(source);
-    }
-    assert.equal(sources.size, 38);
+    assert.equal(await checkPosters(app, entry), 38);
     await clickControl('#mcu-rail [data-map-movie="endgame"]');
     assert.equal(location.hash, '#movie/endgame/1');
     assert.equal(app.querySelector('#film-title').textContent, 'Avengers: Endgame');
     assert.ok([...app.querySelectorAll('img')].some(img => img.src === stillsByFilm.endgame[0].url), entry);
   }
-  for (const file of ['movies.json','other-movies.json','assets.json','stills.json','mcu-map.css','styles.css']) {
+  for (const file of ['movies.json','other-movies.json','assets.json','stills.json','mcu-map.css','multiverse-map.css','styles.css']) {
     assert.equal(await readFile(new URL('src/' + file, published), 'utf8'), await readFile(new URL('../src/' + file, import.meta.url), 'utf8'), file);
   }
   const builtScript = await readFile(new URL('src/app.js', published), 'utf8');
   assert.ok((await readFile(new URL('index.html', published), 'utf8')).includes(builtScript.replace(/<\/script/gi, '<\\/script')));
+});
+
+test('The Raimi route advances from Spider-Man 3 into the shared crossover and restores its origin', async t => {
+  const {app, location, clickControl} = await openPresentation(t);
+  const origin = '#mcu-rail button[data-map-movie="spider-man-3"]';
+  await clickControl(origin);
+  assert.equal(location.hash, '#movie/spider-man-3/1');
+  await clickControl('[data-part="2"]');
+  await clickControl('[data-action="next"]');
+  assert.equal(location.hash, '#movie/no-way-home/1');
+  await clickControl('[data-action="timeline"]');
+  assert.equal(location.hash, '#multiverse');
+  assert.equal(app.ownerDocument.activeElement, app.querySelector(origin));
 });
 
 test('Portable presentation includes photographic scene references for every movie', async () => {
@@ -162,8 +201,8 @@ async function openPresentation(t, hash = '', page = new URL('../Marvel-Atlas.ht
   return {html, app, prerenderedRail, location, document, window, clickControl, flush};
 }
 
-test('Home is a menu with an addressable point for every released MCU film', async t => {
-  const {app, location, clickControl} = await openPresentation(t);
+test('The release timeline has an addressable point for every MCU film', async t => {
+  const {app, location, clickControl} = await openPresentation(t, '#timeline');
   const links = new Set([...app.innerHTML.matchAll(/data-map-movie="([^"]+)"/g)].map(m => m[1]));
   assert.deepEqual([...links].sort(), mcu.map(m => m.id).sort());
   assert.match(app.innerHTML, /Avengers/i);
@@ -182,7 +221,7 @@ function timelineStops(app) {
 
 test('Each circular poster is one accessible action that opens its own film', async t => {
   const page = new URL('../docs/linea-del-tiempo.html', import.meta.url);
-  const {app, location, clickControl} = await openPresentation(t, '', page);
+  const {app, location, clickControl} = await openPresentation(t, '#timeline', page);
   const map = app.innerHTML;
   const stops = timelineStops(app);
   assert.equal(stops.length, mcu.length);
@@ -216,7 +255,7 @@ test('Each circular poster is one accessible action that opens its own film', as
 });
 
 test('All six phases share one timeline with a distinct matching poster in each clickable stop', async t => {
-  const { app } = await openPresentation(t);
+  const { app } = await openPresentation(t, '#timeline');
   const html = app.innerHTML;
   assert.equal([...html.matchAll(/id="mcu-rail"/g)].length, 1);
   assert.match(html, /data-map-step="-1"/);

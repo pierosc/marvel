@@ -392,8 +392,11 @@
     },
     "x-men": {
       "title": "X-Men",
-      "url": "https://artofthemovies.co.uk/cdn/shop/files/IMG_1763.jpg?v=1763145114&width=1445",
-      "source": "https://artofthemovies.co.uk/products/x-men-2000-stylcc-ds-os-01"
+      "url": "https://lumiere-a.akamaihd.net/v1/images/x-men_584x800_a3b88d5a.jpeg?region=0,0,584,800&width=380",
+      "source": "https://www.20thcenturystudios.com/movies/x-men",
+      "year": 2000,
+      "file": "assets/posters/x-men.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/x-men_584x800_a3b88d5a.jpeg?region=0,0,584,800&width=380"
     },
     "spider-man": {
       "title": "Spider-Man",
@@ -493,6 +496,62 @@
       "year": 2014,
       "url": "https://thanhnien.mediacdn.vn/uploaded/minhnguyet/2016_05_31/phimhay17_IMQJ.jpg?width=500",
       "source": "https://thanhnien.vn/20-bo-phim-danh-cho-thieu-nhi-dang-xem-nhat-moi-thoi-dai-185565881.htm"
+    },
+    "spider-man-2002": {
+      "title": "Spider-Man",
+      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spiderman_onesheet_1400x2100.jpg?itok=ygj3ZIim",
+      "source": "https://www.sonypictures.com/movies/spiderman",
+      "year": 2002,
+      "file": "assets/posters/spider-man-2002.jpg",
+      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spiderman_onesheet_1400x2100.jpg?itok=ygj3ZIim"
+    },
+    "spider-man-2": {
+      "title": "Spider-Man 2",
+      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spiderman2_onesheet_1400x2100_0.jpg?itok=uGesUpW-",
+      "source": "https://www.sonypictures.com/movies/spiderman2",
+      "year": 2004,
+      "file": "assets/posters/spider-man-2.jpg",
+      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spiderman2_onesheet_1400x2100_0.jpg?itok=uGesUpW-"
+    },
+    "spider-man-3": {
+      "title": "Spider-Man 3",
+      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spiderman3_onesheet_1400x2100_0.jpg?itok=_r2cL10k",
+      "source": "https://www.sonypictures.com/movies/spiderman3",
+      "year": 2007,
+      "file": "assets/posters/spider-man-3.jpg",
+      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spiderman3_onesheet_1400x2100_0.jpg?itok=_r2cL10k"
+    },
+    "amazing-spider-man": {
+      "title": "The Amazing Spider-Man",
+      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/theamazingspiderman_onesheet_1400x2100.jpg?itok=nt2TuVx1",
+      "source": "https://www.sonypictures.com/movies/theamazingspiderman",
+      "year": 2012,
+      "file": "assets/posters/amazing-spider-man.jpg",
+      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/theamazingspiderman_onesheet_1400x2100.jpg?itok=nt2TuVx1"
+    },
+    "amazing-spider-man-2": {
+      "title": "The Amazing Spider-Man 2",
+      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/theamazingspiderman2_onesheet_1400x2100_0.jpg?itok=jlh6hBt3",
+      "source": "https://www.sonypictures.com/movies/theamazingspiderman2",
+      "year": 2014,
+      "file": "assets/posters/amazing-spider-man-2.jpg",
+      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/theamazingspiderman2_onesheet_1400x2100_0.jpg?itok=jlh6hBt3"
+    },
+    "days-of-future-past": {
+      "title": "X-Men: Days of Future Past",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/x-men_dofp_584x800_ka_01_1f52bc15.jpeg?region=0,0,584,800&width=380",
+      "source": "https://www.20thcenturystudios.com/movies/x-men-days-of-future-past",
+      "year": 2014,
+      "file": "assets/posters/days-of-future-past.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/x-men_dofp_584x800_ka_01_1f52bc15.jpeg?region=0,0,584,800&width=380"
+    },
+    "avengers-doomsday": {
+      "title": "Avengers: Doomsday",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_final_poster_53e86aac.jpeg?region=370,0,560,730&width=420",
+      "source": "https://movies.disney.com/avengers-doomsday",
+      "year": 2026,
+      "file": "assets/posters/avengers-doomsday.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_final_poster_53e86aac.jpeg?region=370,0,560,730&width=420"
     }
   },
   "credit": "Imágenes promocionales de las películas; derechos de sus respectivos estudios. Las páginas de origen de cada imagen están incluidas en este archivo."

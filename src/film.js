@@ -33,6 +33,7 @@ const iron = [
 ];
 
 function FilmHeader({ mapUrl, onTimeline, onIndex, onFullscreen }) {
+  const multiverse = mapUrl === '#multiverse';
   function followTimeline(event) {
     if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
@@ -41,14 +42,15 @@ function FilmHeader({ mapUrl, onTimeline, onIndex, onFullscreen }) {
 
   return h('header', { className: 'bar' },
     h('a', {
-      className: 'brand', href: mapUrl, 'aria-label': 'Marvel Atlas, línea del tiempo', onClick: followTimeline
+      className: 'brand', href: mapUrl, 'aria-label': multiverse ? 'Marvel Atlas, mapa del multiverso' : 'Marvel Atlas, línea del tiempo',
+      onClick: followTimeline
     }, h('b', null, 'MARVEL'), h('span', null, 'ATLAS')),
     h('nav', null,
       h('button', { type: 'button', 'data-action': 'index', onClick: () => onIndex() },
         h(Glyph, { name: 'index' }), h('span', null, 'Buscar película')
       ),
       h('button', { type: 'button', 'data-action': 'timeline', onClick: onTimeline },
-        h(Glyph, { name: 'time' }), h('span', null, 'Volver a la línea')
+        h(Glyph, { name: 'time' }), h('span', null, multiverse ? 'Volver al mapa' : 'Volver a la línea')
       ),
       h('button', {
         type: 'button', className: 'square', 'data-action': 'full', 'aria-label': 'Pantalla completa',

@@ -96,7 +96,7 @@ function ConnectionLines({ movies }) {
   }, h('g', { fill: 'none', strokeWidth: 2, strokeLinecap: 'round' }, paths));
 }
 
-function Poster({ movie, poster, index }) {
+export function Poster({ movie, poster, index }) {
   const sources = [...new Set([poster?.file, poster?.url, poster?.fallbackUrl].filter(Boolean))];
   const [sourceIndex, setSourceIndex] = useState(0);
   const image = useRef(null);
@@ -300,7 +300,7 @@ function closeMenu(menu, restoreFocus) {
   if (restoreFocus) menu.querySelector('summary')?.focus({ preventScroll: true });
 }
 
-export function McuMap({ movies, assets = {}, order = 'release', onOpenMovie, onOpenIndex, onChangeOrder, onFullscreen }) {
+export function McuMap({ movies, assets = {}, order = 'release', onOpenMovie, onOpenIndex, onOpenMultiverse, onChangeOrder, onFullscreen }) {
   const railRef = useRef(null);
   const menuRef = useRef(null);
   const { atStart, atEnd, phase } = useRailControls(railRef, order);
@@ -363,19 +363,22 @@ export function McuMap({ movies, assets = {}, order = 'release', onOpenMovie, on
     });
   }));
 
-  return h('main', { id: 'content', className: 'mmap' },
+  return h('main', { id: 'content', className: 'mmap', tabIndex: -1 },
     h('header', { className: 'mmap-head' },
       h('h1', null, 'Cronología del ', h('b', null, 'MCU')),
-      h(TimelineMenu, {
-        story,
-        menuRef,
-        phase,
-        onJump: menuAction(jumpToPhase),
-        onOpenMovie: menuAction(onOpenMovie),
-        onOpenIndex: menuAction(onOpenIndex),
-        onChangeOrder: menuAction(changeOrder),
-        onFullscreen: menuAction(onFullscreen)
-      })
+      h('div', { className: 'mmap-tools' },
+        h('button', { type: 'button', 'data-action': 'multiverse', onClick: onOpenMultiverse }, 'Mapa del multiverso'),
+        h(TimelineMenu, {
+          story,
+          menuRef,
+          phase,
+          onJump: menuAction(jumpToPhase),
+          onOpenMovie: menuAction(onOpenMovie),
+          onOpenIndex: menuAction(onOpenIndex),
+          onChangeOrder: menuAction(changeOrder),
+          onFullscreen: menuAction(onFullscreen)
+        })
+      )
     ),
     h('section', { className: 'mmap-stage', 'aria-label': story ? 'Orden de la historia, por continuidad' : 'Orden de estreno' },
       h(TimelineArrow, { direction: -1, disabled: atStart, onStep: direction => slideRail(railRef.current, direction) }),

@@ -28,6 +28,18 @@
   letter-spacing: -.035em;
 }
 .mmap-head h1 b { font-weight: 750; color: var(--axis); }
+.mmap-tools { display: flex; align-items: center; gap: clamp(2px, 1vw, 12px); }
+.mmap-tools > button {
+  min-height: 44px;
+  padding: 4px 10px;
+  color: var(--axis);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font: 650 .875rem/1.25 'DM Sans', Arial, sans-serif;
+}
+.mmap-tools > button:hover { background: #ebe5da; }
 .mmap svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 
 .mmap-stage {

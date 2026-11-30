@@ -3,17 +3,26 @@ import { getStored, narrativeLanes, saveStored } from './catalog.js';
 import { chapters, Film } from './film.js';
 import { GuideIndex } from './guide-index.js';
 import { McuMap } from './mcu-map.js';
+import { MultiverseMap } from './multiverse-map.js';
 
-const title = 'Cronología del MCU | Marvel Atlas';
+const titles = {
+  multiverse: 'Mapa del multiverso | Marvel Atlas',
+  release: 'Cronología del MCU | Marvel Atlas',
+  story: 'Cronología del MCU | Marvel Atlas'
+};
 const storageKey = 'marvel-atlas-seen';
 const focus = element => element?.focus({ preventScroll: true });
-const mapHash = order => order === 'story' ? '#timeline/story' : '#timeline';
+const mapHashes = { multiverse: '#multiverse', release: '#timeline', story: '#timeline/story' };
+const startPosition = { scrollY: 0, offset: null, scrollTop: 0, movieId: null };
 
-function readRoute(hash, films, current) {
+function readRoute(hash, films, current, savedMap) {
   const [section, id, part] = hash.slice(1).split('/');
-  const order = section === 'timeline' ? (id === 'story' ? 'story' : 'release') : current.order;
+  let order = current.order;
+  if (section === 'timeline') order = id === 'story' ? 'story' : 'release';
+  if (!section || section === 'multiverse') order = 'multiverse';
   const movie = section === 'movie' && films.find(film => film.id === id);
   if (!movie) return { ...current, order, filmIndex: -1 };
+  if (savedMap === 'multiverse' || savedMap === 'release' || savedMap === 'story') order = savedMap;
 
   const deck = current.deck.some(film => film.id === id)
     ? current.deck
@@ -36,13 +45,13 @@ export function App({ dataset, initialHash = '' }) {
   const [mcu, other, assets = {}, stills = {}] = dataset;
   const films = useMemo(() => [...mcu, ...other].map((film, index) => ({ ...film, _index: index })), [mcu, other]);
   const [view, setView] = useState(() => readRoute(initialHash, films, {
-    order: 'release', deck: films.filter(film => film.universe === 'mcu'), filmIndex: -1, chapter: 0
+    order: 'multiverse', deck: films.filter(film => film.universe === 'mcu'), filmIndex: -1, chapter: 0
   }));
   const [notes, setNotes] = useState(false);
   const [seen, setSeen] = useState([]);
   const [guide, setGuide] = useState(null);
   const guideTrigger = useRef(null);
-  const mapPosition = useRef({ scrollY: 0, offset: null, movieId: null });
+  const mapPositions = useRef({});
   const pendingFocus = useRef(null);
   const { order, deck, filmIndex, chapter } = view;
   const movie = deck[filmIndex];
@@ -50,13 +59,17 @@ export function App({ dataset, initialHash = '' }) {
   useEffect(() => {
     const saved = getStored(storageKey, []);
     if (Array.isArray(saved)) setSeen(saved);
-    // The server renders the release map. Resolve deep links after hydration.
-    if (location.hash !== initialHash) setView(current => readRoute(location.hash, films, current));
+    // The server renders the multiverse map. Resolve deep links after hydration.
+    const savedMap = history.state?.marvelAtlasMap;
+    if (location.hash !== initialHash || savedMap) {
+      setView(current => readRoute(location.hash, films, current, savedMap));
+    }
   }, [films, initialHash]);
 
   useEffect(() => {
     function handleHashChange() {
-      const next = readRoute(location.hash, films, view);
+      if (location.hash === '#content') return;
+      const next = readRoute(location.hash, films, view, history.state?.marvelAtlasMap);
       if (next.filmIndex < 0) pendingFocus.current = { restoreMap: true };
       setView(next);
     }
@@ -65,18 +78,22 @@ export function App({ dataset, initialHash = '' }) {
   }, [films, view]);
 
   useLayoutEffect(() => {
-    document.title = movie ? movie.title + ' · ' + chapters[chapter] + ' | Marvel Atlas' : title;
+    document.title = movie ? movie.title + ' · ' + chapters[chapter] + ' | Marvel Atlas' : titles[order];
     const pending = pendingFocus.current;
     pendingFocus.current = null;
     if (pending?.restoreMap) {
-      const { scrollY, offset, movieId } = mapPosition.current;
+      const { scrollY, offset, scrollTop, movieId } = mapPositions.current[order] || startPosition;
       const rail = document.querySelector('#mcu-rail');
       const station = movieId && rail && [...rail.querySelectorAll('[data-map-movie]')]
         .find(element => element.dataset.mapMovie === movieId);
-      if (rail && offset !== null) rail.scrollLeft = offset;
-      else station?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
+      if (rail && offset !== null) {
+        rail.scrollLeft = offset;
+        rail.scrollTop = scrollTop;
+      } else {
+        station?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
+      }
       window.scrollTo({ top: scrollY, behavior: 'instant' });
-      focus(station);
+      focus(station || document.querySelector('#content'));
     } else if (pending?.filmTitle) {
       window.scrollTo({ top: 0, behavior: 'instant' });
       focus(document.querySelector('#film-title'));
@@ -85,14 +102,15 @@ export function App({ dataset, initialHash = '' }) {
     } else if (pending?.trigger?.isConnected) {
       focus(pending.trigger);
     }
-  }, [view, movie, chapter, guide]);
+  }, [view, movie, chapter, guide, order]);
 
   function navigate(nextDeck, index, part, selector) {
     if (!nextDeck[index] || !chapters[part]) return;
     const wasMap = !movie;
     const hash = '#movie/' + nextDeck[index].id + '/' + (part + 1);
-    if (wasMap) history.pushState(null, '', hash);
-    else history.replaceState(null, '', hash);
+    const entry = { marvelAtlasMap: order };
+    if (wasMap) history.pushState(entry, '', hash);
+    else history.replaceState(entry, '', hash);
     if (wasMap) pendingFocus.current = { filmTitle: true };
     else if (selector) pendingFocus.current = { selector };
     setView({ order, deck: nextDeck, filmIndex: index, chapter: part });
@@ -120,36 +138,49 @@ export function App({ dataset, initialHash = '' }) {
   });
 
   function rememberMapPosition(movieId) {
-    mapPosition.current = {
+    const rail = document.querySelector('#mcu-rail');
+    mapPositions.current[order] = {
       scrollY: window.scrollY,
-      offset: document.querySelector('#mcu-rail')?.scrollLeft ?? null,
+      offset: rail?.scrollLeft ?? null,
+      scrollTop: rail?.scrollTop ?? 0,
       movieId
     };
   }
 
-  function openMapFilm(id) {
+  function openMapFilm(id, routeIds) {
     const selected = films.find(film => film.id === id);
     if (!selected) return;
     rememberMapPosition(id);
     const universe = films.filter(film => film.universe === selected.universe);
-    const nextDeck = order === 'story' && selected.universe === 'mcu'
+    const route = routeIds?.map(movieId => films.find(film => film.id === movieId)).filter(Boolean);
+    const defaultDeck = order === 'story' && selected.universe === 'mcu'
       ? narrativeLanes(universe).flatMap(lane => lane.items)
       : universe;
+    const nextDeck = route?.includes(selected) ? route : defaultDeck;
     setNotes(false);
     navigate(nextDeck, nextDeck.findIndex(film => film.id === id), 0);
   }
 
   function returnToMap() {
-    if (!mapPosition.current.movieId) mapPosition.current.movieId = movie.id;
-    history.pushState(null, '', mapHash(order));
+    if (!mapPositions.current[order]?.movieId) {
+      mapPositions.current[order] = { ...(mapPositions.current[order] || startPosition), movieId: movie.id };
+    }
+    history.pushState(null, '', mapHashes[order]);
     pendingFocus.current = { restoreMap: true };
     setView({ ...view, filmIndex: -1 });
   }
 
   function changeOrder(nextOrder) {
-    history.replaceState(null, '', mapHash(nextOrder));
-    mapPosition.current = { ...mapPosition.current, offset: 0, movieId: null };
+    history.replaceState(null, '', mapHashes[nextOrder]);
+    mapPositions.current[nextOrder] = { ...startPosition, scrollY: window.scrollY, offset: 0 };
     pendingFocus.current = { selector: '.mmap-menu > summary' };
+    setView({ ...view, order: nextOrder });
+  }
+
+  function switchMap(nextOrder) {
+    rememberMapPosition();
+    history.pushState(null, '', mapHashes[nextOrder]);
+    pendingFocus.current = { restoreMap: true };
     setView({ ...view, order: nextOrder });
   }
 
@@ -177,18 +208,25 @@ export function App({ dataset, initialHash = '' }) {
     saveStored(storageKey, next);
   }
 
+  const map = order === 'multiverse'
+    ? h(MultiverseMap, {
+      movies: films, assets, onOpenMovie: openMapFilm, onOpenIndex: openGuide,
+      onOpenTimeline: () => switchMap('release'), onFullscreen: fullscreen
+    })
+    : h(McuMap, {
+      key: order, movies: films, assets, order, onOpenMovie: openMapFilm, onOpenIndex: openGuide,
+      onOpenMultiverse: () => switchMap('multiverse'), onChangeOrder: changeOrder, onFullscreen: fullscreen
+    });
+
   const page = movie
     ? h(Film, {
-      movie, filmIndex, count: deck.length, chapter, stills: stills[movie.id], mapUrl: mapHash(order),
+      movie, filmIndex, count: deck.length, chapter, stills: stills[movie.id], mapUrl: mapHashes[order],
       notes, seen: seen.includes(movie.id), onTimeline: returnToMap, onIndex: openGuide,
       onFullscreen: fullscreen, onAdvance: advance, onToggleNotes: () => setNotes(current => !current),
       onToggleSeen: () => toggleSeen(movie.id),
       onChapter: part => navigate(deck, filmIndex, part, '[data-part="' + part + '"]')
     })
-    : h(McuMap, {
-      key: order, movies: films, assets, order, onOpenMovie: openMapFilm,
-      onOpenIndex: openGuide, onChangeOrder: changeOrder, onFullscreen: fullscreen
-    });
+    : map;
 
   return h(Fragment, null, page, guide && h(GuideIndex, {
     movies: guide, activeId: movie?.id, seen, onSelect: selectGuideMovie, onClose: closeGuide
