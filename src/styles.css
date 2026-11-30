@@ -11,3 +11,4 @@
 @media(max-width:365px){.bar nav{gap:5px}.brand>span{display:none}.steps button{padding:6px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 .plate figcaption button{font-size:12px;color:var(--red);padding:3px 0;text-decoration:underline;text-underline-offset:3px}.image-box img[src$=".svg"]{object-position:center 57%}
+.photo-status{align-self:center;text-align:center;padding:24px;color:#ede9e0;font-size:15px}.image-box>img{object-fit:contain;background:#201f1d}

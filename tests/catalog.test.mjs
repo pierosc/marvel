@@ -69,66 +69,91 @@ test('GitHub Pages contains the same presentation and resolves static files unde
     assert.ok(absolute.pathname.startsWith('/marvel/'), url);
     assert.ok((await readFile(new URL(url, published))).length, url);
   }
-  for (const file of ['movies.json','other-movies.json','assets.json','stills.json','story-visual.js','guide-index.js','app.js','styles.css']) {
+  for (const file of ['movies.json','other-movies.json','assets.json','stills.json','mcu-map.css','mcu-map.js','mcu-crossings.js','guide-index.js','app.js','styles.css']) {
     assert.equal(await readFile(new URL('src/' + file, published), 'utf8'), await readFile(new URL('../src/' + file, import.meta.url), 'utf8'), file);
   }
 });
 
-test('Standalone presentation includes the complete data and Iron Man illustrations', async () => {
+test('Portable presentation includes photographic scene references for every movie', async () => {
   const html = await readFile(new URL('../Marvel-Atlas.html', import.meta.url), 'utf8');
+  const context = vm.createContext({});
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
   assert.equal(scripts.length, 2);
-  const context = vm.createContext({});
   new vm.Script(scripts[0]).runInContext(context);
   new vm.Script(scripts[1]);
-  const [mcuData, otherData, posters, stills] = context.MARVEL_ATLAS_DATA;
+  const [mcuData, otherData, , stills] = context.MARVEL_ATLAS_DATA;
   assert.equal(mcuData.length + otherData.length, all.length);
-  assert.ok(Object.keys(posters.posters).length);
-  assert.ok(Object.keys(stills).length);
-  assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*src\/app\.js/);
-  for (const part of [1, 2, 3]) {
-    const file = 'iron-man-' + part + '.svg';
-    const embedded = context.MARVEL_ATLAS_ART[file];
-    assert.match(embedded, /^data:image\/svg\+xml;base64,/);
-    const source = await readFile(new URL('../public/assets/art/' + file, import.meta.url));
-    assert.deepEqual(Buffer.from(embedded.split(',')[1], 'base64'), source);
+  for (const movie of all) {
+    const scenes = stills[movie.id];
+    assert.ok(scenes?.length, movie.id);
+    for (const scene of scenes) {
+      assert.match(scene.url, /^https:\/\//, movie.id);
+      assert.doesNotMatch(scene.url, /\.svg(?:\?|$)/i, movie.id);
+      assert.match(scene.source, /^https?:\/\//, movie.id);
+      assert.ok(scene.caption, movie.id);
+    }
   }
+  assert.doesNotMatch(html, /MARVEL_ATLAS_ART|assets\/art\/iron-man|src\/story-visual\.js/);
+  assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*src\/app\.js/);
 });
 
-test('Portable entry opens the first slide and advances through the story into Hulk', async () => {
+async function openPortable(hash = '') {
   const html = await readFile(new URL('../Marvel-Atlas.html', import.meta.url), 'utf8');
-  const app = {innerHTML: ''};
-  const listeners = new Map();
-  const location = {hash: ''};
+  const app = {innerHTML: '', contains: () => true};
+  const documentListeners = new Map();
+  const windowListeners = new Map();
+  const location = { hash };
   const errors = [];
   const document = {
-    querySelector: selector => selector === '#app' ? app : null,
-    addEventListener: (name, handler) => listeners.set(name, handler)
+    title: '', querySelector: selector => selector === '#app' ? app : null,
+    addEventListener: (name, handler) => documentListeners.set(name, handler),
+    getElementById: id => id === 'app' ? app : null
   };
+  function updateUrl(_state, _title, url) { location.hash = url; }
   const context = vm.createContext({
     document, location,
-    history: {replaceState(_state, _title, hash) {location.hash = hash;}},
+    history: {replaceState: updateUrl, pushState: updateUrl},
     localStorage: {getItem() {return null;}},
-    window: {addEventListener() {}},
+    window: {addEventListener(name, fn) {windowListeners.set(name, fn);}, scrollTo() {}},
     console: {error: (...args) => errors.push(args)}
   });
   for (const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     new vm.Script(match[1]).runInContext(context);
   }
+  await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(errors, []);
+  return {app, location, document, documentListeners, windowListeners};
+}
+
+test('Home is a menu with an addressable point for every released MCU film', async () => {
+  const {app, location, documentListeners} = await openPortable();
+  const links = new Set([...app.innerHTML.matchAll(/data-map-movie="([^"]+)"/g)].map(m => m[1]));
+  assert.deepEqual([...links].sort(), mcu.map(m => m.id).sort());
+  assert.match(app.innerHTML, /Avengers/i);
+  assert.doesNotMatch(app.innerHTML, /Notas para exponer/);
+  const button = {
+    dataset: {mapMovie:'endgame'},
+    hasAttribute: name => name === 'data-map-movie'
+  };
+  documentListeners.get('click')({target: {closest: () => button}, preventDefault() {}});
+  assert.equal(location.hash, '#movie/endgame/1');
+  assert.match(app.innerHTML, /id="film-title"[^>]*>Avengers: Endgame</);
+  assert.match(app.innerHTML, /<img[^>]+src="https:\/\//);
+});
+
+test('A direct link starts inside Iron Man with a real frame and returns to the main map', async () => {
+  const {app, document, location, documentListeners, windowListeners} = await openPortable('#movie/iron-man/1');
   assert.match(document.title, /Iron Man/);
-  assert.match(app.innerHTML, /<img[^>]+src="data:image\/svg\+xml;base64,/);
+  assert.match(app.innerHTML, /<img[^>]+src="https:\/\//);
   assert.match(app.innerHTML, /Yinsen/);
-  const advance = () => listeners.get('keydown')({
+  const advance = () => documentListeners.get('keydown')({
     key: 'ArrowRight', target: {matches: () => false}, preventDefault() {}
   });
   advance();
   assert.equal(location.hash, '#movie/iron-man/2');
   assert.match(app.innerHTML, /Iron Monger/);
-  advance();
-  assert.equal(location.hash, '#movie/iron-man/3');
-  assert.match(app.innerHTML, /Nick Fury/);
-  advance();
-  assert.equal(location.hash, '#movie/incredible-hulk/1');
-  assert.match(document.title, /Hulk/);
+  location.hash = '#timeline';
+  windowListeners.get('hashchange')?.();
+  assert.match(app.innerHTML, /data-map-movie="iron-man"/);
+  assert.match(app.innerHTML, /data-map-movie="endgame"/);
 });

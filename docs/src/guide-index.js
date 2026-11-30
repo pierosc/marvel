@@ -72,6 +72,7 @@ const guideIndexStyles = `
 export function createGuideIndex({ movies, activeId, onSelect, onClose, initialTab = 'index' }) {
   const trigger = document.activeElement;
   const currentMovie = movies.find(movie => movie.id === activeId);
+  const availableUniverses = universes.filter(u => u.id === 'all' || movies.some(m => m.universe === u.id));
   const names = new Map(universes.map(item => [item.id, item.name]));
   const seen = getStored('marvel-atlas-seen', []);
   const dialog = document.createElement('dialog');
@@ -93,7 +94,7 @@ export function createGuideIndex({ movies, activeId, onSelect, onClose, initialT
       </div>
       <div class="gi-filters">
         <label class="gi-control">Buscar<input type="search" data-gi-search placeholder="Película o personaje" autocomplete="off"></label>
-        <label class="gi-control">Universo<select data-gi-universe>${universes.map(u =>
+        <label class="gi-control">Universo<select data-gi-universe>${availableUniverses.map(u =>
           `<option value="${escapeHtml(u.id)}">${escapeHtml(u.name)}</option>`).join('')}</select></label>
       </div>
       <div class="gi-options">
@@ -191,3 +192,4 @@ export function createGuideIndex({ movies, activeId, onSelect, onClose, initialT
   dialog.querySelector(`[data-gi-tab="${tab}"]`).focus({ preventScroll: true });
   return dialog;
 }
+
