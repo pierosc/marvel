@@ -4,14 +4,14 @@
 
 El mapa se lee de izquierda a derecha según cuándo ocurren los acontecimientos. Por ejemplo, *Era de Ultrón* precede a *Civil War*, y *WandaVision* comienza después de *Endgame*. La AVT de *Loki* y las realidades de *What If…?* tienen espacios propios. Las fechas orientativas se indican junto a los títulos.
 
-Cada línea explica la historia que recorre. Las películas de Tobey Maguire, Andrew Garfield y Tom Holland se unen en *Spider-Man: No Way Home*. Las rutas de los X-Men, los Avengers y los Cuatro Fantásticos aportan contexto para *Avengers: Doomsday*.
+Cada línea explica la historia que recorre. Pasa el puntero por el nombre de la ruta o selecciónalo para ver su Tierra o continuidad. Las películas de Tobey Maguire, Andrew Garfield y Tom Holland se unen en *Spider-Man: No Way Home*. Las rutas de los X-Men, los Avengers y los Cuatro Fantásticos aportan contexto para *Avengers: Doomsday*.
 
 Arrastra el mapa con el botón izquierdo del mouse o con el dedo. Usa la rueda para acercar o alejar el punto bajo el cursor. Los controles **+**, **−** y **Ver mapa completo** también funcionan con el teclado y en pantallas táctiles. El menú **Rutas** te lleva a una línea y cada título abre su ficha. [Abrir No Way Home](https://pierosc.github.io/marvel/#movie/no-way-home/1)
 
 - El orden de estreno comienza con *Iron Man* y permite saltar directamente a cualquiera de las seis fases. [Ver los estrenos](https://pierosc.github.io/marvel/#timeline)
 - El orden de la historia empieza con Steve Rogers en la Segunda Guerra Mundial. Las portadas muestran en qué época sucede cada aventura. Las historias de Deadpool y de los Cuatro Fantásticos tienen tramos propios. [Ver la cronología narrativa](https://pierosc.github.io/marvel/#timeline/story)
 
-La selección reúne 81 películas y 16 fichas de series o temporadas relacionadas con sus historias, como *WandaVision*, *Loki*, *Agatha All Along*, *Ms. Marvel* y *Daredevil: Born Again*. La animación incluida corresponde a *Spider-Verse* y *What If…?*.
+La selección reúne 69 películas y 16 fichas de series o temporadas relacionadas con sus historias, como *WandaVision*, *Loki*, *Agatha All Along*, *Ms. Marvel* y *Daredevil: Born Again*. La animación incluida corresponde a *Spider-Verse* y *What If…?*.
 
 ## GitHub Pages
 

@@ -1,6 +1,7 @@
 import { createElement as h, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Poster } from './mcu-map.js';
 import { createMultiverseGraph } from './multiverse-data.js';
+import { getLaneEarth } from './multiverse-earths.js';
 import { useMapDrag } from './use-map-drag.js';
 import { useMapZoom } from './use-map-zoom.js';
 
@@ -100,15 +101,147 @@ function TimeAxis({ ticks }) {
   );
 }
 
-function LaneLabels({ graph }) {
-  return graph.lanes.map(lane =>
-    h('div', { className: 'mv-lane-row', key: lane.id, style: { top: lane.y } },
+function earthTooltipId(laneId) {
+  return 'mv-earth-tooltip-' + laneId;
+}
+
+function placeEarthTooltip(tooltip, trigger, viewport) {
+  const margin = 8;
+  const gap = 9;
+  const anchor = trigger.getBoundingClientRect();
+  const frame = viewport.getBoundingClientRect();
+  const origin = tooltip.parentElement.getBoundingClientRect();
+  const axis = viewport.querySelector('.mv-time-axis')?.getBoundingClientRect();
+  const minY = Math.max(frame.top, axis?.bottom || 0) + margin;
+  const maxY = Math.max(minY + 36, frame.bottom - 64);
+  if (anchor.bottom <= minY || anchor.top >= frame.bottom || anchor.right <= frame.left ||
+      anchor.left >= frame.right) return false;
+
+  const spaceToRight = frame.right - anchor.right - gap - margin;
+  const beside = spaceToRight >= 126;
+  tooltip.style.maxWidth = Math.min(246, beside ? spaceToRight : frame.width - 2 * margin) + 'px';
+  const { width, height } = tooltip.getBoundingClientRect();
+  const desiredX = beside ? anchor.right + gap : anchor.left;
+  const preferredY = beside ? anchor.top + (anchor.height - height) / 2 :
+    (anchor.bottom + gap + height <= maxY ? anchor.bottom + gap : anchor.top - gap - height);
+  const x = Math.max(frame.left + margin, Math.min(desiredX, frame.right - margin - width));
+  const y = Math.max(minY, Math.min(preferredY, maxY - height));
+  tooltip.style.left = x - origin.left + 'px';
+  tooltip.style.top = y - origin.top + 'px';
+  return true;
+}
+
+function useEarthTooltip(railRef, zoom) {
+  const [active, setActive] = useState(null);
+  const popup = useRef(null);
+  const leaveTimer = useRef(null);
+
+  function cancelLeave() {
+    clearTimeout(leaveTimer.current);
+  }
+
+  function leave(trigger) {
+    cancelLeave();
+    leaveTimer.current = setTimeout(() => {
+      setActive(current => current?.trigger === trigger && current.mode === 'hover' ? null : current);
+    }, 160);
+  }
+
+  function show(trigger, laneId, text, mode) {
+    cancelLeave();
+    setActive(current => {
+      if (current?.trigger === trigger && mode === 'hover' && current.mode !== 'hover') return current;
+      if (current?.trigger === trigger && mode === 'pinned' && current.mode === 'pinned') return null;
+      return { trigger, laneId, text, mode };
+    });
+  }
+
+  useEffect(() => () => clearTimeout(leaveTimer.current), []);
+
+  useLayoutEffect(() => {
+    if (!active) return;
+    const viewport = railRef.current;
+    const { trigger } = active;
+    let frame;
+    function update() {
+      if (viewport.dataset.zoomDetail === 'overview' || viewport.hasAttribute('data-dragging') ||
+          !placeEarthTooltip(popup.current, trigger, viewport)) setActive(null);
+    }
+    function onScroll() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    }
+    function onPointerDown(event) {
+      if (!trigger.contains(event.target) && !popup.current?.contains(event.target)) setActive(null);
+    }
+    function onEscape(event) {
+      if (event.key === 'Escape') setActive(null);
+    }
+
+    update();
+    viewport.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onEscape);
+    return () => {
+      cancelAnimationFrame(frame);
+      viewport.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onEscape);
+    };
+  }, [active, railRef, zoom]);
+
+  function triggerProps(laneId, text) {
+    const id = earthTooltipId(laneId);
+    return {
+      'aria-describedby': active?.laneId === laneId ? id : id + '-description',
+      onPointerEnter: event => {
+        if (event.pointerType !== 'touch' && !railRef.current.hasAttribute('data-dragging')) {
+          show(event.currentTarget, laneId, text, 'hover');
+        }
+      },
+      onPointerLeave: event => leave(event.currentTarget),
+      onFocus: event => {
+        if (event.currentTarget.matches(':focus-visible')) show(event.currentTarget, laneId, text, 'focus');
+      },
+      onBlur: event => {
+        const trigger = event.currentTarget;
+        setActive(current => current?.trigger === trigger ? null : current);
+      },
+      onClick: event => show(event.currentTarget, laneId, text, 'pinned')
+    };
+  }
+
+  const tooltip = active && h('span', {
+    id: earthTooltipId(active.laneId),
+    className: 'mv-lane-earth-tooltip',
+    'data-earth-lane': active.laneId,
+    role: 'tooltip',
+    ref: popup,
+    onPointerEnter: cancelLeave,
+    onPointerLeave: () => leave(active.trigger)
+  }, active.text);
+  return { triggerProps, tooltip };
+}
+
+function LaneLabels({ graph, earthTooltip }) {
+  return graph.lanes.map(lane => {
+    const earth = getLaneEarth(lane.id);
+    return h('div', { className: 'mv-lane-row', key: lane.id, style: { top: lane.y } },
       h('div', { className: 'mv-lane', 'data-lane': lane.id, style: { '--lane-color': lane.color } },
-        h('strong', null, lane.label),
+        earth ? h('button', {
+          className: 'mv-lane-earth-trigger',
+          type: 'button',
+          'data-earth-lane': lane.id,
+          ...earthTooltip.triggerProps(lane.id, earth)
+        }, h('strong', null, lane.label), h('span', { className: 'mv-lane-info', 'aria-hidden': true }, 'i')) :
+          h('strong', null, lane.label),
+        earth && h('span', { id: earthTooltipId(lane.id) + '-description', hidden: true }, earth),
         lane.summary && h('span', { className: 'mv-lane-summary' }, lane.summary)
       )
-    )
-  );
+    );
+  });
 }
 
 function MapNode({ graph, node, movie, poster, scenes, index, onSelect }) {
@@ -363,6 +496,7 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
   const graph = useMemo(() => indexGraph(movies), [movies]);
   const zoomControls = useMapZoom({ viewportRef: rail, contentRef: content, width: graph.width, height: graph.height, initialZoom });
   const { zoom } = zoomControls;
+  const earthTooltip = useEarthTooltip(rail, zoom);
   const canScroll = useScrollControls(rail, stage);
   const [showDoomsday, setShowDoomsday] = useState(false);
   const posters = assets.posters || {};
@@ -464,7 +598,7 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
             }))
           ),
           h(Connections, { graph }),
-          h(LaneLabels, { graph }),
+          h(LaneLabels, { graph, earthTooltip }),
           graph.nodes.map((node, index) => {
             const id = filmId(node);
             return h(MapNode, {
@@ -475,6 +609,7 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
         )
       )
     ),
+    earthTooltip.tooltip,
     showDoomsday && h(DoomsdayDialog, {
       graph, onClose: () => setShowDoomsday(false),
       onSelect: node => {

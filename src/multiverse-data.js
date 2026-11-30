@@ -157,11 +157,6 @@ const routes = [
     films: ['new-mutants']
   },
   {
-    id: 'sony-others', label: 'Sony · Otras historias', color: '#a9bac9', connected: false,
-    summary: 'Morbius, Madame Web y Kraven protagonizan historias individuales del catálogo de Sony.',
-    films: ['morbius', 'madame-web', 'kraven']
-  },
-  {
     id: 'fantastic-four-fox', label: 'Cuatro Fantásticos · Fox', color: '#9aacfd',
     summary: 'El equipo de 2005 descubre sus poderes y se enfrenta a la amenaza que trae Silver Surfer.',
     films: ['fantastic-four-2005', 'silver-surfer']
@@ -180,21 +175,6 @@ const routes = [
     id: 'daredevil', label: 'Daredevil y Elektra', color: '#df9aaf',
     summary: 'Elektra conoce a Matt Murdock y continúa su historia en una película propia.',
     films: ['daredevil-2003', 'elektra']
-  },
-  {
-    id: 'ghost-rider', label: 'Ghost Rider', color: '#f3a976',
-    summary: 'Johnny Blaze carga con un pacto demoníaco y busca librarse de su maldición.',
-    films: ['ghost-rider', 'ghost-rider-spirit']
-  },
-  {
-    id: 'punisher', label: 'Tres versiones de The Punisher', color: '#c4cbd3', connected: false,
-    summary: 'Tres repartos vuelven a contar por separado la cruzada de Frank Castle.',
-    films: ['punisher-1989', 'punisher-2004', 'punisher-war-zone']
-  },
-  {
-    id: 'standalones', label: 'Otros clásicos en acción real', color: '#bdc1ce', connected: false,
-    summary: 'Howard, Capitán América, Hulk y Man-Thing tienen adaptaciones independientes.',
-    films: ['howard-duck', 'captain-america-1990', 'hulk-2003', 'man-thing']
   }
 ];
 

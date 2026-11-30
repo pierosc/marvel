@@ -12,6 +12,11 @@ const { posters } = JSON.parse(await readFile(new URL('../src/assets.json', impo
 const stillsByFilm = JSON.parse(await readFile(new URL('../src/stills.json', import.meta.url)));
 const films = [...mcu, ...other];
 const all = [...films, ...series].map((movie, i) => ({ ...movie, _index: i }));
+const removedFilms = [
+  'howard-duck', 'captain-america-1990', 'hulk-2003', 'man-thing', 'ghost-rider',
+  'ghost-rider-spirit', 'punisher-1989', 'punisher-2004', 'punisher-war-zone',
+  'morbius', 'madame-web', 'kraven'
+];
 
 test('Every film and series is unique, complete, assigned to a supported universe and has a source', () => {
   assert.equal(new Set(all.map(m => m.id)).size, all.length);
@@ -32,6 +37,11 @@ test('Every film and series is unique, complete, assigned to a supported univers
   assert.deepEqual([1,2,3,4,5,6].map(phase => mcu.filter(m => m.phase === phase).length), [6,6,11,7,6,2]);
   assert.deepEqual(all.filter(item => item.animated || item.universe === 'spiderverse' || item.universe === 'animation')
     .map(item => item.id).sort(), ['across-spider-verse', 'into-spider-verse', 'what-if']);
+  for (const id of removedFilms) {
+    assert.ok(!all.some(title => title.id === id) && !stillsByFilm[id] && !posters[id], id);
+  }
+  assert.ok(series.some(item => item.id === 'the-punisher'));
+  assert.ok(films.some(item => item.id === 'venom'));
 });
 
 test('Search handles accents, case, whitespace and character names', () => {
@@ -102,6 +112,13 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
     assert.deepEqual(movieNodes.map(node => node.dataset.mapMovie).sort(), all.map(movie => movie.id).sort());
     const lanes = [...app.querySelectorAll('#mcu-rail .mv-lane[data-lane]')];
     assert.ok(lanes.every(lane => lane.querySelector('.mv-lane-summary')?.textContent.trim()));
+    for (const lane of lanes) {
+      const button = lane.querySelector('.mv-lane-earth-trigger');
+      assert.equal(button?.dataset.earthLane, lane.dataset.lane);
+      const description = app.ownerDocument.getElementById(button.getAttribute('aria-describedby'));
+      assert.ok(description?.textContent.trim(), lane.dataset.lane + ' has an accessible Earth label');
+    }
+    assert.ok(!lanes.some(lane => ['sony-others', 'ghost-rider', 'punisher', 'standalones'].includes(lane.dataset.lane)));
     for (const id of ['raimi', 'webb', 'mcu-spider', 'xmen-original', 'xmen-revised', 'spiderverse',
       'sony-venom', 'fantastic-four-fox', 'blade']) {
       assert.ok(lanes.some(lane => lane.dataset.lane === id), id + ' has a labeled route with an explanation');

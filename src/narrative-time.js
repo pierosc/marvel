@@ -60,13 +60,11 @@ const alternateAnchors = {
   'days-of-future-past': [1973.55, '1973 y futuro de 2023'],
   'wolverine-origins': [1979.5, 'Principalmente 1979'],
   'x-men-apocalypse': [1983.52, '1983 · línea alterada'],
-  'captain-america-1990': [1993.55, 'Años 90 · tras la guerra'],
   'dark-phoenix': [1992.5, '1992 · línea alterada'],
   'x-men': [2001.45, 'Principios de los 2000'],
   x2: [2003.45, 'Tras X-Men · aprox. 2003'],
   'x-men-last-stand': [2006.45, 'Tras X2 · aprox. 2006'],
   'the-wolverine': [2013.42, 'Tras La batalla final'],
-  'madame-web': [2003.5, '2003'],
   'deadpool-wolverine': [2024.46, '2024 · Tierra-10005 y AVT'],
   logan: [2029.5, '2029 · futuro alternativo'],
   'spider-man-2002': [2002.45, 'Principios de los 2000'],
@@ -78,8 +76,7 @@ const alternateAnchors = {
   'across-spider-verse': [2019.6, 'Tras Un nuevo universo'],
   venom: [2018.58, 'Aprox. 2018'],
   'venom-carnage': [2020.58, 'Tras Venom · aprox. 2020'],
-  'venom-last-dance': [2024.86, 'Tras el cruce con el MCU'],
-  'ghost-rider-spirit': [2011.54, 'Tras Ghost Rider']
+  'venom-last-dance': [2024.86, 'Tras el cruce con el MCU']
 };
 
 // Undated settings have dedicated columns beyond the calendar, with no year encoded.

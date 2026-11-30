@@ -202,6 +202,60 @@
   font-size: calc(12px / var(--mv-chrome-scale));
   text-wrap: pretty;
 }
+.mv-lane-earth-trigger {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(6px / var(--mv-chrome-scale));
+  max-width: 100%;
+  min-height: calc(24px / var(--mv-chrome-scale));
+  padding: 0;
+  text-align: start;
+}
+.mv-lane-earth-trigger strong { min-width: 0; }
+.mv-lane-earth-trigger:focus-visible {
+  outline-color: #ebca85;
+  outline-offset: calc(3px / var(--mv-chrome-scale));
+  border-radius: 2px;
+}
+.mv-lane-info {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: calc(12px / var(--mv-chrome-scale));
+  height: calc(12px / var(--mv-chrome-scale));
+  border: 1px solid var(--lane-color);
+  border-radius: 50%;
+  color: var(--lane-color);
+  font-size: calc(8px / var(--mv-chrome-scale));
+  line-height: 1;
+}
+.mv-viewport[data-zoom-detail='compact'] .mv-lane-earth-trigger {
+  min-height: calc(24px / var(--mv-zoom));
+}
+.mv-viewport[data-zoom-detail='compact'] .mv-lane-earth-trigger strong {
+  font-size: calc(9px / var(--mv-zoom));
+}
+.mv-viewport[data-zoom-detail='compact'] .mv-lane-info { display: none; }
+.mv-lane-earth-tooltip {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  width: max-content;
+  max-width: min(246px, 100% - 16px);
+  padding: 7px 10px;
+  border: 1px solid #94a48b;
+  border-radius: 5px;
+  background: #141e17;
+  color: #f5f1e5;
+  box-shadow: 0 4px 13px #111812a0;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: default;
+}
+.mv-viewport[data-dragging] ~ .mv-lane-earth-tooltip,
+.mv-viewport[data-zoom-detail='overview'] ~ .mv-lane-earth-tooltip { visibility: hidden; }
 
 .mv-node {
   --mv-dot: 47px;
@@ -514,6 +568,18 @@
   .mv-lane { padding-inline-start: calc(7px / var(--mv-chrome-scale)); }
   .mv-lane strong { font-size: calc(13px / var(--mv-chrome-scale)); }
   .mv-lane-summary { font-size: calc(10.5px / var(--mv-chrome-scale)); }
+  .mv-viewport[data-zoom-detail='full'] .mv-lane-earth-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 0;
+  }
+  .mv-viewport[data-zoom-detail='full'] .mv-lane-earth-trigger::after {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+  }
+  .mv-lane-info { display: none; }
 }
 @media (max-width: 500px) { .mv-pan { display: none; } }
 @media (max-width: 420px) {
