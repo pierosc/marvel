@@ -35,8 +35,11 @@ export function useMapDrag() {
         current.viewport.dataset.dragging = '';
         current.viewport.setPointerCapture?.(event.pointerId);
       }
-      current.viewport.scrollLeft = current.left - dx;
-      current.viewport.scrollTop = current.top - dy;
+      // New scroll offsets can come from zooming while the pointer is held.
+      current.viewport.scrollLeft -= dx;
+      current.viewport.scrollTop -= dy;
+      current.x = event.clientX;
+      current.y = event.clientY;
       event.preventDefault();
     }
 
@@ -72,8 +75,6 @@ export function useMapDrag() {
       pointerId: event.pointerId,
       x: event.clientX,
       y: event.clientY,
-      left: viewport.scrollLeft,
-      top: viewport.scrollTop,
       dragging: false
     };
   }

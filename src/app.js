@@ -14,7 +14,7 @@ const titles = {
 const storageKey = 'marvel-atlas-seen';
 const focus = element => element?.focus({ preventScroll: true });
 const mapHashes = { multiverse: '#multiverse', release: '#timeline', story: '#timeline/story' };
-const startPosition = { scrollY: 0, offset: null, scrollTop: 0, movieId: null };
+const startPosition = { scrollY: 0, offset: null, scrollTop: 0, movieId: null, zoom: 1 };
 const noSeries = [];
 const isSeries = title => title.kind === 'series';
 
@@ -147,11 +147,13 @@ export function App({ dataset, initialHash = '' }) {
 
   function rememberMapPosition(movieId) {
     const rail = document.querySelector('#mcu-rail');
+    const zoom = order === 'multiverse' ? Number(rail?.dataset.zoom) : startPosition.zoom;
     mapPositions.current[order] = {
       scrollY: window.scrollY,
       offset: rail?.scrollLeft ?? null,
       scrollTop: rail?.scrollTop ?? 0,
-      movieId
+      movieId,
+      zoom: Number.isFinite(zoom) && zoom > 0 ? zoom : startPosition.zoom
     };
   }
 
@@ -219,6 +221,7 @@ export function App({ dataset, initialHash = '' }) {
   const map = order === 'multiverse'
     ? h(MultiverseMap, {
       movies: films, assets, stills, hasSavedPosition: Boolean(mapPositions.current.multiverse),
+      initialZoom: mapPositions.current.multiverse?.zoom ?? startPosition.zoom,
       onOpenMovie: openMapFilm, onOpenIndex: openGuide,
       onOpenTimeline: () => switchMap('release'), onFullscreen: fullscreen
     })

@@ -6,7 +6,7 @@ El mapa se lee de izquierda a derecha según cuándo ocurren los acontecimientos
 
 Cada línea explica la historia que recorre. Las películas de Tobey Maguire, Andrew Garfield y Tom Holland se unen en *Spider-Man: No Way Home*. Las rutas de los X-Men, los Avengers y los Cuatro Fantásticos aportan contexto para *Avengers: Doomsday*.
 
-Mantén pulsado el botón izquierdo del mouse y arrastra el mapa en cualquier dirección. En el móvil puedes deslizarlo con el dedo. El menú **Rutas** te lleva directamente a una línea. Selecciona una película o serie para abrir sus diapositivas. [Abrir No Way Home](https://pierosc.github.io/marvel/#movie/no-way-home/1)
+Arrastra el mapa con el botón izquierdo del mouse o con el dedo. Usa la rueda para acercar o alejar el punto bajo el cursor. Los controles **+**, **−** y **Ver mapa completo** también funcionan con el teclado y en pantallas táctiles. El menú **Rutas** te lleva a una línea y cada título abre su ficha. [Abrir No Way Home](https://pierosc.github.io/marvel/#movie/no-way-home/1)
 
 - El orden de estreno comienza con *Iron Man* y permite saltar directamente a cualquiera de las seis fases. [Ver los estrenos](https://pierosc.github.io/marvel/#timeline)
 - El orden de la historia empieza con Steve Rogers en la Segunda Guerra Mundial. Las portadas muestran en qué época sucede cada aventura. Las historias de Deadpool y de los Cuatro Fantásticos tienen tramos propios. [Ver la cronología narrativa](https://pierosc.github.io/marvel/#timeline/story)

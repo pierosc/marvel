@@ -2,6 +2,7 @@ import { createElement as h, useEffect, useLayoutEffect, useMemo, useRef, useSta
 import { Poster } from './mcu-map.js';
 import { createMultiverseGraph } from './multiverse-data.js';
 import { useMapDrag } from './use-map-drag.js';
+import { useMapZoom } from './use-map-zoom.js';
 
 const crossoverId = 'no-way-home';
 const doomsdayId = 'avengers-doomsday';
@@ -24,6 +25,9 @@ const icons = {
   down: 'M12 5v14m-6-6 6 6 6-6',
   right: 'M5 12h14m-6-6 6 6-6 6',
   routes: 'M4 6h4m3 0h9M4 12h11m3 0h2M4 18h7m3 0h6',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  fit: 'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
   close: 'm6 6 12 12M6 18 18 6',
   external: 'M5 19 19 5m-8 0h8v8'
 };
@@ -150,7 +154,25 @@ function Legend({ graph }) {
   );
 }
 
-function Tools({ graph, menu, scrollable, onPan, onLane, onJump, onIndex, onTimeline, onFullscreen }) {
+function ZoomControls({ zoom, minimumZoom, maximumZoom, zoomIn, zoomOut, fitToView }) {
+  return h('div', { className: 'mv-zoom', role: 'group', 'aria-label': 'Zoom del mapa' },
+    h('button', {
+      type: 'button', 'data-zoom-action': 'out', 'aria-label': 'Alejar mapa', title: 'Alejar mapa',
+      'aria-controls': 'mcu-rail', onClick: zoomOut, disabled: zoom <= minimumZoom + 0.0001
+    }, h(Icon, { name: 'minus' })),
+    h('span', { className: 'mv-zoom-value', title: 'Nivel de zoom' }, Math.max(1, Math.round(zoom * 100)) + '%'),
+    h('button', {
+      type: 'button', 'data-zoom-action': 'in', 'aria-label': 'Acercar mapa', title: 'Acercar mapa',
+      'aria-controls': 'mcu-rail', onClick: zoomIn, disabled: zoom >= maximumZoom - 0.0001
+    }, h(Icon, { name: 'plus' })),
+    h('button', {
+      type: 'button', 'data-zoom-action': 'fit', 'aria-label': 'Ver mapa completo', title: 'Ver mapa completo',
+      'aria-controls': 'mcu-rail', onClick: fitToView
+    }, h(Icon, { name: 'fit' }))
+  );
+}
+
+function Tools({ graph, menu, scrollable, zoomControls, onPan, onLane, onJump, onIndex, onTimeline, onFullscreen }) {
   return h('div', { className: 'mv-hud' },
     h('div', { className: 'mv-pan', role: 'group', 'aria-label': 'Mover el mapa' },
       Object.entries(directions).map(([name, direction]) =>
@@ -160,11 +182,12 @@ function Tools({ graph, menu, scrollable, onPan, onLane, onJump, onIndex, onTime
         }, h(Icon, { name }))
       )
     ),
+    h(ZoomControls, zoomControls),
     h('details', { className: 'mv-tools', ref: menu },
       h('summary', { 'aria-label': 'Rutas y opciones del mapa' }, h(Icon, { name: 'routes' }), 'Rutas'),
       h('div', { className: 'mv-tools-panel' },
         h('p', { className: 'mv-tools-help' },
-          'Arrastra el mapa para recorrer los años de la historia. Algunas fechas son aproximadas y otras historias ocurren fuera del calendario.'
+          'Arrastra el mapa para moverte y usa la rueda o los controles de zoom. El eje indica los años de la historia.'
         ),
         h('div', { className: 'mv-milestone-jumps', role: 'group', 'aria-label': 'Encuentros' },
           h('button', { type: 'button', 'data-multiverse-jump': crossoverId, onClick: () => onJump(crossoverId) }, 'No Way Home'),
@@ -279,7 +302,7 @@ function moveNodeFocus(event, graph) {
   focusNode(event.currentTarget, target);
 }
 
-function useScrollControls(railRef) {
+function useScrollControls(railRef, stageRef) {
   const [canScroll, setCanScroll] = useState({ left: false, up: false, down: true, right: true });
   useEffect(() => {
     const rail = railRef.current;
@@ -294,6 +317,7 @@ function useScrollControls(railRef) {
     }
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
     observer?.observe(rail);
+    if (observer && stageRef.current) observer.observe(stageRef.current);
     if (!observer) window.addEventListener('resize', update);
     rail.addEventListener('scroll', update, { passive: true });
     update();
@@ -302,7 +326,7 @@ function useScrollControls(railRef) {
       if (!observer) window.removeEventListener('resize', update);
       rail.removeEventListener('scroll', update);
     };
-  }, [railRef]);
+  }, [railRef, stageRef]);
   return canScroll;
 }
 
@@ -329,13 +353,17 @@ function indexGraph(movies) {
   };
 }
 
-export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPosition, onOpenMovie, onOpenIndex, onOpenTimeline, onFullscreen }) {
+export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPosition, initialZoom, onOpenMovie, onOpenIndex, onOpenTimeline, onFullscreen }) {
   const rail = useRef(null);
+  const stage = useRef(null);
+  const content = useRef(null);
   const menu = useRef(null);
   const initialized = useRef(false);
   const dragHandlers = useMapDrag();
-  const canScroll = useScrollControls(rail);
   const graph = useMemo(() => indexGraph(movies), [movies]);
+  const zoomControls = useMapZoom({ viewportRef: rail, contentRef: content, width: graph.width, height: graph.height, initialZoom });
+  const { zoom } = zoomControls;
+  const canScroll = useScrollControls(rail, stage);
   const [showDoomsday, setShowDoomsday] = useState(false);
   const posters = assets.posters || {};
 
@@ -347,8 +375,8 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
     const viewport = rail.current;
     const narrow = viewport.clientWidth > 0 && viewport.clientWidth < 680;
     const start = narrow ? graph.initialFocusX - viewport.clientWidth * 0.52 : graph.initialX;
-    viewport.scrollLeft = Math.max(0, start || 0);
-  }, [graph.initialFocusX, graph.initialX, hasSavedPosition]);
+    viewport.scrollLeft = Math.max(0, start * zoom || 0);
+  }, [graph.initialFocusX, graph.initialX, hasSavedPosition, zoom]);
 
   useEffect(() => {
     function closeOutside(event) {
@@ -389,9 +417,13 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
   function jumpToLane(lane) {
     const viewport = rail.current;
     const firstX = Math.min(...graph.nodes.filter(node => node.lane === lane.id).map(node => node.x));
-    const lead = Math.min(300, viewport.clientWidth * 0.5);
+    const lead = Math.min(360, viewport.clientWidth * 0.56);
+    const viewportRect = viewport.getBoundingClientRect();
+    const contentRect = content.current.getBoundingClientRect();
     viewport.scrollTo({
-      left: Math.max(0, firstX - lead), top: Math.max(0, lane.y - viewport.clientHeight * 0.32), behavior: 'instant'
+      left: viewport.scrollLeft + contentRect.left - viewportRect.left + firstX * zoom - lead,
+      top: viewport.scrollTop + contentRect.top - viewportRect.top + lane.y * zoom - viewport.clientHeight * 0.32,
+      behavior: 'instant'
     });
     viewport.focus({ preventScroll: true });
   }
@@ -403,7 +435,7 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
 
   return h('main', { id: 'content', className: 'multiverse-map', tabIndex: -1, 'aria-label': 'Mapa del multiverso' },
     h(Tools, {
-      graph, menu, scrollable: canScroll, onPan: moveMap,
+      graph, menu, scrollable: canScroll, zoomControls, onPan: moveMap,
       onLane: fromMenu(jumpToLane), onJump: fromMenu(id => focusNode(rail.current, id)),
       onIndex: fromMenu(() => onOpenIndex()),
       onTimeline: fromMenu(() => onOpenTimeline()), onFullscreen: fromMenu(() => onFullscreen())
@@ -412,27 +444,35 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
       id: 'mcu-rail', className: 'mv-viewport', ref: rail, role: 'region', tabIndex: 0,
       ...dragHandlers,
       onKeyDown: event => moveNodeFocus(event, graph),
+      style: { '--mv-zoom': zoom },
+      'data-zoom': zoom,
+      'data-zoom-detail': zoom < 0.4 ? 'overview' : zoom < 0.7 ? 'compact' : 'full',
       'aria-label': 'Mapa desplazable de películas y series',
       'aria-describedby': 'mv-map-hint'
     },
       h('span', { className: 'mv-screenreader', id: 'mv-map-hint' },
-        'El eje horizontal muestra el tiempo de la historia. Usa las flechas para moverte y pulsa Intro sobre un título para abrir su ficha.'
+        'El eje horizontal muestra el tiempo de la historia. Arrastra el mapa o usa las flechas para moverte. Usa la rueda o los controles para cambiar el zoom. Pulsa Intro sobre un título para abrir su ficha.'
       ),
-      h('div', { className: 'mv-graph', style: { width: graph.width, height: graph.height } },
-        h(TimeAxis, { ticks: graph.ticks || [] }),
-        h('div', { className: 'mv-lane-surface', 'aria-hidden': true }),
-        h('div', { className: 'mv-time-grid', 'aria-hidden': true },
-          (graph.ticks || []).map(tick => h('i', { key: tick.label, style: { left: tick.x }, 'data-time-kind': tick.kind }))
-        ),
-        h(Connections, { graph }),
-        h(LaneLabels, { graph }),
-        graph.nodes.map((node, index) => {
-          const id = filmId(node);
-          return h(MapNode, {
-            key: node.id, graph, node, index, movie: graph.movieById.get(id),
-            poster: posters[id], scenes: stills[id], onSelect: selectNode
-          });
-        })
+      h('div', { className: 'mv-stage', ref: stage },
+        h('div', { className: 'mv-graph', ref: content, style: { width: graph.width, height: graph.height, zoom } },
+          h(TimeAxis, { ticks: graph.ticks || [] }),
+          h('div', { className: 'mv-lane-surface', 'aria-hidden': true }),
+          h('div', { className: 'mv-time-grid', 'aria-hidden': true },
+            (graph.ticks || []).map(tick => h('i', {
+              key: tick.label, style: { left: tick.x }, 'data-time-kind': tick.kind,
+              'data-decade': tick.kind === 'year' && Number(tick.label) % 10 === 0 ? '' : undefined
+            }))
+          ),
+          h(Connections, { graph }),
+          h(LaneLabels, { graph }),
+          graph.nodes.map((node, index) => {
+            const id = filmId(node);
+            return h(MapNode, {
+              key: node.id, graph, node, index, movie: graph.movieById.get(id),
+              poster: posters[id], scenes: stills[id], onSelect: selectNode
+            });
+          })
+        )
       )
     ),
     showDoomsday && h(DoomsdayDialog, {

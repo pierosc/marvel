@@ -208,6 +208,45 @@ test('Dragging a poster pans both axes without opening the film, and the next cl
   assert.equal(location.hash, '#movie/no-way-home/1');
 });
 
+test('Wheel zoom anchors the point under the pointer and survives a visit to a film', async t => {
+  const {app, window, clickControl, flush} = await openPresentation(t);
+  const rail = app.querySelector('#mcu-rail');
+  const graph = rail.querySelector('.mv-graph');
+  Object.defineProperties(rail, { clientWidth: { value: 1200 }, clientHeight: { value: 800 } });
+  rail.scrollLeft = 1300;
+  rail.scrollTop = 340;
+  graph.getBoundingClientRect = () => {
+    const scale = Number(graph.style.zoom || rail.dataset.zoom);
+    return {
+      left: -rail.scrollLeft, top: -rail.scrollTop,
+      width: Number.parseFloat(graph.style.width) * scale,
+      height: Number.parseFloat(graph.style.height) * scale
+    };
+  };
+  window.dispatchEvent(new window.Event('resize'));
+  const clientX = 600;
+  const clientY = 360;
+  const anchorX = rail.scrollLeft + clientX;
+  const anchorY = rail.scrollTop + clientY;
+  const wheel = new window.WheelEvent('wheel', { clientX, clientY, deltaY: -200, cancelable: true });
+  rail.dispatchEvent(wheel);
+  await flush();
+
+  const scale = Number(rail.dataset.zoom);
+  const left = rail.scrollLeft;
+  const top = rail.scrollTop;
+  assert.ok(wheel.defaultPrevented && scale > 1 && scale <= 2);
+  assert.ok(Math.abs((left + clientX) / scale - anchorX) < 2);
+  assert.ok(Math.abs((top + clientY) / scale - anchorY) < 2);
+
+  await clickControl('#mcu-rail button[data-map-movie="no-way-home"]');
+  await clickControl('[data-action="timeline"]');
+  const restored = app.querySelector('#mcu-rail');
+  assert.equal(Number(restored.dataset.zoom), scale);
+  assert.equal(restored.scrollLeft, left);
+  assert.equal(restored.scrollTop, top);
+});
+
 test('The Raimi route advances from Spider-Man 3 into the shared crossover and restores its origin', async t => {
   const {app, location, clickControl} = await openPresentation(t);
   const origin = '#mcu-rail button[data-map-movie="spider-man-3"]';
