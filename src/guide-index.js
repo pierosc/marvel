@@ -71,7 +71,7 @@ const guideIndexStyles = `
 
 const universeNames = new Map(universes.map(universe => [universe.id, universe.name]));
 const modes = [
-  ['index', 'Índice de películas'],
+  ['index', 'Índice de títulos'],
   ['timeline', 'Línea del tiempo']
 ];
 
@@ -87,7 +87,8 @@ function MovieRow({ movie, current, story, timeline, onSelect }) {
   timeline
     ? h(Fragment, null, title, badge, h('span', { className: 'gi-connection' }, movie.connection))
     : h(Fragment, null,
-      h('span', null, title, h('span', { className: 'gi-meta' }, universeNames.get(movie.universe))),
+      h('span', null, title, h('span', { className: 'gi-meta' },
+        universeNames.get(movie.universe), movie.kind === 'series' ? ' · Serie' : '')),
       badge
     ));
 }
@@ -146,13 +147,13 @@ export function GuideIndex({ movies, activeId, seen, onClose, onSelect, initialT
 
   const list = filtered.length === 0
     ? h('div', { className: 'gi-empty' },
-      h('p', null, 'Ninguna película coincide con los filtros.'),
+      h('p', null, 'Ningún título coincide con los filtros.'),
       h('button', { type: 'button', className: 'gi-reset', 'data-gi-reset': '', onClick: reset }, 'Limpiar filtros'))
     : timeline
       ? h(Fragment, null,
         h('p', { className: 'gi-blurb' }, story
           ? 'Cada recorrido sigue los acontecimientos principales de su continuidad. Incluye spoilers.'
-          : 'Año del estreno original de cada película. Las conexiones incluyen spoilers.'),
+          : 'Año de estreno de cada película o serie. Las conexiones incluyen spoilers.'),
         groups.map(group => h('section', { className: 'gi-group', key: group.title },
           h('h3', null, group.title),
           h('div', { className: 'gi-timeline' }, group.items.map(row)))))
@@ -179,7 +180,7 @@ export function GuideIndex({ movies, activeId, seen, onClose, onSelect, initialT
     ),
     h('div', { className: 'gi-filters' },
       h('label', { className: 'gi-control' }, 'Buscar', h('input', {
-        type: 'search', 'data-gi-search': '', placeholder: 'Película o personaje', autoComplete: 'off',
+        type: 'search', 'data-gi-search': '', placeholder: 'Título o personaje', autoComplete: 'off',
         value: query, onChange: event => setQuery(event.target.value)
       })),
       h('label', { className: 'gi-control' }, 'Universo', h('select', {
@@ -199,7 +200,7 @@ export function GuideIndex({ movies, activeId, seen, onClose, onSelect, initialT
         )
       ),
       h('span', { className: 'gi-count', 'data-gi-count': '', role: 'status' },
-        filtered.length + (filtered.length === 1 ? ' película' : ' películas')
+        filtered.length + (filtered.length === 1 ? ' título' : ' títulos')
       )
     )
   ),

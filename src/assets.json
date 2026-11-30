@@ -494,12 +494,6 @@
       "url": "https://hellhorror.com/images/inTheaters/origs/a9b8e-ghost-rider-poster.jpeg",
       "source": "https://hellhorror.com/movies/ghost-rider-review-9157.html"
     },
-    "big-hero-6": {
-      "title": "Big Hero 6",
-      "year": 2014,
-      "url": "https://thanhnien.mediacdn.vn/uploaded/minhnguyet/2016_05_31/phimhay17_IMQJ.jpg?width=500",
-      "source": "https://thanhnien.vn/20-bo-phim-danh-cho-thieu-nhi-dang-xem-nhat-moi-thoi-dai-185565881.htm"
-    },
     "spider-man-2002": {
       "title": "Spider-Man",
       "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spiderman_onesheet_1400x2100.jpg?itok=ygj3ZIim",
@@ -587,6 +581,134 @@
       "year": 2023,
       "file": "assets/posters/across-spider-verse.jpg",
       "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spidermanacrossthespiderverse_onesheet_1400x2100_2026.jpg?itok=VxkNuB00"
+    },
+    "wandavision": {
+      "title": "WandaVision",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/br_digital_payoff_keyart_v3_lg_44751099.jpeg?width=380",
+      "source": "https://press.disneyplus.com/media-kits/wandavision",
+      "year": 2021,
+      "file": "assets/posters/wandavision.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/br_digital_payoff_keyart_v3_lg_44751099.jpeg?width=380"
+    },
+    "falcon-winter-soldier": {
+      "title": "The Falcon and the Winter Soldier",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/fws_digital_payoff_keyart_v1b_lg_c87a0542.jpeg?width=380",
+      "source": "https://press.disneyplus.com/media-kits/the-falcon-and-the-winter-soldier",
+      "year": 2021,
+      "file": "assets/posters/falcon-winter-soldier.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/fws_digital_payoff_keyart_v1b_lg_c87a0542.jpeg?width=380"
+    },
+    "loki-s1": {
+      "title": "Loki",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/loki_digital_keyart_payoff_943c5bc1.jpeg?width=380",
+      "source": "https://press.disneyplus.com/disney-plus/loki/logos",
+      "year": 2021,
+      "file": "assets/posters/loki-s1.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/loki_digital_keyart_payoff_943c5bc1.jpeg?width=380"
+    },
+    "loki-s2": {
+      "title": "Loki",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/loki_s2_teaser_poster_1fb36207.jpeg?width=380",
+      "source": "https://press.disney.co.uk/gallery/loki-season-2-logos-and-key-art",
+      "year": 2023,
+      "file": "assets/posters/loki-s2.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/loki_s2_teaser_poster_1fb36207.jpeg?width=380"
+    },
+    "what-if": {
+      "title": "What If...?",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/ags2_digital_ka_creative80_v3_lg_f63bbd02.jpeg?width=380",
+      "source": "https://press.disneyplus.com/media-kits/what-if",
+      "year": 2021,
+      "file": "assets/posters/what-if.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/ags2_digital_ka_creative80_v3_lg_f63bbd02.jpeg?width=380"
+    },
+    "hawkeye": {
+      "title": "Hawkeye",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/hawkeye_digital_keyart_payoff_v3a_lg_9a554a3f.jpeg?width=380",
+      "source": "https://press.disneyplus.com/media-kits/hawkeye",
+      "year": 2021,
+      "file": "assets/posters/hawkeye.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/hawkeye_digital_keyart_payoff_v3a_lg_9a554a3f.jpeg?width=380"
+    },
+    "ms-marvel": {
+      "title": "Ms. Marvel",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/ms_979c8372.jpeg?width=380",
+      "source": "https://press.disneyplus.com/media-kits/ms-marvel",
+      "year": 2022,
+      "file": "assets/posters/ms-marvel.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/ms_979c8372.jpeg?width=380"
+    },
+    "she-hulk": {
+      "title": "She-Hulk: Attorney at Law",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/shehulk_payoff_1-sheet_litho_rgb_7ae85577.jpeg?width=380",
+      "source": "https://press.disneyplus.com/media-kits/she-hulk-attorney-at-law",
+      "year": 2022,
+      "file": "assets/posters/she-hulk.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/shehulk_payoff_1-sheet_litho_rgb_7ae85577.jpeg?width=380"
+    },
+    "secret-invasion": {
+      "title": "Secret Invasion",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/secretinvasion_teaser_digital_ka_v8b_lg_79a1fa00.jpeg?width=380",
+      "source": "https://press.disneyplus.com/media-kits/secret-invasion",
+      "year": 2023,
+      "file": "assets/posters/secret-invasion.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/secretinvasion_teaser_digital_ka_v8b_lg_79a1fa00.jpeg?width=380"
+    },
+    "echo": {
+      "title": "Echo",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/echo_teaser_digital_ka_v4_lg_93bc3b27.jpeg?width=380",
+      "source": "https://press.disneyplus.com/media-kits/echo",
+      "year": 2024,
+      "file": "assets/posters/echo.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/echo_teaser_digital_ka_v4_lg_93bc3b27.jpeg?width=380"
+    },
+    "agatha-all-along": {
+      "title": "Agatha All Along",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/agatha_all_along_digital_ka_payoff_v4_lg_d6651e8e.jpeg?width=380",
+      "source": "https://press.disneyplus.com/media-kits/agatha-all-along",
+      "year": 2024,
+      "file": "assets/posters/agatha-all-along.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/agatha_all_along_digital_ka_payoff_v4_lg_d6651e8e.jpeg?width=380"
+    },
+    "ironheart": {
+      "title": "Ironheart",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/01mech_wiseguy_teaser_1sht_displus_june25_49_c5edfa78.jpeg?width=380",
+      "source": "https://press.disney.co.uk/gallery/ironheart%3A-logo-and-images",
+      "year": 2025,
+      "file": "assets/posters/ironheart.jpg",
+      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/01mech_wiseguy_teaser_1sht_displus_june25_49_c5edfa78.jpeg?width=380"
+    },
+    "daredevil": {
+      "title": "Marvel's Daredevil",
+      "url": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/a618e383-9f93-4bc2-9dda-39efd40eebb7/compose?format=jpeg&width=380",
+      "source": "https://www.disneyplus.com/browse/entity-b03f0bdc-ebd5-44df-a16a-1a180a88873a",
+      "year": 2015,
+      "file": "assets/posters/daredevil.jpg",
+      "fileSource": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/a618e383-9f93-4bc2-9dda-39efd40eebb7/compose?format=jpeg&width=380"
+    },
+    "daredevil-born-again": {
+      "title": "Daredevil: Born Again",
+      "url": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/3C4E700D1954C432B282378F71D90743A2E2BEB4041136CEBDD23F8C656A7D4A/compose?format=jpeg&width=380",
+      "source": "https://www.disneyplus.com/explore/articles/daredevil-born-again-season-2",
+      "year": 2025,
+      "file": "assets/posters/daredevil-born-again.jpg",
+      "fileSource": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/3C4E700D1954C432B282378F71D90743A2E2BEB4041136CEBDD23F8C656A7D4A/compose?format=jpeg&width=380"
+    },
+    "the-punisher": {
+      "title": "Marvel's The Punisher",
+      "url": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/66e3e573-ca15-4b72-a7f7-226118792195/compose?format=jpeg&width=380",
+      "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991",
+      "year": 2017,
+      "file": "assets/posters/the-punisher.jpg",
+      "fileSource": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/66e3e573-ca15-4b72-a7f7-226118792195/compose?format=jpeg&width=380"
+    },
+    "visionquest": {
+      "title": "VisionQuest",
+      "url": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/A838AE9B2EA55A9D968C06442D37C6489B2F98A02EC069C2471C1DBBABE57159/compose?format=jpeg&width=380",
+      "source": "https://www.disneyplus.com/explore/articles/marvel-visionquest",
+      "year": 2026,
+      "file": "assets/posters/visionquest.jpg",
+      "fileSource": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/A838AE9B2EA55A9D968C06442D37C6489B2F98A02EC069C2471C1DBBABE57159/compose?format=jpeg&width=380"
     }
   },
   "credit": "Imágenes promocionales de las películas; derechos de sus respectivos estudios. Las páginas de origen de cada imagen están incluidas en este archivo."

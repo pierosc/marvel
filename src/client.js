@@ -3,7 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './app.js';
 
 const container = document.querySelector('#app');
-const files = ['movies', 'other-movies', 'assets', 'stills'];
+const files = ['movies', 'other-movies', 'assets', 'stills', 'series'];
 
 async function loadDataset() {
   if (globalThis.MARVEL_ATLAS_DATA) return globalThis.MARVEL_ATLAS_DATA;

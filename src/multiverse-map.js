@@ -86,14 +86,23 @@ function Connections({ graph }) {
   }));
 }
 
+function TimeAxis({ ticks }) {
+  return h('div', { className: 'mv-time-axis', 'aria-hidden': true },
+    h('span', { className: 'mv-axis-heading' }, 'Tiempo de la historia'),
+    ticks.map(tick => h('span', {
+      key: tick.label, className: 'mv-time-tick', style: { left: tick.x },
+      'data-time-kind': tick.kind, 'data-time-break': tick.breakBefore ? '' : undefined
+    }, tick.label))
+  );
+}
+
 function LaneLabels({ graph }) {
   return graph.lanes.map(lane =>
-    h('div', {
-      className: 'mv-lane', key: lane.id, 'data-lane': lane.id,
-      style: { top: lane.y, '--lane-color': lane.color }
-    },
-      h('strong', null, lane.label),
-      lane.summary && h('span', { className: 'mv-lane-summary' }, lane.summary)
+    h('div', { className: 'mv-lane-row', key: lane.id, style: { top: lane.y } },
+      h('div', { className: 'mv-lane', 'data-lane': lane.id, style: { '--lane-color': lane.color } },
+        h('strong', null, lane.label),
+        lane.summary && h('span', { className: 'mv-lane-summary' }, lane.summary)
+      )
     )
   );
 }
@@ -101,6 +110,8 @@ function LaneLabels({ graph }) {
 function MapNode({ graph, node, movie, poster, scenes, index, onSelect }) {
   const label = node.label || movie?.title;
   const title = movie?.title || label;
+  const date = node.timeLabel ?? node.year;
+  const series = movie?.kind === 'series';
   const milestone = node.id === crossoverId ? 'crossover' : node.status;
   const photos = !poster && scenes?.filter(scene => scene.url && scene.source);
   const image = poster || (photos?.length ? { url: photos[0].url, fallbackUrl: photos[1]?.url } : undefined);
@@ -110,10 +121,13 @@ function MapNode({ graph, node, movie, poster, scenes, index, onSelect }) {
     style: { left: node.x, top: node.y, '--lane-color': laneColor(graph, node) },
     'data-map-movie': movie?.id,
     'data-multiverse-node': node.id,
+    'data-media-kind': movie ? (series ? 'series' : 'film') : undefined,
+    'data-time-kind': node.timeKind,
+    'data-story-time': node.timeYear,
     'data-lane': node.lane,
     'data-milestone': milestone,
     'aria-haspopup': node.id === doomsdayId ? 'dialog' : undefined,
-    'aria-label': 'Abrir ' + title + (node.year ? ', ' + node.year : ''),
+    'aria-label': 'Abrir ' + title + (series ? ', serie' : '') + (date ? ', ' + date : ''),
     title,
     onClick: () => onSelect(node, movie)
   },
@@ -122,7 +136,7 @@ function MapNode({ graph, node, movie, poster, scenes, index, onSelect }) {
     ),
     h('span', { className: 'mv-node-caption' },
       h('strong', null, label),
-      node.year && h('small', null, node.year)
+      date && h('small', { className: 'mv-date-label' }, date, series && h('span', { className: 'mv-series-tag' }, ' · Serie'))
     )
   );
 }
@@ -149,7 +163,9 @@ function Tools({ graph, menu, scrollable, onPan, onLane, onJump, onIndex, onTime
     h('details', { className: 'mv-tools', ref: menu },
       h('summary', { 'aria-label': 'Rutas y opciones del mapa' }, h(Icon, { name: 'routes' }), 'Rutas'),
       h('div', { className: 'mv-tools-panel' },
-        h('p', { className: 'mv-tools-help' }, 'Arrastra o desliza el mapa en cualquier dirección. Los años indican el estreno.'),
+        h('p', { className: 'mv-tools-help' },
+          'Arrastra el mapa para recorrer los años de la historia. Algunas fechas son aproximadas y otras historias ocurren fuera del calendario.'
+        ),
         h('div', { className: 'mv-milestone-jumps', role: 'group', 'aria-label': 'Encuentros' },
           h('button', { type: 'button', 'data-multiverse-jump': crossoverId, onClick: () => onJump(crossoverId) }, 'No Way Home'),
           h('button', { type: 'button', 'data-multiverse-jump': 'doomsday', onClick: () => onJump(doomsdayId) }, 'Doomsday')
@@ -205,7 +221,7 @@ function DoomsdayDialog({ graph, onClose, onSelect }) {
       )
     ),
     h('p', null, node.summary),
-    h('ul', { className: 'mv-incoming', 'aria-label': 'Películas que preparan Doomsday' },
+    h('ul', { className: 'mv-incoming', 'aria-label': 'Historias que preparan Doomsday' },
       connections.map(edge => {
         const from = graph.nodeById.get(edge.from);
         return h('li', { key: edge.from, style: { '--lane-color': laneColor(graph, from) } },
@@ -313,14 +329,26 @@ function indexGraph(movies) {
   };
 }
 
-export function MultiverseMap({ movies, assets = {}, stills = {}, onOpenMovie, onOpenIndex, onOpenTimeline, onFullscreen }) {
+export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPosition, onOpenMovie, onOpenIndex, onOpenTimeline, onFullscreen }) {
   const rail = useRef(null);
   const menu = useRef(null);
+  const initialized = useRef(false);
   const dragHandlers = useMapDrag();
   const canScroll = useScrollControls(rail);
   const graph = useMemo(() => indexGraph(movies), [movies]);
   const [showDoomsday, setShowDoomsday] = useState(false);
   const posters = assets.posters || {};
+
+  useLayoutEffect(() => {
+    if (initialized.current) return;
+    initialized.current = true;
+    if (hasSavedPosition) return;
+
+    const viewport = rail.current;
+    const narrow = viewport.clientWidth > 0 && viewport.clientWidth < 680;
+    const start = narrow ? graph.initialFocusX - viewport.clientWidth * 0.52 : graph.initialX;
+    viewport.scrollLeft = Math.max(0, start || 0);
+  }, [graph.initialFocusX, graph.initialX, hasSavedPosition]);
 
   useEffect(() => {
     function closeOutside(event) {
@@ -360,8 +388,10 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, onOpenMovie, o
 
   function jumpToLane(lane) {
     const viewport = rail.current;
+    const firstX = Math.min(...graph.nodes.filter(node => node.lane === lane.id).map(node => node.x));
+    const lead = Math.min(300, viewport.clientWidth * 0.5);
     viewport.scrollTo({
-      left: 0, top: Math.max(0, lane.y - viewport.clientHeight * 0.32), behavior: 'instant'
+      left: Math.max(0, firstX - lead), top: Math.max(0, lane.y - viewport.clientHeight * 0.32), behavior: 'instant'
     });
     viewport.focus({ preventScroll: true });
   }
@@ -382,13 +412,18 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, onOpenMovie, o
       id: 'mcu-rail', className: 'mv-viewport', ref: rail, role: 'region', tabIndex: 0,
       ...dragHandlers,
       onKeyDown: event => moveNodeFocus(event, graph),
-      'aria-label': 'Mapa desplazable de películas',
+      'aria-label': 'Mapa desplazable de películas y series',
       'aria-describedby': 'mv-map-hint'
     },
       h('span', { className: 'mv-screenreader', id: 'mv-map-hint' },
-        'Usa las flechas para moverte por el mapa. Pulsa Intro sobre una película para abrir su ficha.'
+        'El eje horizontal muestra el tiempo de la historia. Usa las flechas para moverte y pulsa Intro sobre un título para abrir su ficha.'
       ),
       h('div', { className: 'mv-graph', style: { width: graph.width, height: graph.height } },
+        h(TimeAxis, { ticks: graph.ticks || [] }),
+        h('div', { className: 'mv-lane-surface', 'aria-hidden': true }),
+        h('div', { className: 'mv-time-grid', 'aria-hidden': true },
+          (graph.ticks || []).map(tick => h('i', { key: tick.label, style: { left: tick.x }, 'data-time-kind': tick.kind }))
+        ),
         h(Connections, { graph }),
         h(LaneLabels, { graph }),
         graph.nodes.map((node, index) => {

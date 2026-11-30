@@ -2,14 +2,16 @@
 
 [Abrir el mapa del multiverso](https://pierosc.github.io/marvel/)
 
-El mapa abarca las 96 películas del catálogo. Cada línea explica la historia que recorre. Las películas de Tobey Maguire, Andrew Garfield y Tom Holland se unen en *Spider-Man: No Way Home*. Las rutas de los X-Men, los Avengers y los Cuatro Fantásticos aportan contexto para *Avengers: Doomsday*.
+El mapa se lee de izquierda a derecha según cuándo ocurren los acontecimientos. Por ejemplo, *Era de Ultrón* precede a *Civil War*, y *WandaVision* comienza después de *Endgame*. La AVT de *Loki* y las realidades de *What If…?* tienen espacios propios. Las fechas orientativas se indican junto a los títulos.
 
-Mantén pulsado el botón izquierdo del mouse y arrastra el mapa en cualquier dirección. En el móvil puedes deslizarlo con el dedo. El menú **Rutas** te lleva directamente a una línea. Selecciona una película para abrir sus diapositivas. [Abrir No Way Home](https://pierosc.github.io/marvel/#movie/no-way-home/1)
+Cada línea explica la historia que recorre. Las películas de Tobey Maguire, Andrew Garfield y Tom Holland se unen en *Spider-Man: No Way Home*. Las rutas de los X-Men, los Avengers y los Cuatro Fantásticos aportan contexto para *Avengers: Doomsday*.
+
+Mantén pulsado el botón izquierdo del mouse y arrastra el mapa en cualquier dirección. En el móvil puedes deslizarlo con el dedo. El menú **Rutas** te lleva directamente a una línea. Selecciona una película o serie para abrir sus diapositivas. [Abrir No Way Home](https://pierosc.github.io/marvel/#movie/no-way-home/1)
 
 - El orden de estreno comienza con *Iron Man* y permite saltar directamente a cualquiera de las seis fases. [Ver los estrenos](https://pierosc.github.io/marvel/#timeline)
 - El orden de la historia empieza con Steve Rogers en la Segunda Guerra Mundial. Las portadas muestran en qué época sucede cada aventura. Las historias de Deadpool y de los Cuatro Fantásticos tienen tramos propios. [Ver la cronología narrativa](https://pierosc.github.io/marvel/#timeline/story)
 
-La selección reúne 96 largometrajes en siete grupos. Incluye 38 películas del MCU y otras 58 de X-Men, Spider-Man, Spider-Verse, Sony, adaptaciones clásicas y animación. Las continuidades alternativas tienen recorridos propios. Las fechas narrativas son orientativas cuando una historia abarca varios años. El alcance editorial son las películas, sin capítulos ni temporadas de Netflix.
+La selección reúne 81 películas y 16 fichas de series o temporadas relacionadas con sus historias, como *WandaVision*, *Loki*, *Agatha All Along*, *Ms. Marvel* y *Daredevil: Born Again*. La animación incluida corresponde a *Spider-Verse* y *What If…?*.
 
 ## GitHub Pages
 
@@ -51,6 +53,7 @@ Abre `http://localhost:8088` si elegiste ese puerto. Usa `docker compose down` p
 ## Edición
 
 - `src/movies.json` y `src/other-movies.json` contienen las películas, su narración y sus fuentes.
+- `src/series.json` contiene las series y temporadas incluidas. `src/narrative-time.js` define su ubicación y la de las películas en la cronología compartida.
 - `src/stills.json` conserva las imágenes de escenas, sus pies y créditos. `src/assets.json` conserva las fuentes de los carteles.
 - `src/multiverse-data.js` define las ramas, sus relaciones y las fuentes. `src/multiverse-map.js` y `src/multiverse-map.css` dibujan el mapa.
 - `src/mcu-map.js` y `src/mcu-map.css` contienen la cronología del MCU y sus controles.

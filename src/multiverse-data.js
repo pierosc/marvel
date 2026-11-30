@@ -1,3 +1,5 @@
+import { createNarrativeAxis } from './narrative-time.js';
+
 const sony = 'https://www.sonypictures.com/movies/';
 const fox = 'https://www.20thcenturystudios.com/movies/';
 const spiderCrossover = sony + 'spidermannowayhome';
@@ -8,6 +10,9 @@ const futurePast = fox + 'x-men-days-of-future-past';
 const deadpoolCameos = 'https://au.variety.com/2024/film/features/shawn-levy-deadpool-and-wolverine-spoilers-cameos-16778/';
 const deadpoolScript = 'https://assets.debut.disney.com/documents/Deadpool_Book_Single_Pages.pdf';
 const venomCrossover = 'https://www.syfy.com/syfy-wire/spider-man-no-way-home-writers-explain-venom-mystery';
+const marvelTimeline = 'https://www.marvel.com/articles/movies/mcu-timeline-order-disney-plus';
+const marvelSeries = 'https://www.marvel.com/tv-shows/';
+const visionTrilogy = 'https://www.disneyplus.com/explore/articles/marvel-visionquest';
 
 const routes = [
   {
@@ -49,7 +54,7 @@ const routes = [
   {
     id: 'mcu-cap', label: 'Capitán América y aliados', color: '#79abbc',
     summary: 'Steve y Bucky afrontan el legado de Hydra. Sam toma el escudo y Yelena se une a los Nuevos Avengers.',
-    films: ['first-avenger', 'winter-soldier', 'black-widow', 'brave-new-world', 'thunderbolts']
+    films: ['first-avenger', 'winter-soldier', 'black-widow', 'falcon-winter-soldier', 'brave-new-world', 'thunderbolts']
   },
   {
     id: 'mcu-asgard', label: 'Thor y Asgard', color: '#b9a6ec',
@@ -69,12 +74,12 @@ const routes = [
   {
     id: 'mcu-marvels', label: 'Capitana Marvel y las Marvels', color: '#93b7fb',
     summary: 'Carol recupera su pasado y después forma equipo con Monica Rambeau y Kamala Khan.',
-    films: ['captain-marvel', 'the-marvels']
+    films: ['captain-marvel', 'ms-marvel', 'the-marvels'], singles: ['ms-marvel']
   },
   {
     id: 'mcu-wakanda', label: 'Wakanda y Talokan', color: '#b287e8',
     summary: 'T’Challa abre Wakanda al mundo. Shuri asume su legado cuando aparece Namor.',
-    films: ['black-panther', 'wakanda-forever']
+    films: ['black-panther', 'wakanda-forever', 'ironheart']
   },
   {
     id: 'mcu-magic', label: 'Doctor Strange · Multiverso', color: '#f0c57a',
@@ -83,8 +88,33 @@ const routes = [
   },
   {
     id: 'mcu-world', label: 'Otras historias del MCU', color: '#a9bccf', connected: false,
-    summary: 'Hulk, Shang-Chi y los Eternos comparten el MCU y protagonizan historias independientes.',
-    films: ['incredible-hulk', 'shang-chi', 'eternals']
+    summary: 'Hulk, Shang-Chi y los Eternos protagonizan historias independientes. Jennifer Walters se convierte en She-Hulk.',
+    films: ['incredible-hulk', 'shang-chi', 'eternals', 'she-hulk']
+  },
+  {
+    id: 'mcu-wanda', label: 'Wanda, Agatha y Visión', color: '#ed99aa', connected: false,
+    summary: 'Westview reúne a Wanda, Visión y Agatha. La bruja recorre la Senda de las Brujas y Visión busca su pasado.',
+    films: ['wandavision', 'agatha-all-along', 'visionquest']
+  },
+  {
+    id: 'mcu-street', label: 'Daredevil y los héroes urbanos', color: '#f5a898', connected: false,
+    summary: 'Matt Murdock, Frank Castle, Clint Barton y Maya Lopez se enfrentan al crimen de Nueva York y a Kingpin.',
+    films: ['daredevil', 'the-punisher', 'hawkeye', 'echo', 'daredevil-born-again']
+  },
+  {
+    id: 'mcu-fury', label: 'Nick Fury y los Skrull', color: '#adc5a2',
+    summary: 'Fury regresa a la Tierra para detener una infiltración skrull y se reencuentra con Talos.',
+    films: ['secret-invasion']
+  },
+  {
+    id: 'mcu-loki', label: 'Loki y la AVT', color: '#91d2aa',
+    summary: 'Una variante de Loki escapa en Nueva York. La Autoridad de Variación Temporal existe fuera del calendario ordinario.',
+    films: ['loki-s1', 'loki-s2']
+  },
+  {
+    id: 'mcu-variants', label: 'What If…? · Realidades alternativas', color: '#d9a7da',
+    summary: 'El Vigilante observa mundos donde decisiones distintas cambian el destino de los héroes.',
+    films: ['what-if']
   },
   {
     id: 'fantastic-four-828', label: 'Cuatro Fantásticos · Tierra-828', color: '#8bc9fb',
@@ -99,12 +129,12 @@ const routes = [
   {
     id: 'xmen-original', label: 'X-Men · Línea original', color: '#d3a7ff',
     summary: 'Xavier y Magneto se enfrentan por el futuro de los mutantes hasta la amenaza de los Centinelas.',
-    films: ['x-men', 'x2', 'x-men-last-stand', 'days-of-future-past']
+    films: ['x-men', 'x2', 'x-men-last-stand']
   },
   {
     id: 'xmen-revised', label: 'X-Men · Pasado reescrito', color: '#c995ef', connected: false,
     summary: 'Primera generación presenta a los jóvenes Xavier y Magneto. El viaje de 1973 cambia su futuro.',
-    films: ['x-men-first-class', 'x-men-apocalypse', 'dark-phoenix']
+    films: ['x-men-first-class', 'days-of-future-past', 'x-men-apocalypse', 'dark-phoenix']
   },
   {
     id: 'wolverine', label: 'Wolverine de Fox', color: '#e7b36d',
@@ -165,31 +195,6 @@ const routes = [
     id: 'standalones', label: 'Otros clásicos en acción real', color: '#bdc1ce', connected: false,
     summary: 'Howard, Capitán América, Hulk y Man-Thing tienen adaptaciones independientes.',
     films: ['howard-duck', 'captain-america-1990', 'hulk-2003', 'man-thing']
-  },
-  {
-    id: 'ultimate-avengers', label: 'Ultimate Avengers', color: '#85d7c2',
-    summary: 'El Capitán América reúne a los Avengers animados. En la secuela viajan a Wakanda.',
-    films: ['ultimate-avengers', 'ultimate-avengers-2']
-  },
-  {
-    id: 'animated-features', label: 'Marvel Animated Features', color: '#9bc9c5', connected: false,
-    summary: 'Seis aventuras animadas de Iron Man, Strange, Hulk, Thor y la siguiente generación de héroes.',
-    films: ['invincible-iron-man', 'doctor-strange-animated', 'next-avengers', 'hulk-vs', 'planet-hulk', 'thor-tales-asgard']
-  },
-  {
-    id: 'marvel-anime', label: 'Marvel Anime', color: '#c996d1', connected: false,
-    summary: 'El estudio Madhouse firma dos historias animadas de Iron Man y los Avengers.',
-    films: ['rise-technovore', 'avengers-confidential']
-  },
-  {
-    id: 'heroes-united', label: 'Iron Man · Heroes United', color: '#fcc88c',
-    summary: 'Iron Man se asocia primero con Hulk y luego con el Capitán América.',
-    films: ['heroes-united-hulk', 'heroes-united-cap']
-  },
-  {
-    id: 'animation-others', label: 'Otras aventuras animadas', color: '#a9bccf', connected: false,
-    summary: 'Tres especiales y películas con equipos y protagonistas de historias independientes.',
-    films: ['big-hero-6', 'frost-fight', 'hulk-monsters']
   }
 ];
 
@@ -309,6 +314,29 @@ const specialEdges = [
   { from: 'ant-man-wasp', to: 'endgame', kind: 'continuity', label: 'Scott propone recurrir al Reino Cuántico', source: doomsdayGuide },
   { from: 'captain-marvel', to: 'endgame', kind: 'continuity', label: 'Carol Danvers acude en ayuda de los Avengers', source: doomsdayGuide },
   { from: 'endgame', to: 'far-from-home', kind: 'continuity', label: 'Peter asume la pérdida de Tony Stark', source: sony + 'spidermanfarfromhome' },
+  { from: 'endgame', to: 'wandavision', kind: 'continuity', label: 'Wanda regresa tras el Blip y llega a Westview', source: marvelSeries + 'wandavision/1' },
+  { from: 'wandavision', to: 'multiverse-madness', kind: 'continuity', label: 'Wanda continúa tras los sucesos de Westview', source: marvelTimeline },
+  { from: 'wandavision', to: 'agatha-all-along', kind: 'continuity', label: 'Agatha vuelve a despertar en Westview', source: marvelSeries + 'agatha-all-along/1' },
+  { from: 'wandavision', to: 'visionquest', kind: 'continuity', label: 'Visión Blanco recupera sus recuerdos después de Westview', source: visionTrilogy },
+  { from: 'agatha-all-along', to: 'visionquest', kind: 'context', label: 'Continuación de la trilogía de Westview', source: visionTrilogy },
+  { from: 'endgame', to: 'loki-s1', kind: 'crossover', label: 'La variante de Loki escapa en el viaje de 2012 de Endgame', source: marvelSeries + 'loki/1' },
+  { from: 'loki-s2', to: 'what-if', kind: 'context', label: 'La serie del Vigilante explora otras ramas del multiverso', source: 'https://www.marvel.com/WhatIfImmersive' },
+  { from: 'endgame', to: 'falcon-winter-soldier', kind: 'continuity', label: 'Sam recibe el escudo de Steve', source: marvelSeries + 'the-falcon-and-the-winter-soldier/1' },
+  { from: 'falcon-winter-soldier', to: 'thunderbolts', kind: 'continuity', label: 'Bucky y John Walker regresan con los Nuevos Avengers', source: doomsdayGuide },
+  { from: 'black-widow', to: 'hawkeye', kind: 'continuity', label: 'Yelena busca a Clint por la muerte de Natasha', source: marvelSeries + 'hawkeye/1' },
+  { from: 'endgame', to: 'hawkeye', kind: 'continuity', label: 'Clint queda marcado por su pasado como Ronin', source: marvelSeries + 'hawkeye/1' },
+  { from: 'hawkeye', to: 'echo', kind: 'continuity', label: 'Maya rompe con Fisk y vuelve a su comunidad', source: marvelSeries + 'echo/1' },
+  { from: 'echo', to: 'daredevil-born-again', kind: 'continuity', label: 'La vuelta de Kingpin encamina su enfrentamiento con Matt', source: marvelSeries + 'daredevil-born-again/1' },
+  { from: 'daredevil', to: 'daredevil-born-again', kind: 'continuity', label: 'Matt Murdock y Wilson Fisk reanudan su enfrentamiento', source: marvelSeries + 'daredevil-born-again/1' },
+  { from: 'daredevil', to: 'the-punisher', kind: 'continuity', label: 'Frank Castle continúa la historia iniciada en Daredevil', source: marvelSeries + 'the-punisher/1' },
+  { from: 'the-punisher', to: 'brand-new-day', kind: 'crossover', label: 'Frank Castle se cruza con Peter Parker', source: 'https://dev.sonypictures.com/movies/spidermanbrandnewday' },
+  { from: 'daredevil', to: 'she-hulk', kind: 'crossover', label: 'Matt Murdock y Jennifer Walters se conocen', source: marvelSeries + 'she-hulk-attorney-at-law/1' },
+  { from: 'incredible-hulk', to: 'she-hulk', kind: 'context', label: 'Bruce Banner ayuda a Jennifer Walters a entender sus poderes', source: marvelSeries + 'she-hulk-attorney-at-law/1' },
+  { from: 'captain-marvel', to: 'the-marvels', kind: 'continuity', label: 'Carol Danvers vuelve junto a Monica Rambeau', source: 'https://www.marvel.com/movies/the-marvels' },
+  { from: 'ms-marvel', to: 'the-marvels', kind: 'continuity', label: 'Kamala Khan forma equipo con Carol y Monica', source: 'https://www.marvel.com/movies/the-marvels' },
+  { from: 'captain-marvel', to: 'secret-invasion', kind: 'context', label: 'Nick Fury y Talos se conocieron en la visita de Carol', source: marvelSeries + 'secret-invasion/1' },
+  { from: 'wakanda-forever', to: 'ironheart', kind: 'continuity', label: 'Riri Williams regresa a Chicago después de Wakanda', source: marvelSeries + 'ironheart/1' },
+  { from: 'x-men-last-stand', to: 'days-of-future-past', kind: 'crossover', label: 'Los X-Men de la línea original envían a Logan a 1973', source: futurePast },
   { from: 'x-men-first-class', to: 'days-of-future-past', kind: 'crossover', label: 'Dos generaciones de X-Men coinciden por el viaje de 1973', source: futurePast },
   { from: 'days-of-future-past', to: 'x-men-apocalypse', kind: 'continuity', label: 'La saga sigue el pasado reescrito', source: futurePast },
   { from: 'x-men-apocalypse', to: 'dark-phoenix', kind: 'continuity' },
@@ -326,24 +354,15 @@ const specialEdges = [
   { from: 'fantastic-four-first-steps', to: 'avengers-doomsday', kind: 'announced', label: 'Los Cuatro Fantásticos de la Tierra-828', source: doomsdayDirectors }
 ];
 
-const filmStart = 326;
-const filmSpacing = 140;
 const laneStart = 94;
 const laneSpacing = 112;
-const horizontalStops = {
-  'no-way-home': 856,
-  'brand-new-day': 1020,
-  'x-men-apocalypse': 900,
-  'dark-phoenix': 1040,
-  'deadpool-wolverine': 1100,
-  'fantastic-four-first-steps': 1060,
-  'avengers-doomsday': 1580
-};
 const highlightById = new Map(highlights.map(node => [node.id, node]));
 const assignedFilms = new Set(routes.flatMap(route => route.films));
 
 export function createMultiverseGraph(movies) {
-  const movieById = new Map(movies.map(movie => [movie.id, movie]));
+  const screened = movies.filter(movie => movie.universe !== 'animation' || movie.id === 'what-if');
+  const movieById = new Map(screened.map(movie => [movie.id, movie]));
+  const axis = createNarrativeAxis([...screened, { id: 'avengers-doomsday' }]);
   const available = routes.map(route => ({
     ...route, films: route.films.filter(id => movieById.has(id) || id === 'avengers-doomsday')
   })).filter(route => route.films.length);
@@ -358,7 +377,7 @@ export function createMultiverseGraph(movies) {
     ...route, y: laneStart + index * laneSpacing, connected: route.connected ?? true
   }));
   const laneById = new Map(lanes.map(lane => [lane.id, lane]));
-  const nodes = lanes.flatMap(lane => lane.films.map((id, index) => {
+  const nodes = lanes.flatMap(lane => lane.films.map(id => {
     const movie = movieById.get(id);
     const anchorLane = id === 'no-way-home' ? laneById.get('webb') ?? lane : lane;
     return {
@@ -366,23 +385,30 @@ export function createMultiverseGraph(movies) {
       source: movie?.source,
       ...highlightById.get(id),
       lane: lane.id,
-      x: horizontalStops[id] ?? filmStart + index * filmSpacing,
+      ...axis.position(id),
       y: anchorLane.y
     };
   }));
 
   const connectedIds = new Set(nodes.map(node => node.id));
-  const edges = lanes.filter(lane => lane.connected).flatMap(lane =>
+  const laneEdges = lanes.filter(lane => lane.connected).flatMap(lane =>
     lane.films.slice(1).flatMap((to, index) => (
       lane.singles?.includes(to) ? [] : [{ from: lane.films[index], to, kind: 'continuity' }]
     ))
-  ).concat(specialEdges.filter(edge => connectedIds.has(edge.from) && connectedIds.has(edge.to)));
+  );
+  const edgesByEndpoints = new Map(laneEdges.map(edge => [edge.from + ':' + edge.to, edge]));
+  for (const edge of specialEdges) {
+    if (connectedIds.has(edge.from) && connectedIds.has(edge.to)) edgesByEndpoints.set(edge.from + ':' + edge.to, edge);
+  }
 
   return {
-    width: Math.max(...nodes.map(node => node.x)) + 188,
+    width: axis.width,
     height: lanes.at(-1).y + 94,
+    ticks: axis.ticks,
+    initialX: axis.initialX,
+    initialFocusX: axis.initialFocusX,
     lanes,
     nodes,
-    edges
+    edges: [...edgesByEndpoints.values()]
   };
 }

@@ -4,18 +4,22 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { filterMovies, narrativeLanes, escapeHtml, universes } from '../src/catalog.js';
+import { storyDate } from '../src/narrative-time.js';
 const mcu = JSON.parse(await readFile(new URL('../src/movies.json', import.meta.url)));
 const other = JSON.parse(await readFile(new URL('../src/other-movies.json', import.meta.url)));
+const series = JSON.parse(await readFile(new URL('../src/series.json', import.meta.url)));
 const { posters } = JSON.parse(await readFile(new URL('../src/assets.json', import.meta.url)));
 const stillsByFilm = JSON.parse(await readFile(new URL('../src/stills.json', import.meta.url)));
-const all = [...mcu, ...other].map((movie, i) => ({ ...movie, _index: i }));
+const films = [...mcu, ...other];
+const all = [...films, ...series].map((movie, i) => ({ ...movie, _index: i }));
 
-test('Every film is unique, complete, assigned to a supported universe and has a source', () => {
+test('Every film and series is unique, complete, assigned to a supported universe and has a source', () => {
   assert.equal(new Set(all.map(m => m.id)).size, all.length);
   assert.equal(mcu.length, 38);
   for (const m of all) {
     assert.match(m.id, /^[a-z0-9-]+$/);
-    for (const field of ['title', 'originalTitle', 'synopsis', 'connection', 'era', 'wikiTitle']) assert.ok(m[field]?.length, `${m.id}: ${field}`);
+    for (const field of ['title', 'originalTitle', 'synopsis', 'connection', 'era']) assert.ok(m[field]?.length, `${m.id}: ${field}`);
+    if (m.kind !== 'series') assert.ok(m.wikiTitle, m.id);
     assert.ok(universes.some(u => u.id === m.universe), m.id);
     assert.ok(m.characters.length >= 2, m.id);
     assert.equal(m.moments.length, 3, m.id);
@@ -26,6 +30,8 @@ test('Every film is unique, complete, assigned to a supported universe and has a
     assert.ok(!JSON.stringify(m).includes('\uFFFD'), m.id);
   }
   assert.deepEqual([1,2,3,4,5,6].map(phase => mcu.filter(m => m.phase === phase).length), [6,6,11,7,6,2]);
+  assert.deepEqual(all.filter(item => item.animated || item.universe === 'spiderverse' || item.universe === 'animation')
+    .map(item => item.id).sort(), ['across-spider-verse', 'into-spider-verse', 'what-if']);
 });
 
 test('Search handles accents, case, whitespace and character names', () => {
@@ -45,8 +51,8 @@ test('Universe, phase and watched filters combine without mutating the catalogue
 });
 
 test('Narrative and release order differ; alternate MCU worlds stay separate', () => {
-  const release = filterMovies(all, {universe:'mcu',order:'release'});
-  const narrative = filterMovies(all, {universe:'mcu',order:'story'});
+  const release = filterMovies(all.filter(item => item.kind !== 'series'), {universe:'mcu',order:'release'});
+  const narrative = filterMovies(mcu, {universe:'mcu',order:'story'});
   assert.equal(release[0].id, 'iron-man');
   assert.notEqual(narrative[0].id, 'iron-man');
   const lanes = narrativeLanes(narrative);
@@ -97,7 +103,7 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
     const lanes = [...app.querySelectorAll('#mcu-rail .mv-lane[data-lane]')];
     assert.ok(lanes.every(lane => lane.querySelector('.mv-lane-summary')?.textContent.trim()));
     for (const id of ['raimi', 'webb', 'mcu-spider', 'xmen-original', 'xmen-revised', 'spiderverse',
-      'sony-venom', 'fantastic-four-fox', 'blade', 'marvel-anime']) {
+      'sony-venom', 'fantastic-four-fox', 'blade']) {
       assert.ok(lanes.some(lane => lane.dataset.lane === id), id + ' has a labeled route with an explanation');
     }
     const noWayHome = '#mcu-rail button[data-map-movie="no-way-home"]';
@@ -129,11 +135,43 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
     assert.equal(app.querySelector('#film-title').textContent, 'Avengers: Endgame');
     assert.ok([...app.querySelectorAll('img')].some(img => img.src === stillsByFilm.endgame[0].url), entry);
   }
-  for (const file of ['movies.json','other-movies.json','assets.json','stills.json','mcu-map.css','multiverse-map.css','styles.css']) {
+  for (const file of ['movies.json','other-movies.json','assets.json','stills.json','series.json','mcu-map.css','multiverse-map.css','styles.css']) {
     assert.equal(await readFile(new URL('src/' + file, published), 'utf8'), await readFile(new URL('../src/' + file, import.meta.url), 'utf8'), file);
   }
   const builtScript = await readFile(new URL('src/app.js', published), 'utf8');
   assert.ok((await readFile(new URL('index.html', published), 'utf8')).includes(builtScript.replace(/<\/script/gi, '<\\/script')));
+});
+
+test('The story axis places Age of Ultron before Civil War and keeps calendar-free stories distinct', async t => {
+  const {app} = await openPresentation(t);
+  const node = id => app.querySelector('#mcu-rail [data-multiverse-node="' + id + '"]');
+  const x = id => Number.parseFloat(node(id).style.left);
+  const ticks = [...app.querySelectorAll('.mv-time-tick')];
+  const yearX = year => Number.parseFloat(ticks.find(tick => tick.textContent === String(year)).style.left);
+
+  assert.ok(yearX(2015) <= x('age-of-ultron') && x('age-of-ultron') < yearX(2016));
+  assert.ok(yearX(2016) <= x('civil-war') && x('civil-war') < yearX(2017));
+  assert.ok(x('civil-war') < x('black-widow'));
+  assert.ok(x('endgame') < x('wandavision') && x('wandavision') < x('multiverse-madness'));
+  assert.match(node('endgame').querySelector('.mv-date-label').textContent, /2023/);
+  assert.equal(node('loki-s1').dataset.timeKind, 'timeless');
+  assert.equal(node('what-if').dataset.timeKind, 'alternate');
+  assert.equal(node('avengers-doomsday').dataset.timeKind, 'announced');
+});
+
+test('A series opens its own linked slides and returns to the same station', async t => {
+  const {app, location, clickControl} = await openPresentation(t);
+  const station = '#mcu-rail button[data-map-movie="wandavision"][data-media-kind="series"]';
+  await clickControl(station);
+  assert.equal(location.hash, '#series/wandavision/1');
+  assert.match(app.querySelector('.film-meta').textContent, /Serie/);
+  assert.equal(app.querySelector('#film-title').textContent, 'WandaVision');
+  await clickControl('[data-part="2"]');
+  assert.equal(location.hash, '#series/wandavision/3');
+  assert.match(app.querySelector('.era').textContent, /Endgame|2023/);
+  await clickControl('[data-action="timeline"]');
+  assert.equal(location.hash, '#multiverse');
+  assert.equal(app.ownerDocument.activeElement, app.querySelector(station));
 });
 
 test('Dragging a poster pans both axes without opening the film, and the next click still opens it', async t => {
@@ -190,9 +228,10 @@ test('Portable presentation includes photographic scene references for every mov
   assert.equal(scripts.length, 2);
   new vm.Script(scripts[0]).runInContext(context);
   new vm.Script(scripts[1]);
-  const [mcuData, otherData, , stills] = context.MARVEL_ATLAS_DATA;
-  assert.equal(mcuData.length + otherData.length, all.length);
-  for (const movie of all) {
+  const [mcuData, otherData, , stills, seriesData] = context.MARVEL_ATLAS_DATA;
+  assert.equal(mcuData.length + otherData.length, films.length);
+  assert.equal(seriesData.length, series.length);
+  for (const movie of films) {
     const scenes = stills[movie.id];
     assert.ok(scenes?.length, movie.id);
     for (const scene of scenes) {
@@ -349,14 +388,14 @@ test('Story timeline starts with Steve Rogers and keeps the alternate worlds sep
   assert.equal(ids[0], 'first-avenger');
   assert.deepEqual([...ids].sort(), mcu.map(m => m.id).sort());
   const alternates = ['deadpool-wolverine', 'fantastic-four-first-steps'];
-  const main = mcu.filter(m => !alternates.includes(m.id)).sort((a, b) => a.chronology - b.chronology);
+  const main = mcu.filter(m => !alternates.includes(m.id)).sort((a, b) => storyDate(a).order - storyDate(b).order);
   assert.deepEqual(ids.slice(0, main.length), main.map(m => m.id));
   assert.deepEqual(ids.slice(main.length).sort(), alternates);
   for (const stop of stops) {
     const id = stop.dataset.mapMovie;
     const movie = mcu.find(m => m.id === id);
     assert.equal(stop.querySelector('img').dataset.mapPoster, id, id + ': matching poster');
-    assert.ok(stop.textContent.includes(movie.era), id + ': narrative date');
+    assert.ok(stop.textContent.includes(storyDate(movie).timeLabel), id + ': narrative date');
   }
   await clickControl('#mcu-rail [data-map-movie="' + ids[0] + '"]');
   assert.equal(location.hash, '#movie/first-avenger/1');

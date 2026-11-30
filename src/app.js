@@ -4,6 +4,7 @@ import { chapters, Film } from './film.js';
 import { GuideIndex } from './guide-index.js';
 import { McuMap } from './mcu-map.js';
 import { MultiverseMap } from './multiverse-map.js';
+import { storyDate } from './narrative-time.js';
 
 const titles = {
   multiverse: 'Mapa del multiverso | Marvel Atlas',
@@ -14,19 +15,21 @@ const storageKey = 'marvel-atlas-seen';
 const focus = element => element?.focus({ preventScroll: true });
 const mapHashes = { multiverse: '#multiverse', release: '#timeline', story: '#timeline/story' };
 const startPosition = { scrollY: 0, offset: null, scrollTop: 0, movieId: null };
+const noSeries = [];
+const isSeries = title => title.kind === 'series';
 
 function readRoute(hash, films, current, savedMap) {
   const [section, id, part] = hash.slice(1).split('/');
   let order = current.order;
   if (section === 'timeline') order = id === 'story' ? 'story' : 'release';
   if (!section || section === 'multiverse') order = 'multiverse';
-  const movie = section === 'movie' && films.find(film => film.id === id);
+  const movie = (section === 'movie' || section === 'series') && films.find(film => film.id === id);
   if (!movie) return { ...current, order, filmIndex: -1 };
   if (savedMap === 'multiverse' || savedMap === 'release' || savedMap === 'story') order = savedMap;
 
   const deck = current.deck.some(film => film.id === id)
     ? current.deck
-    : films.filter(film => film.universe === movie.universe);
+    : films.filter(film => film.universe === movie.universe && isSeries(film) === isSeries(movie));
   const requested = Number(part);
   const chapter = Number.isInteger(requested) && requested >= 1 && requested <= chapters.length ? requested - 1 : 0;
   return { order, deck, filmIndex: deck.findIndex(film => film.id === id), chapter };
@@ -42,10 +45,14 @@ async function fullscreen() {
 }
 
 export function App({ dataset, initialHash = '' }) {
-  const [mcu, other, assets = {}, stills = {}] = dataset;
-  const films = useMemo(() => [...mcu, ...other].map((film, index) => ({ ...film, _index: index })), [mcu, other]);
+  const [mcu, other, assets = {}, stills = {}, series = noSeries] = dataset;
+  const films = useMemo(() => [...mcu, ...other, ...series].map((film, index) => {
+    const date = storyDate(film);
+    return { ...film, _index: index, era: date.timeLabel, storyOrder: date.order, timeKind: date.timeKind };
+  }), [mcu, other, series]);
+  const featureFilms = useMemo(() => films.filter(film => !isSeries(film)), [films]);
   const [view, setView] = useState(() => readRoute(initialHash, films, {
-    order: 'multiverse', deck: films.filter(film => film.universe === 'mcu'), filmIndex: -1, chapter: 0
+    order: 'multiverse', deck: featureFilms.filter(film => film.universe === 'mcu'), filmIndex: -1, chapter: 0
   }));
   const [notes, setNotes] = useState(false);
   const [seen, setSeen] = useState([]);
@@ -107,7 +114,8 @@ export function App({ dataset, initialHash = '' }) {
   function navigate(nextDeck, index, part, selector) {
     if (!nextDeck[index] || !chapters[part]) return;
     const wasMap = !movie;
-    const hash = '#movie/' + nextDeck[index].id + '/' + (part + 1);
+    const media = nextDeck[index];
+    const hash = (isSeries(media) ? '#series/' : '#movie/') + media.id + '/' + (part + 1);
     const entry = { marvelAtlasMap: order };
     if (wasMap) history.pushState(entry, '', hash);
     else history.replaceState(entry, '', hash);
@@ -151,7 +159,7 @@ export function App({ dataset, initialHash = '' }) {
     const selected = films.find(film => film.id === id);
     if (!selected) return;
     rememberMapPosition(id);
-    const universe = films.filter(film => film.universe === selected.universe);
+    const universe = films.filter(film => film.universe === selected.universe && isSeries(film) === isSeries(selected));
     const route = routeIds?.map(movieId => films.find(film => film.id === movieId)).filter(Boolean);
     const defaultDeck = order === 'story' && selected.universe === 'mcu'
       ? narrativeLanes(universe).flatMap(lane => lane.items)
@@ -210,18 +218,19 @@ export function App({ dataset, initialHash = '' }) {
 
   const map = order === 'multiverse'
     ? h(MultiverseMap, {
-      movies: films, assets, stills,
+      movies: films, assets, stills, hasSavedPosition: Boolean(mapPositions.current.multiverse),
       onOpenMovie: openMapFilm, onOpenIndex: openGuide,
       onOpenTimeline: () => switchMap('release'), onFullscreen: fullscreen
     })
     : h(McuMap, {
-      key: order, movies: films, assets, order, onOpenMovie: openMapFilm, onOpenIndex: openGuide,
+      key: order, movies: featureFilms, assets, order, onOpenMovie: openMapFilm, onOpenIndex: openGuide,
       onOpenMultiverse: () => switchMap('multiverse'), onChangeOrder: changeOrder, onFullscreen: fullscreen
     });
 
   const page = movie
     ? h(Film, {
       movie, filmIndex, count: deck.length, chapter, stills: stills[movie.id], mapUrl: mapHashes[order],
+      poster: assets.posters?.[movie.id], nextIsSeries: Boolean(deck[filmIndex + 1] && isSeries(deck[filmIndex + 1])),
       notes, seen: seen.includes(movie.id), onTimeline: returnToMap, onIndex: openGuide,
       onFullscreen: fullscreen, onAdvance: advance, onToggleNotes: () => setNotes(current => !current),
       onToggleSeen: () => toggleSeen(movie.id),

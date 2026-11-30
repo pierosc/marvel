@@ -47,7 +47,7 @@ function FilmHeader({ mapUrl, onTimeline, onIndex, onFullscreen }) {
     }, h('b', null, 'MARVEL'), h('span', null, 'ATLAS')),
     h('nav', null,
       h('button', { type: 'button', 'data-action': 'index', onClick: () => onIndex() },
-        h(Glyph, { name: 'index' }), h('span', null, 'Buscar película')
+        h(Glyph, { name: 'index' }), h('span', null, 'Buscar título')
       ),
       h('button', { type: 'button', 'data-action': 'timeline', onClick: onTimeline },
         h(Glyph, { name: 'time' }), h('span', null, multiverse ? 'Volver al mapa' : 'Volver a la línea')
@@ -71,7 +71,7 @@ function SlideCopy({ movie, chapter }) {
     h('ol', { className: 'beats' }, movie.moments.map((moment, index) => h('li', { key: index }, moment)))
   );
   return h(Fragment, null,
-    h('h2', null, special?.heading || 'Lo que deja esta película'),
+    h('h2', null, special?.heading || (movie.kind === 'series' ? 'Lo que deja esta serie' : 'Lo que deja esta película')),
     h('p', { className: 'narration' }, movie.connection),
     h('div', { className: 'era' }, h('small', null, 'En la cronología'), h('span', null, movie.era))
   );
@@ -97,6 +97,7 @@ function FilmFrame({ movie, frames }) {
   const frame = frames[attempt];
   const failed = frames.length > 0 && !frame;
   const source = frame?.source || frames.at(-1)?.source;
+  const archive = frames[0]?.kind === 'poster' ? 'Imagen oficial' : movie.kind === 'series' ? 'Archivo de la serie' : 'Archivo de cine';
 
   function recover() {
     setAttempt(current => current === attempt ? current + 1 : current);
@@ -118,7 +119,7 @@ function FilmFrame({ movie, frames }) {
       })
     ),
     h('figcaption', null,
-      h('b', { id: 'frame-kind' }, 'Archivo de cine'),
+      h('b', { id: 'frame-kind' }, archive),
       h('span', { id: 'frame-caption' }, frame?.caption || (failed ? movie.originalTitle : movie.title)),
       source && h('a', {
         id: 'frame-source', href: source, target: '_blank', rel: 'noopener noreferrer',
@@ -129,26 +130,32 @@ function FilmFrame({ movie, frames }) {
 }
 
 export function Film({
-  movie, filmIndex, count, chapter, stills = [], mapUrl, notes, seen, onTimeline, onIndex,
+  movie, filmIndex, count, chapter, stills = [], poster, nextIsSeries, mapUrl, notes, seen, onTimeline, onIndex,
   onFullscreen, onAdvance, onToggleNotes, onToggleSeen, onChapter
 }) {
   const universe = universes.find(entry => entry.id === movie.universe);
+  const series = movie.kind === 'series';
   const photos = stills.filter(scene => scene.url && scene.source);
   const start = photos.length ? chapter % photos.length : 0;
-  const frames = photos.slice(start).concat(photos.slice(0, start));
+  const posterSources = series ? [...new Set([poster?.file, poster?.url, poster?.fallbackUrl].filter(Boolean))] : [];
+  const frames = photos.length ? photos.slice(start).concat(photos.slice(0, start)) : posterSources.map(url => ({
+    url, source: poster.source || movie.source, caption: 'Imagen de ' + movie.title, kind: 'poster'
+  }));
   const lastChapter = chapter === chapters.length - 1;
 
   return h(Fragment, null,
     h(FilmHeader, { mapUrl, onTimeline, onIndex, onFullscreen }),
-    h('main', { id: 'content', className: 'sheet' },
+    h('main', { id: 'content', className: 'sheet', 'data-media-kind': series ? 'series' : 'film' },
       h('div', { className: 'running' },
         h('span', null, h('i'), universe?.short, ' ', h('em', null, '/'), ' ', movie.saga),
-        h('span', null, 'Película ', h('b', null, pad(filmIndex + 1)), ' de ', count)
+        h('span', null, 'Título ', h('b', null, pad(filmIndex + 1)), ' de ', count)
       ),
       h('section', { className: 'spread', 'aria-labelledby': 'film-title' },
         h('div', { className: 'copy' },
           h('div', { className: 'film-meta' },
-            h('span', null, movie.year),
+            series && h('span', null, 'Serie'),
+            h('span', null, 'Estreno ', movie.year),
+            series && movie.episodes ? h('span', null, movie.episodes, ' episodios') : null,
             movie.phase ? h('span', null, 'Fase ', movie.phase) : null,
             movie.duration ? h('span', null, movie.duration, ' min') : null
           ),
@@ -172,7 +179,7 @@ export function Film({
           h('button', {
             type: 'button', className: 'forward', 'data-action': 'next',
             disabled: filmIndex === count - 1 && lastChapter, onClick: () => onAdvance(1, 'next')
-          }, lastChapter ? 'Siguiente película ' : 'Siguiente ', h(Glyph, { name: 'next' }))
+          }, lastChapter ? (nextIsSeries ? 'Siguiente serie ' : 'Siguiente película ') : 'Siguiente ', h(Glyph, { name: 'next' }))
         )
       ),
       h('div', { className: 'foot' },
@@ -182,7 +189,7 @@ export function Film({
         h('button', { type: 'button', 'data-action': 'seen', 'aria-pressed': seen, onClick: onToggleSeen },
           h(Glyph, { name: 'tick' }), seen ? 'Vista' : 'Marcar como vista'
         ),
-        h('a', { href: movie.source, target: '_blank', rel: 'noopener noreferrer' }, 'Fuente de la película'),
+        h('a', { href: movie.source, target: '_blank', rel: 'noopener noreferrer' }, series ? 'Fuente de la serie' : 'Fuente de la película'),
         h('span', { className: 'key-hint' }, '← → para avanzar o retroceder')
       ),
       notes && h(SpeakerNotes, { movie, chapter })
