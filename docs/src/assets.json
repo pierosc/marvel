@@ -10,62 +10,490 @@
     "alt": "Los héroes de Avengers: Endgame en una composición panorámica"
   },
   "posters": {
-    "iron-man": {"title": "Iron Man", "url": "https://artofthemovies.co.uk/cdn/shop/products/IMG_4737_1-550469_6ad2415d-59de-4f0c-8cb7-a3f1be291340.jpg?v=1656424801", "source": "https://artofthemovies.co.uk/products/iron-man-2008-ds-os-901"},
-    "the-incredible-hulk": {"title": "The Incredible Hulk", "url": "https://m.media-amazon.com/images/M/MV5BMTUyNzk3MjA1OF5BMl5BanBnXkFtZTcwMTE1Njg2MQ%40%40._V1_.jpg", "source": "https://www.imdb.com/title/tt0800080/"},
-    "iron-man-2": {"title": "Iron Man 2", "url": "https://i.marvelousnews.com/g/generated/Iron_Man_2/iron_man2_back_to_back_F__scaled_600.jpg", "source": "https://marvelousnews.com/23-13054"},
-    "thor": {"title": "Thor", "url": "https://www.filmposter-archiv.de/kinoplakat/2011/thor_teaser.jpg", "source": "https://www.filmposter-archiv.de/filmplakat.php?id=14578"},
-    "captain-america-the-first-avenger": {"title": "Captain America: The First Avenger", "url": "https://artofthemovies.co.uk/cdn/shop/products/captain-america-the-first-avenger_d64ef9b9.jpg?v=1607014921&width=1946", "source": "https://artofthemovies.co.uk/products/captain-america-the-first-avenger-2011-ds-os-01"},
-    "the-avengers": {"title": "The Avengers", "url": "https://artofthemovies.co.uk/cdn/shop/files/IMG_0410-1_15f1fdf3-31e8-4544-bbe0-e0befb8ece83_1024x1024%402x.jpg?v=1713453949", "source": "https://artofthemovies.co.uk/products/the-avengers-avengers-assemble-2012-ds-os-01"},
-    "iron-man-3": {"title": "Iron Man 3", "url": "https://images.squarespace-cdn.com/content/513a14c4e4b0f86e34be5d67/1367638723628-TUR28ZTQM2KJ5TE5K72L/Iron-Man-3-IMAX-poster1.jpg?content-type=image%2Fjpeg&format=1500w", "source": "https://picturelockshow.com/new-releases/2013/5/3/iron-man-3"},
-    "thor-the-dark-world": {"title": "Thor: The Dark World", "url": "https://m.media-amazon.com/images/M/MV5BMTQyNzAwOTUxOF5BMl5BanBnXkFtZTcwMTE0OTc5OQ%40%40._V1_FMjpg_UX1000_.jpg", "source": "https://www.imdb.com/title/tt1981115/"},
-    "captain-america-the-winter-soldier": {"title": "Captain America: The Winter Soldier", "url": "https://static.grupojoly.com/clip/16d16397-6a16-4222-adac-c48ed625f50e_source-aspect-ratio_1600w_0.jpg", "source": "https://www.diariodesevilla.es/ocio/analisis-capitan-america-soldado-invierno-marvel-vengadores_0_1348365322.html"},
-    "guardians-of-the-galaxy": {"title": "Guardians of the Galaxy", "url": "https://i.ebayimg.com/images/g/paoAAOSwXaFlFsOl/s-l1200.jpg", "source": "https://www.ebay.com/itm/404523253644"},
-    "avengers-age-of-ultron": {"title": "Avengers: Age of Ultron", "url": "https://m.media-amazon.com/images/M/MV5BMTM4OGJmNWMtOTM4Ni00NTE3LTg3MDItZmQxYjc4N2JhNmUxXkEyXkFqcGdeQXVyNTgzMDMzMTg%40._V1_FMjpg_UX1000_.jpg", "source": "https://www.imdb.com/title/tt2395427/releaseinfo"},
-    "ant-man": {"title": "Ant-Man", "url": "https://www.impawards.com/2015/posters/ant_man_ver4_xlg.jpg", "source": "https://www.impawards.com/2015/ant_man_ver4_xlg.html"},
-    "captain-america-civil-war": {"title": "Captain America: Civil War", "url": "https://m.media-amazon.com/images/M/MV5BMjQ0MTgyNjAxMV5BMl5BanBnXkFtZTgwNjUzMDkyODE%40._V1_FMjpg_UX1000_.jpg", "source": "https://www.imdb.com/title/tt3498820/quotes/"},
-    "doctor-strange": {"title": "Doctor Strange", "url": "https://www.chroniquedisney.fr/imgFiliale/marvel/2016-doctor-strange-01-big.jpg", "source": "https://www.chroniquedisney.fr/fil-04-MAR/2016-doctor-strange.htm"},
-    "avengers-infinity-war": {"title": "Avengers: Infinity War", "url": "https://www.yourdecoration.co.uk/cdn/shop/files/grupo-erik-gpe5252-avengers-infinity-war-one-sheet-61x91-5cm_0ef4333a-e543-40f7-abf1-6e42ce64dd5a.jpg?v=1767620960", "source": "https://www.yourdecoration.co.uk/products/poster-avengers-infinity-war-one-sheet-61x91-5cm-gpe5252"},
-    "avengers-endgame": {"title": "Avengers: Endgame", "url": "https://cinema10.com.br/upload/featuredImage.php?url=https%3A%2F%2Fcinema10.com.br%2Fupload%2Ffilmes%2Ffilmes_9729_MV5BMTkxNTQzNTg4Nl5BMl5BanBnXkFtZTgwMzYzNDQ2NzM%40._V1_SY1000_CR0%2C0%2C674%2C1000_AL_.jpg", "source": "https://cinema10.com.br/filme/avengers-infinity-warparte-ii"},
-    "spider-man-no-way-home": {"title": "Spider-Man: No Way Home", "url": "https://m.media-amazon.com/images/M/MV5BMmFiZGZjMmEtMTA0Ni00MzA2LTljMTYtZGI2MGJmZWYzZTQ2XkEyXkFqcGc%40._V1_.jpg", "source": "https://www.imdb.com/title/tt10872600/"},
-    "deadpool-wolverine": {"title": "Deadpool & Wolverine", "url": "https://m.media-amazon.com/images/M/MV5BZTk5ODY0MmQtMzA3Ni00NGY1LThiYzItZThiNjFiNDM4MTM3XkEyXkFqcGc%40._V1_.jpg", "source": "https://www.imdb.com/title/tt6263850/"},
-    "x-men": {"title": "X-Men", "url": "https://artofthemovies.co.uk/cdn/shop/files/IMG_1763.jpg?v=1763145114&width=1445", "source": "https://artofthemovies.co.uk/products/x-men-2000-stylcc-ds-os-01"},
-    "spider-man": {"title": "Spider-Man", "url": "https://japanposter.co.uk/cdn/shop/files/IMG_6923.jpg?v=1718245762", "source": "https://japanposter.co.uk/products/spiderman-original-release-japanese-movie-poster-2002-b2-size-51-x-73cm-e214"},
-    "venom": {"title": "Venom", "url": "https://i.etsystatic.com/15375993/r/il/493ed1/1487346648/il_fullxfull.1487346648_9yti.jpg", "source": "https://www.etsy.com/in-en/listing/596234604/poster-of-venom-2018-digital-download"},
-    "spider-man-into-the-spider-verse": {"title": "Spider-Man: Into the Spider-Verse", "url": "https://www.popmovee.com/uploads/1/9/6/2/19626163/spider-man-into-the-spider-verse-movie-2018-poster1_1_orig.jpg", "source": "https://www.popmovee.com/spider-man-into-the-spider-verse-2018-movie-news-and-review.html"},
-    "the-fantastic-four-first-steps": {"title": "The Fantastic Four: First Steps", "url": "https://www.newdvdreleasedates.com/images/posters/large/the-fantastic-four-first-steps-2025-31.jpg", "source": "https://www.newdvdreleasedates.com/m7095/the-fantastic-four-first-steps-dvd-release-date"},
-    "guardians-2": {"title": "Guardians of the Galaxy Vol. 2", "url": "https://www.chroniquedisney.fr/imgFiliale/marvel/2017-gardiens2-01-big.jpg", "source": "https://www.chroniquedisney.fr/fil-04-MAR/2017-gardiens2.htm"},
-    "homecoming": {"title": "Spider-Man: Homecoming", "url": "https://artofthemovies.co.uk/cdn/shop/products/IMG_8130_6e953a53-6019-4535-8269-63f420467f7a.jpg?v=1659454975&width=1946", "source": "https://artofthemovies.co.uk/products/spider-man-homecoming-2017-withironman-ds-os-01"},
-    "ragnarok": {"title": "Thor: Ragnarok", "url": "https://static.grupojoly.com/clip/c3fef3ec-d868-4aa6-ace9-cb8f5e91488d_source-aspect-ratio_1600w_0.jpg", "source": "https://www.diariodesevilla.es/ocio/analisis-thor-ragnarok-marvel-vengadores_0_1348365342.html"},
-    "black-panther": {"title": "Black Panther", "url": "https://www.impawards.com/2018/posters/black_panther_ver17_xlg.jpg", "source": "https://www.impawards.com/2018/black_panther_ver17_xlg.html"},
-    "ant-man-wasp": {"title": "Ant-Man and the Wasp", "url": "https://m.media-amazon.com/images/M/MV5BODVkY2ZmZTAtYzFhMi00YzZlLWE2YWMtMDBiYjY2OTU4ZWM0XkEyXkFqcGc%40._V1_.jpg", "source": "https://www.imdb.com/title/tt5095030/"},
-    "captain-marvel": {"title": "Captain Marvel", "url": "https://cdn.marvel.com/content/2x/ow_teaser_1-sht_v2_lg_750x.jpg", "source": "https://www.marvel.com/articles/movies/watch-the-first-official-trailer-for-marvel-studios-captain-marvel"},
-    "far-from-home": {"title": "Spider-Man: Far From Home", "url": "https://myhotposters.com/cdn/shop/products/mL3221_1024x1024.jpg?v=1748534662", "source": "https://myhotposters.com/products/spider-man-far-from-home-2019-film-poster-103221"},
-    "black-widow": {"title": "Black Widow", "url": "https://osfilmesdokacic.files.wordpress.com/2021/06/black_widow_ver9_xlg.jpg", "source": "https://osfilmesdokacic.wordpress.com/2021/06/30/critica-viuva-negra-black-widow-2021/"},
-    "shang-chi": {"title": "Shang-Chi and the Legend of the Ten Rings", "url": "https://i.ebayimg.com/00/s/MTUwMFgxMDEz/z/1v0AAOSwovFhJRXk/%24_57.JPG?set_id=8800005007", "source": "https://www.ebay.com/itm/393566307108"},
-    "eternals": {"title": "Eternals", "url": "https://www.kinonews.ru/insimgs/2021/poster/poster103328_1.jpg", "source": "https://www.kinonews.ru/movie_271436/the-eternals"},
-    "multiverse-madness": {"title": "Doctor Strange in the Multiverse of Madness", "url": "https://cdn11.bigcommerce.com/s-ydriczk/images/stencil/1280w/products/90329/98876/doctor-strange-in-the-multiverse-of-madness-original-marvel-movie-poster-one-sheet-buy-now-at-starstills__20801.1698922344.jpg?c=2", "source": "https://www.starstills.com/doctor-strange-in-the-multiverse-of-madness-original-movie-poster-final-style/"},
-    "love-thunder": {"title": "Thor: Love and Thunder", "url": "https://cdn.hk01.com/di/media/images/dw/20220610/611729537767837696817340.jpeg/oaQ7FyWikE3DbACmBwYdwEOyttJ9EaGttxqgrrcaoK4?v=w1920", "source": "https://www.hk01.com/電影/787881/雷神奇俠4-入場前重點導讀-jane神力體質早有預告"},
-    "wakanda-forever": {"title": "Black Panther: Wakanda Forever", "url": "https://lumiere-a.akamaihd.net/v1/images/pp_disney_blackpanther_wakandaforever_1289_d3419b8f.jpeg?region=0%2C0%2C540%2C810", "source": "https://movies.disney.com/black-panther-wakanda-forever"},
-    "quantumania": {"title": "Ant-Man and the Wasp: Quantumania", "url": "https://img.ttshow.tw/images/author/Lauren/unknown_324383300_552396266867040_2321947431125372375_n.jpg", "source": "https://www.ttshow.tw/article/98501"},
-    "guardians-3": {"title": "Guardians of the Galaxy Vol. 3", "url": "https://artofthemovies.co.uk/cdn/shop/files/IMG_2371_1024x1024%402x.jpg?v=1684871605", "source": "https://artofthemovies.co.uk/products/guardians-of-the-galaxy-volume-3-2023-release-ds-os-01"},
-    "the-marvels": {"title": "The Marvels", "url": "https://i.ebayimg.com/00/s/MTYwMFgxMDgw/z/W~AAAOSwz3plTBZT/%24_57.JPG?set_id=880000500F", "source": "https://www.ebay.co.uk/itm/394987202564"},
-    "brave-new-world": {"title": "Captain America: Brave New World", "url": "https://lumiere-a.akamaihd.net/v1/images/rochelle_instagram_teaser2_poster_united_kingdom_3_db347906.jpeg?region=0%2C0%2C800%2C1000", "source": "https://press.disney.co.uk/news/marvel-studios-releases-new-trailer-%26-poster-for-captain-america-brave-new-world-at-brazil-d23"},
-    "thunderbolts": {"title": "Thunderbolts*", "url": "https://m.media-amazon.com/images/M/MV5BMjQ2MzFiZDktOGQ3NC00NjQxLTkzYjEtMWQ4YThmMjFjNjUzXkEyXkFqcGc%40._V1_FMjpg_UY2500_.jpg", "source": "https://www.imdb.com/title/tt20969586/mediaviewer/rm498762498/"},
-    "brand-new-day": {"title": "Spider-Man: Brand New Day", "url": "https://imgix.hoyts.com.au/mx/posters/au/smbnd-tsr-reflection-a4poster-1920px.jpg", "source": "https://www.hoyts.co.nz/movies/spider-man-brand-new-day"},
-    "howard-duck": {"title": "Howard the Duck", "year": 1986, "url": "https://www.originalfilmart.com/cdn/shop/products/HowardtheDuck_1986_advance_original_film_art_b1593fde-2d23-4f53-986f-976d5660282b.jpg?v=1592424430&width=1200", "source": "https://www.originalfilmart.com/products/howard-the-duck"},
-    "punisher-1989": {"title": "The Punisher", "year": 1989, "url": "https://2.bp.blogspot.com/-hKErVypfwnc/VdNZFdjFr5I/AAAAAAAAJxk/2gFGDiCNAjU/s1600/p12.jpg", "source": "https://de.paperblog.com/review-the-punisher-rechtsprechung-mit-der-groben-kelle-1115690/"},
-    "captain-america-1990": {"title": "Captain America", "year": 1990, "url": "https://m.media-amazon.com/images/M/MV5BYmRmYzA4NDItZmI3NS00NWIyLWIzZWEtNGIzZjZlYmY5MzE2XkEyXkFqcGdeQXVyMTEyNzgwMDUw._V1_.jpg", "source": "https://www.imdb.com/title/tt0103923/mediaviewer/rm4234930945/"},
-    "blade": {"title": "Blade", "year": 1998, "url": "https://www.scifihistory.net/uploads/3/0/6/7/30676431/poster-blade-1998_orig.png", "source": "https://www.scifihistory.net/mainpage/stardate-08192022a-1998s-blade-continues-to-inspire-24-years-later"},
-    "blade-2": {"title": "Blade II", "year": 2002, "url": "https://media.senscritique.com/media/000007253660/0/blade_ii.jpg", "source": "https://www.senscritique.com/film/blade_ii/458758"},
-    "blade-trinity": {"title": "Blade: Trinity", "year": 2004, "url": "https://img.asmedia.epimg.net/resizer/v2/K725UYZVPZHBJPAXAZTR4O4HGM.jpg?auth=3c9e8778f682570e1f79c98aa22175c76c04e7297df408be117cd0e4c9f47c49&width=1440", "source": "https://as.com/meristation/cine/wesley-snipes-blade-trinity-y-la-inverosimil-historia-de-los-ojos-creados-via-cgi-n/"},
-    "x2": {"title": "X2", "year": 2003, "url": "https://cdn11.bigcommerce.com/s-ydriczk/images/stencil/1280w/products/84557/93513/X-Men-2-X2-Version-B-original-movie-poster-buy-now-at-starstills__20537.1568909170.jpg?c=2", "source": "https://www.starstills.com/x2-single-sided-regular-style-b-original-cinema-poster/"},
-    "x-men-last-stand": {"title": "X-Men: The Last Stand", "year": 2006, "url": "https://image.tmdb.org/t/p/original/qeihxx1LUEUUUN7AFOHLvu0bCxN.jpg", "source": "https://www.themoviedb.org/movie/36668-x-men-the-last-stand/images/posters"},
-    "fantastic-four-2005": {"title": "Fantastic Four", "year": 2005, "url": "https://static.wikia.nocookie.net/fantasticfourmovies/images/c/c5/Fantastic_Four_Theatrical_Poster.jpg/revision/latest/scale-to-width-down/1200?cb=20190607001725", "source": "https://fantasticfourmovies.fandom.com/wiki/Fantastic_Four_(film)"},
-    "daredevil-2003": {"title": "Daredevil", "year": 2003, "url": "https://i.ebayimg.com/images/g/Je4AAOSwzqtjVH8w/s-l1200.jpg", "source": "https://www.ebay.com/itm/226028913942"},
-    "elektra": {"title": "Elektra", "year": 2005, "url": "https://peliculas.lavanguardia.com/imagenes/w500/tPNM1iP7YS9w4OQsBOChLzbHmBF.jpg", "source": "https://peliculas.lavanguardia.com/peliculas/elektra-9947"},
-    "hulk-2003": {"title": "Hulk", "year": 2003, "url": "https://artofthemovies.co.uk/cdn/shop/products/IMG_9258.jpg?v=1662131019&width=1946", "source": "https://artofthemovies.co.uk/products/hulk-2003-anglee-ds-os-01"},
-    "ghost-rider": {"title": "Ghost Rider", "year": 2007, "url": "https://hellhorror.com/images/inTheaters/origs/a9b8e-ghost-rider-poster.jpeg", "source": "https://hellhorror.com/movies/ghost-rider-review-9157.html"},
-    "big-hero-6": {"title": "Big Hero 6", "year": 2014, "url": "https://thanhnien.mediacdn.vn/uploaded/minhnguyet/2016_05_31/phimhay17_IMQJ.jpg?width=500", "source": "https://thanhnien.vn/20-bo-phim-danh-cho-thieu-nhi-dang-xem-nhat-moi-thoi-dai-185565881.htm"}
+    "iron-man": {
+      "title": "Iron Man",
+      "url": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak%3D/v3/t/assets/p170620_p_v8_ac.jpg",
+      "source": "https://www.rottentomatoes.com/m/iron_man",
+      "year": 2008,
+      "fallbackUrl": "https://images.plex.tv/photo?size=large-1280&url=https%3A%2F%2Fimage.tmdb.org%2Ft%2Fp%2Foriginal%2FtFCTNx7foAsUQpgu2x1KjAJD1wT.jpg",
+      "fallbackSource": "https://watch.plex.tv/es/movie/iron-man",
+      "file": "assets/posters/iron-man.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/iron-man-poster-thumb.webp"
+    },
+    "incredible-hulk": {
+      "title": "The Incredible Hulk",
+      "url": "https://image.tmdb.org/t/p/original/xsJkNj8pDco4EkaTDr3VOQErHL4.jpg",
+      "source": "https://www.themoviedb.org/movie/1724-the-incredible-hulk/images/posters",
+      "year": 2008,
+      "fallbackUrl": "https://m.media-amazon.com/images/M/MV5BMTUyNzk3MjA1OF5BMl5BanBnXkFtZTcwMTE1Njg2MQ%40%40._V1_.jpg",
+      "fallbackSource": "https://www.imdb.com/title/tt0800080/",
+      "file": "assets/posters/incredible-hulk.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/the-incredible-hulk-poster-thumb.webp"
+    },
+    "iron-man-2": {
+      "title": "Iron Man 2",
+      "url": "https://fr.web.img5.acsta.net/img/93/52/93525b1f4241c37489914ec1e990e3cd.jpg",
+      "source": "https://www.allocine.fr/film/fichefilm-136190/photos/detail/?cmediafile=1000003611",
+      "year": 2010,
+      "fallbackUrl": "https://static.grupojoly.com/clip/5902f647-c7d6-4aa5-8615-07bac410b331_source-aspect-ratio_1600w_0.jpg",
+      "fallbackSource": "https://www.diariodesevilla.es/ocio/Analisis-Iron-Man-2-marvel-vengadores_0_1348065727.html",
+      "file": "assets/posters/iron-man-2.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/iron-man-2-poster-thumb.webp"
+    },
+    "thor": {
+      "title": "Thor",
+      "url": "https://m.media-amazon.com/images/M/MV5BY2ZhMTY2ZTgtNzU3YS00ZjI1LTg2NDEtZDYwYTZlNGIyNDI0XkEyXkFqcGc%40._V1_.jpg",
+      "source": "https://www.imdb.com/title/tt0800369/mediaviewer/rm262544896",
+      "year": 2011,
+      "fallbackUrl": "https://3.bp.blogspot.com/-E7jJ-FfWdv8/Tbed37ou8ZI/AAAAAAAAM74/46zRgdOOgPg/s1600/Thor%2BTheatrical%2BOne%2BSheet%2BMovie%2BPoster.jpg",
+      "fallbackSource": "https://www.theblotsays.com/2011/04/new-thor-one-sheet-movie-poster.html",
+      "file": "assets/posters/thor.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/thor-poster-thumb.webp"
+    },
+    "first-avenger": {
+      "title": "Captain America: The First Avenger",
+      "url": "https://m.media-amazon.com/images/M/MV5BMTYzOTc2NzU3N15BMl5BanBnXkFtZTcwNjY3MDE3NQ%40%40._V1_FMjpg_UX1000_.jpg",
+      "source": "https://www.imdb.com/title/tt0458339/",
+      "year": 2011,
+      "fallbackUrl": "https://filmartgallery.com/cdn/shop/files/Captain-America-The-First-Avenger-Vintage-Movie-Poster-Original_caa60d73_5000x.jpg?v=1771977304",
+      "fallbackSource": "https://filmartgallery.com/products/captain-america-the-first-avenger-2",
+      "file": "assets/posters/first-avenger.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/captain-america-the-first-avenger-poster-thumb.webp"
+    },
+    "avengers": {
+      "title": "The Avengers",
+      "url": "https://2.bp.blogspot.com/-_aic344m9Is/T6AF0SWBp1I/AAAAAAAAPic/1ICkonrLP0Q/s1600/The%2BAvengers%2BTheatrical%2BOne%2BSheet%2BMovie%2BPoster.jpg",
+      "source": "https://www.theblotsays.com/2012/05/avengers-black-background-character.html",
+      "year": 2012,
+      "fallbackUrl": "https://filmartgallery.com/cdn/shop/files/The-Avengers-Vintage-Movie-Poster-Original_5000x.jpg?v=1771950121",
+      "fallbackSource": "https://filmartgallery.com/products/the-avengers-1",
+      "file": "assets/posters/avengers.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/the-avengers-poster-thumb.webp"
+    },
+    "iron-man-3": {
+      "title": "Iron Man 3",
+      "url": "https://assets.gadgets360cdn.com/pricee/assets/product/202203/Iron-Man3-poster_1647877176.jpg",
+      "source": "https://www.gadgets360.com/entertainment/iron-man-3-movie-106888",
+      "year": 2013,
+      "fallbackUrl": "https://lumiere-a.akamaihd.net/v1/images/product02_ironman3_1251bcf7.jpeg",
+      "fallbackSource": "https://marvel.disney.co.jp/movie/ironman3",
+      "file": "assets/posters/iron-man-3.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/iron-man-3-poster-thumb.webp"
+    },
+    "dark-world": {
+      "title": "Thor: The Dark World",
+      "url": "https://m.media-amazon.com/images/M/MV5BMTQyNzAwOTUxOF5BMl5BanBnXkFtZTcwMTE0OTc5OQ%40%40._V1_FMjpg_UX1000_.jpg",
+      "source": "https://www.imdb.com/title/tt1981115/",
+      "year": 2013,
+      "fallbackUrl": "https://img.yec.tw/ob/image/7ec38241-36e5-4639-a6f7-443e348530f8.jpg",
+      "fallbackSource": "https://tw.bid.yahoo.com/item/100292411334",
+      "file": "assets/posters/dark-world.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/thor-the-dark-world-poster-thumb.webp"
+    },
+    "winter-soldier": {
+      "title": "Captain America: The Winter Soldier",
+      "url": "https://static.grupojoly.com/clip/16d16397-6a16-4222-adac-c48ed625f50e_source-aspect-ratio_1600w_0.jpg",
+      "source": "https://www.diariodesevilla.es/ocio/analisis-capitan-america-soldado-invierno-marvel-vengadores_0_1348365322.html",
+      "year": 2014,
+      "fallbackUrl": "https://cdn.posteritati.com/posters/000/000/037/216/captain-america-winter-soldier-md-web.jpg",
+      "fallbackSource": "https://posteritati.com/poster/38687/captain-america-winter-soldier-original-2014-us-one-sheet-movie-poster",
+      "file": "assets/posters/winter-soldier.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/captain-america-the-winter-soldier-poster-thumb.webp"
+    },
+    "guardians": {
+      "title": "Guardians of the Galaxy",
+      "url": "https://image.tmdb.org/t/p/original/batPx3CQ6Ayv7tDBA5Ac8vlot3r.jpg",
+      "source": "https://www.themoviedb.org/movie/118340-guardians-of-the-galaxy/images/posters",
+      "year": 2014,
+      "fallbackUrl": "https://www.newdvdreleasedates.com/images/posters/large/guardians-of-the-galaxy-2014-24.jpg",
+      "fallbackSource": "https://www.newdvdreleasedates.com/m1328/guardians-of-the-galaxy-dvd-release-date",
+      "file": "assets/posters/guardians.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/guardians-of-the-galaxy-poster-thumb.webp"
+    },
+    "age-of-ultron": {
+      "title": "Avengers: Age of Ultron",
+      "url": "https://m.media-amazon.com/images/M/MV5BMTM4OGJmNWMtOTM4Ni00NTE3LTg3MDItZmQxYjc4N2JhNmUxXkEyXkFqcGdeQXVyNTgzMDMzMTg%40._V1_FMjpg_UX1000_.jpg",
+      "source": "https://www.imdb.com/title/tt2395427/releaseinfo",
+      "year": 2015,
+      "fallbackUrl": "https://www.posterpalace.com/cdn/shop/products/avengers-age-of-ultron-posterpalacecom-570265.jpg?v=1671591957",
+      "fallbackSource": "https://www.posterpalace.com/products/avengers-age-of-ultron",
+      "file": "assets/posters/age-of-ultron.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/avengers-age-of-ultron-poster-thumb.webp"
+    },
+    "ant-man": {
+      "title": "Ant-Man",
+      "url": "https://image.tmdb.org/t/p/original/ldbZrlnnguZNbhS3bCgCLaDYsLo.jpg",
+      "source": "https://www.themoviedb.org/movie/102899-ant-man/images/posters?image_language=en&language=de-DE",
+      "year": 2015,
+      "fallbackUrl": "https://artofthemovies.co.uk/cdn/shop/products/IMG_4129_1-613590_56f1bd56-3d11-4119-86d3-63c2f285334a.jpg?v=1662130557",
+      "fallbackSource": "https://artofthemovies.co.uk/products/ant-man-2015-ds-os-02",
+      "file": "assets/posters/ant-man.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/ant-man-poster-thumb.webp"
+    },
+    "civil-war": {
+      "title": "Captain America: Civil War",
+      "url": "https://m.media-amazon.com/images/M/MV5BMjQ0MTgyNjAxMV5BMl5BanBnXkFtZTgwNjUzMDkyODE%40._V1_FMjpg_UX1000_.jpg",
+      "source": "https://www.imdb.com/title/tt3498820/quotes/",
+      "year": 2016,
+      "fallbackUrl": "https://www.posterpalace.com/cdn/shop/products/civil-war-posterpalacecom-491535.jpg?v=1671584717",
+      "fallbackSource": "https://www.posterpalace.com/products/copy-of-the-lone-ranger",
+      "file": "assets/posters/civil-war.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/captain-america-civil-war-poster-thumb.webp"
+    },
+    "doctor-strange": {
+      "title": "Doctor Strange",
+      "url": "https://www.chroniquedisney.fr/imgFiliale/marvel/2016-doctor-strange-01-big.jpg",
+      "source": "https://www.chroniquedisney.fr/fil-04-MAR/2016-doctor-strange.htm",
+      "year": 2016,
+      "fallbackUrl": "https://images.thedirect.com/media/photos/Untitled-1_0022_marvel-cinematic-universe-doctor-strange-movie-poster.jpg",
+      "fallbackSource": "https://thedirect.com/article/marvel-movie-posters-mcu-ranking",
+      "file": "assets/posters/doctor-strange.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/doctor-strange-poster-thumb.webp"
+    },
+    "guardians-2": {
+      "title": "Guardians of the Galaxy Vol. 2",
+      "url": "https://www.chroniquedisney.fr/imgFiliale/marvel/2017-gardiens2-01-big.jpg",
+      "source": "https://www.chroniquedisney.fr/fil-04-MAR/2017-gardiens2.htm",
+      "year": 2017,
+      "fallbackUrl": "https://cinemalightboxes.com/cdn/shop/files/Guardians_of_the_Galaxy_2_a7804e10-e649-4b9d-86e4-df42e03a84e6_1090x%402x.jpg?v=1727185960",
+      "fallbackSource": "https://cinemalightboxes.com/products/guardians-of-the-galaxy-2",
+      "file": "assets/posters/guardians-2.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/guardians-of-the-galaxy-vol-2-poster-thumb.webp"
+    },
+    "homecoming": {
+      "title": "Spider-Man: Homecoming",
+      "url": "https://media.kg-portal.ru/movies/s/spidermanhomecoming/posters/spidermanhomecoming_4o.jpg",
+      "source": "https://kg-portal.ru/movies/spidermanhomecoming/posters/4/",
+      "year": 2017,
+      "fallbackUrl": "https://www.aceshowbiz.com/images/still/spider-man-homecoming-poster07.jpg",
+      "fallbackSource": "https://www.aceshowbiz.com/still/00005822/spider-man-homecoming-still04.html",
+      "file": "assets/posters/homecoming.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/spider-man-homecoming-poster-thumb.webp"
+    },
+    "ragnarok": {
+      "title": "Thor: Ragnarok",
+      "url": "https://static.grupojoly.com/clip/c3fef3ec-d868-4aa6-ace9-cb8f5e91488d_source-aspect-ratio_1600w_0.jpg",
+      "source": "https://www.diariodesevilla.es/ocio/analisis-thor-ragnarok-marvel-vengadores_0_1348365342.html",
+      "year": 2017,
+      "fallbackUrl": "https://www.aceshowbiz.com/images/still/thor-ragnarok-pstr03.jpg",
+      "fallbackSource": "https://www.aceshowbiz.com/still/00006834/thor-ragnarok-pstr03.html",
+      "file": "assets/posters/ragnarok.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/thor-ragnarok-poster-thumb.webp"
+    },
+    "black-panther": {
+      "title": "Black Panther",
+      "url": "https://miro.medium.com/v2/resize%3Afit%3A1400/1%2AgQKYQqeuMLmYl6o4mVtLrQ.jpeg",
+      "source": "https://violetmonroe.medium.com/black-is-beautiful-a-look-at-black-representation-d0e3ee309973",
+      "year": 2018,
+      "fallbackUrl": "https://www.posterpalace.com/cdn/shop/products/black-panther-us-one-sheet-cast-style-2018-original-release-posterpalacecom-206456.jpg?v=1671389074",
+      "fallbackSource": "https://www.posterpalace.com/products/black-panther",
+      "file": "assets/posters/black-panther.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/black-panther-poster-thumb.webp"
+    },
+    "infinity-war": {
+      "title": "Avengers: Infinity War",
+      "url": "https://4.bp.blogspot.com/-IJamGsspuC8/WuuoWdoX1jI/AAAAAAAAC3M/eiQAwqVzdRg2G-OLsDq-Abe16j57pd0ngCLcBGAs/s1600/Avengers_Infinity_War_Official_IMAX_Poster_JPosters.jpg",
+      "source": "https://cinema-universe.blogspot.com/2013/10/saga-los-vengadores.html",
+      "year": 2018,
+      "fallbackUrl": "https://filmartgallery.com/cdn/shop/products/Avengers-Infinity-War-Vintage-Movie-Poster-Original_fc84f36b_5000x.jpg?v=1771945946",
+      "fallbackSource": "https://filmartgallery.com/products/avengers-infinity-war-1",
+      "file": "assets/posters/infinity-war.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/avengers-infinity-war-poster-thumb.webp"
+    },
+    "ant-man-wasp": {
+      "title": "Ant-Man and the Wasp",
+      "url": "https://tr.web.img4.acsta.net/img/74/09/740938325e9afc71c1a1db6105927d8d.jpg",
+      "source": "https://www.beyazperde.com/filmler/film-226391/fotolar/detay/?cmediafile=1000004984",
+      "year": 2018,
+      "fallbackUrl": "https://3.bp.blogspot.com/-YbE8IaL0zts/WzBHUuiBKvI/AAAAAAAB9Oc/wAzqIzTIwGcUm0VyYuHmMFB5t1cfK0wMwCLcBGAs/s1600/AMATW-DolbyPoster.jpg",
+      "fallbackSource": "https://www.mixofeverything.net/2018/06/ant-man-and-wasp-imax-and-dolby-movie-posters.html",
+      "file": "assets/posters/ant-man-wasp.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/ant-man-and-the-wasp-poster-thumb.webp"
+    },
+    "captain-marvel": {
+      "title": "Captain Marvel",
+      "url": "https://cdn.marvel.com/content/2x/ow_teaser_1-sht_v2_lg_750x.jpg",
+      "source": "https://www.marvel.com/articles/movies/watch-the-first-official-trailer-for-marvel-studios-captain-marvel",
+      "year": 2019,
+      "fallbackUrl": "https://www.newdvdreleasedates.com/images/posters/large/captain-marvel-2019-20.jpg",
+      "fallbackSource": "https://www.newdvdreleasedates.com/m2772/captain-marvel-dvd-release-date",
+      "file": "assets/posters/captain-marvel.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/captain-marvel-poster-thumb.webp"
+    },
+    "endgame": {
+      "title": "Avengers: Endgame",
+      "url": "https://cdn.hk01.com/di/media/images/2620344/org/1c5db241054dd77fac8cd68b6e6aaffd.jpg/I5M6pq84G0wp2rCaqYj-edGg6YPhajBm0L9vVdC_b1U?v=w1920",
+      "source": "https://www.hk01.com/%E9%9B%BB%E5%BD%B1/312613/%E5%BE%A9%E4%BB%87%E8%80%85%E8%81%AF%E7%9B%9F4-%E4%B8%96%E7%95%8C%E5%90%84%E5%9C%B0%E6%B5%B7%E5%A0%B1%E8%97%8F%E7%8E%84%E6%A9%9F-%E6%B8%AF%E7%89%88%E5%90%AB%E5%8A%87%E9%80%8F%E9%80%A3%E5%A4%96%E5%AA%92%E9%83%BD%E5%A0%B1%E5%B0%8E",
+      "year": 2019,
+      "fallbackUrl": "https://cinema10.com.br/upload/featuredImage.php?url=https%3A%2F%2Fcinema10.com.br%2Fupload%2Ffilmes%2Ffilmes_9729_MV5BMTkxNTQzNTg4Nl5BMl5BanBnXkFtZTgwMzYzNDQ2NzM%40._V1_SY1000_CR0%2C0%2C674%2C1000_AL_.jpg",
+      "fallbackSource": "https://cinema10.com.br/filme/avengers-infinity-warparte-ii",
+      "file": "assets/posters/endgame.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/avengers-endgame-poster-thumb.webp"
+    },
+    "far-from-home": {
+      "title": "Spider-Man: Far From Home",
+      "url": "https://i.marvelousnews.com/g/generated/Spider-Man-Far-From-Home-Poster/Spider-Man-Far-From-Home-Poster-01__scaled_800.jpg",
+      "source": "https://marvelousnews.com/266-25281",
+      "year": 2019,
+      "fallbackUrl": "https://images.squarespace-cdn.com/content/v1/5a90557e1137a6fdeeb6bb3e/1562325473324-OZCZ56ZKPFCFXZOR9EVZ/spider-man-far-from-home-poster-fury-mysterio-2.jpg",
+      "fallbackSource": "https://www.fantasy-animation.org/current-posts/review-spider-man-far-from-home-jon-watts-2019",
+      "file": "assets/posters/far-from-home.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/spider-man-far-from-home-poster-thumb.webp"
+    },
+    "black-widow": {
+      "title": "Black Widow",
+      "url": "https://i.gadgets360cdn.com/large/black_widow_poster_1625225497374.jpg",
+      "source": "https://www.gadgets360.com/entertainment/features/black-widow-release-date-movie-cast-review-real-name-download-director-trailer-sequel-poster-2477871",
+      "year": 2021,
+      "fallbackUrl": "https://www.posterhub.com.sg/images/detailed/123/111734_Black_widow_Intl_Final_7c57-wn_6ns6-l0.jpeg",
+      "fallbackSource": "https://www.posterhub.com.sg/original-posters/bundle-special-original-posters/set-of-2-original-posters-black-widow-d/",
+      "file": "assets/posters/black-widow.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/black-widow-poster-thumb.webp"
+    },
+    "shang-chi": {
+      "title": "Shang-Chi and the Legend of the Ten Rings",
+      "url": "https://m.media-amazon.com/images/M/MV5BNzljMzQwYTItOTMxOC00YTk3LTk0NWYtMGE4MjY2MzUwNjQ2XkEyXkFqcGc%40._V1_.jpg",
+      "source": "https://www.imdb.com/title/tt9376612/mediaviewer/rm902099713",
+      "year": 2021,
+      "fallbackUrl": "https://media.kg-portal.ru/movies/s/shangchi/posters/shangchi_22o.jpg",
+      "fallbackSource": "https://kg-portal.ru/movies/shangchi/posters/22/",
+      "file": "assets/posters/shang-chi.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/shang-chi-and-the-legend-of-the-ten-rings-poster-thumb.webp"
+    },
+    "eternals": {
+      "title": "Eternals",
+      "url": "https://m.media-amazon.com/images/M/MV5BZTBiZjI2M2UtZTNiNy00NmU4LWJiMjYtZjk4MDIzMzhlMjFlXkEyXkFqcGc%40._V1_.jpg",
+      "source": "https://www.imdb.com/title/tt9032400/",
+      "year": 2021,
+      "fallbackUrl": "https://media.kg-portal.ru/movies/e/eternals/posters/eternals_32.jpg",
+      "fallbackSource": "https://kg-portal.ru/movies/eternals/posters/32/",
+      "file": "assets/posters/eternals.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/eternals-poster-thumb.webp"
+    },
+    "no-way-home": {
+      "title": "Spider-Man: No Way Home",
+      "url": "https://images.fandango.com/ImageRenderer/820/0/redesign/static/img/default_poster.png/0/images/masterrepository/fandango/226193/SMRR_935x1381_Digital_1Sheet.jpg",
+      "source": "https://www.fandango.com/spider-man-no-way-home-the-imax-2d-experience-2021-226193/movie-photos-posters",
+      "year": 2021,
+      "fallbackUrl": "https://img1.daumcdn.net/thumb/R1280x0.fjpg/?fname=http%3A%2F%2Ft1.daumcdn.net%2Fbrunch%2Fservice%2Fuser%2F92Hh%2Fimage%2F0m5ZD7W4ty8-YtIf58U53tAq3ls.jpg",
+      "fallbackSource": "https://brunch.co.kr/%40bongkijeon/38",
+      "file": "assets/posters/no-way-home.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/spider-man-no-way-home-poster-thumb.webp"
+    },
+    "multiverse-madness": {
+      "title": "Doctor Strange in the Multiverse of Madness",
+      "url": "https://i0.wp.com/www.artofvfx.com/wp-content/uploads/2022/05/doctor_strange_in_the_multiverse_of_madness_ver18_xlg.jpg?ssl=1",
+      "source": "https://www.artofvfx.com/doctor-strange-in-the-multiverse-of-madness/",
+      "year": 2022,
+      "fallbackUrl": "https://stat.ameba.jp/user_images/20220907/13/cinemasoundworks/8c/df/j/o0845120015171366933.jpg?caw=800",
+      "fallbackSource": "https://ameblo.jp/cinemasoundworks/entry-12763059700.html",
+      "file": "assets/posters/multiverse-madness.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/doctor-strange-in-the-multiverse-of-madness-poster-thumb.webp"
+    },
+    "love-thunder": {
+      "title": "Thor: Love and Thunder",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/6a79a84f998255d6095580ed79112c09_2764x4096_dcc2b655.jpeg",
+      "source": "https://prensa.disney.es/noticias/thor-love-and-thunder-material-disponible",
+      "year": 2022,
+      "fallbackUrl": "https://cdn.hk01.com/di/media/images/dw/20220610/611729537767837696817340.jpeg/oaQ7FyWikE3DbACmBwYdwEOyttJ9EaGttxqgrrcaoK4?v=w1920",
+      "fallbackSource": "https://www.hk01.com/電影/787881/雷神奇俠4-入場前重點導讀-jane神力體質早有預告",
+      "file": "assets/posters/love-thunder.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/thor-love-and-thunder-poster-thumb.webp"
+    },
+    "wakanda-forever": {
+      "title": "Black Panther: Wakanda Forever",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/pp_disney_blackpanther_wakandaforever_1289_d3419b8f.jpeg?region=0%2C0%2C540%2C810",
+      "source": "https://movies.disney.com/black-panther-wakanda-forever",
+      "year": 2022,
+      "fallbackUrl": "https://pics.filmaffinity.com/black_panther_wakanda_forever-547580729-large.jpg",
+      "fallbackSource": "https://www.filmaffinity.com/us/movieimage.php?imageId=547580729",
+      "file": "assets/posters/wakanda-forever.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/black-panther-wakanda-forever-poster-thumb.webp"
+    },
+    "quantumania": {
+      "title": "Ant-Man and the Wasp: Quantumania",
+      "url": "https://images.moviesanywhere.com/91f18a89a01c903e7af188e9911f9c6e/7bce707a-684d-4c39-b125-3bbf2ff2412d.jpg",
+      "source": "https://moviesanywhere.com/movie/ant-man-and-the-wasp-quantumania",
+      "year": 2023,
+      "fallbackUrl": "https://m.media-amazon.com/images/M/MV5BNWFjZTdmZWMtMGIyMS00MDAyLTlmMmEtYjgxMTgyNDAxMzFlXkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
+      "fallbackSource": "https://www.imdb.com/title/tt10954600/mediaviewer/rm3410178305/",
+      "file": "assets/posters/quantumania.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/ant-man-and-the-wasp-quantumania-poster-thumb.webp"
+    },
+    "guardians-3": {
+      "title": "Guardians of the Galaxy Vol. 3",
+      "url": "https://assets.juksy.com/files/articles/120381/63e9b2d032d40.jpg",
+      "source": "https://www.juksy.com/article/120381",
+      "year": 2023,
+      "fallbackUrl": "https://ticketing.uswest.veezi.com/Media/Poster?code=0000001566&isHighRes=true&siteToken=4v0vwn43c2zmmc4a8gcp6jxv5c",
+      "fallbackSource": "https://www.tickmarq.com/sites/esquireimax/films/ST00000788",
+      "file": "assets/posters/guardians-3.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/guardians-of-the-galaxy-vol-3-poster-thumb.webp"
+    },
+    "the-marvels": {
+      "title": "The Marvels",
+      "url": "https://amc-theatres-res.cloudinary.com/v1694553743/amc-cdn/production/2/movies/56500/56464/PosterDynamic/157171.jpg",
+      "source": "https://www.amctheatres.com/movies/the-marvels-56464",
+      "year": 2023,
+      "fallbackUrl": "https://lumiere-a.akamaihd.net/v1/images/the_marvels_teaser_printed_1-sht_v6_lg_e1d8e67a.jpeg?region=0%2C0%2C1688%2C2500",
+      "fallbackSource": "https://press.disney.co.uk/news/marvel-studios-releases-first-trailer-for-the-marvels-available-now",
+      "file": "assets/posters/the-marvels.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/the-marvels-poster-thumb.webp"
+    },
+    "deadpool-wolverine": {
+      "title": "Deadpool & Wolverine",
+      "url": "https://amc-theatres-res.cloudinary.com/v1716300274/amc-cdn/production/2/movies/77100/77093/PosterDynamic/165207.jpg",
+      "source": "https://www.amctheatres.com/movies/deadpool-wolverine-opening-day-fan-event-77093",
+      "year": 2024,
+      "fallbackUrl": "https://m.media-amazon.com/images/M/MV5BZTk5ODY0MmQtMzA3Ni00NGY1LThiYzItZThiNjFiNDM4MTM3XkEyXkFqcGc%40._V1_.jpg",
+      "fallbackSource": "https://www.imdb.com/title/tt6263850/",
+      "file": "assets/posters/deadpool-wolverine.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/deadpool-and-wolverine-poster-thumb.webp"
+    },
+    "brave-new-world": {
+      "title": "Captain America: Brave New World",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/rochelle_instagram_teaser2_poster_united_kingdom_3_db347906.jpeg?region=0%2C0%2C800%2C1000",
+      "source": "https://press.disney.co.uk/news/marvel-studios-releases-new-trailer-%26-poster-for-captain-america-brave-new-world-at-brazil-d23",
+      "year": 2025,
+      "fallbackUrl": "https://web-assets.wearebond.com/captain_america_brave_new_world_ver15_xlg-1.jpg",
+      "fallbackSource": "https://www.wearebond.com/case-studies/captainamericabravenewworld",
+      "file": "assets/posters/brave-new-world.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/captain-america-brave-new-world-poster-thumb.webp"
+    },
+    "thunderbolts": {
+      "title": "Thunderbolts*",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/id_-_oopsallberries_teaser_2_poster_indonesia_b_60e4af48.jpeg?region=0%2C0%2C770%2C1100",
+      "source": "https://www.disney.id/movies/thunderbolts",
+      "year": 2025,
+      "fallbackUrl": "https://images.flickdirect.com/movies/thunderbolts/thunderbolts-poster.jpg",
+      "fallbackSource": "https://flickdirect.com/movie-review/3205/thunderbolts/movie.ashx",
+      "file": "assets/posters/thunderbolts.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/thunderbolts-poster-thumb.webp"
+    },
+    "fantastic-four-first-steps": {
+      "title": "The Fantastic Four: First Steps",
+      "url": "https://lumiere-a.akamaihd.net/v1/images/p_disneymovies_fantasticfourfirststeps_bluemoon_poster_fbf70ccf.jpeg?region=0%2C0%2C540%2C810",
+      "source": "https://movies.disney.com/the-fantastic-four-first-steps",
+      "year": 2025,
+      "fallbackUrl": "https://fr.web.img4.acsta.net/img/1f/cc/1fcc1f3c574cab5e9db8e6a427ba040a.jpg",
+      "fallbackSource": "https://www.allocine.fr/film/fichefilm-226116/photos/detail/?cmediafile=9001887758",
+      "file": "assets/posters/fantastic-four-first-steps.jpg",
+      "fileSource": "https://github.com/fullmetalbrackets/blog/blob/main/src/content/lifestream/_images/fantastic-four-first-steps.jpg"
+    },
+    "brand-new-day": {
+      "title": "Spider-Man: Brand New Day",
+      "url": "https://imgix.hoyts.com.au/mx/posters/au/smbnd-tsr-reflection-a4poster-1920px.jpg",
+      "source": "https://www.hoyts.co.nz/movies/spider-man-brand-new-day",
+      "year": 2026,
+      "fallbackUrl": "https://img.cinematoday.jp/a/T0032067/_size_640x/_v_1783405457/posters/1.jpg",
+      "fallbackSource": "https://www.cinematoday.jp/movie/T0032067",
+      "file": "assets/posters/brand-new-day.jpg",
+      "fileSource": "https://github.com/MohamedNavith/Marvel-Cinematic-Universe/blob/main/assets/img/posters/spider-man-brand-new-day-poster-thumb.webp"
+    },
+    "x-men": {
+      "title": "X-Men",
+      "url": "https://artofthemovies.co.uk/cdn/shop/files/IMG_1763.jpg?v=1763145114&width=1445",
+      "source": "https://artofthemovies.co.uk/products/x-men-2000-stylcc-ds-os-01"
+    },
+    "spider-man": {
+      "title": "Spider-Man",
+      "url": "https://japanposter.co.uk/cdn/shop/files/IMG_6923.jpg?v=1718245762",
+      "source": "https://japanposter.co.uk/products/spiderman-original-release-japanese-movie-poster-2002-b2-size-51-x-73cm-e214"
+    },
+    "venom": {
+      "title": "Venom",
+      "url": "https://i.etsystatic.com/15375993/r/il/493ed1/1487346648/il_fullxfull.1487346648_9yti.jpg",
+      "source": "https://www.etsy.com/in-en/listing/596234604/poster-of-venom-2018-digital-download"
+    },
+    "spider-man-into-the-spider-verse": {
+      "title": "Spider-Man: Into the Spider-Verse",
+      "url": "https://www.popmovee.com/uploads/1/9/6/2/19626163/spider-man-into-the-spider-verse-movie-2018-poster1_1_orig.jpg",
+      "source": "https://www.popmovee.com/spider-man-into-the-spider-verse-2018-movie-news-and-review.html"
+    },
+    "howard-duck": {
+      "title": "Howard the Duck",
+      "year": 1986,
+      "url": "https://www.originalfilmart.com/cdn/shop/products/HowardtheDuck_1986_advance_original_film_art_b1593fde-2d23-4f53-986f-976d5660282b.jpg?v=1592424430&width=1200",
+      "source": "https://www.originalfilmart.com/products/howard-the-duck"
+    },
+    "punisher-1989": {
+      "title": "The Punisher",
+      "year": 1989,
+      "url": "https://2.bp.blogspot.com/-hKErVypfwnc/VdNZFdjFr5I/AAAAAAAAJxk/2gFGDiCNAjU/s1600/p12.jpg",
+      "source": "https://de.paperblog.com/review-the-punisher-rechtsprechung-mit-der-groben-kelle-1115690/"
+    },
+    "captain-america-1990": {
+      "title": "Captain America",
+      "year": 1990,
+      "url": "https://m.media-amazon.com/images/M/MV5BYmRmYzA4NDItZmI3NS00NWIyLWIzZWEtNGIzZjZlYmY5MzE2XkEyXkFqcGdeQXVyMTEyNzgwMDUw._V1_.jpg",
+      "source": "https://www.imdb.com/title/tt0103923/mediaviewer/rm4234930945/"
+    },
+    "blade": {
+      "title": "Blade",
+      "year": 1998,
+      "url": "https://www.scifihistory.net/uploads/3/0/6/7/30676431/poster-blade-1998_orig.png",
+      "source": "https://www.scifihistory.net/mainpage/stardate-08192022a-1998s-blade-continues-to-inspire-24-years-later"
+    },
+    "blade-2": {
+      "title": "Blade II",
+      "year": 2002,
+      "url": "https://media.senscritique.com/media/000007253660/0/blade_ii.jpg",
+      "source": "https://www.senscritique.com/film/blade_ii/458758"
+    },
+    "blade-trinity": {
+      "title": "Blade: Trinity",
+      "year": 2004,
+      "url": "https://img.asmedia.epimg.net/resizer/v2/K725UYZVPZHBJPAXAZTR4O4HGM.jpg?auth=3c9e8778f682570e1f79c98aa22175c76c04e7297df408be117cd0e4c9f47c49&width=1440",
+      "source": "https://as.com/meristation/cine/wesley-snipes-blade-trinity-y-la-inverosimil-historia-de-los-ojos-creados-via-cgi-n/"
+    },
+    "x2": {
+      "title": "X2",
+      "year": 2003,
+      "url": "https://cdn11.bigcommerce.com/s-ydriczk/images/stencil/1280w/products/84557/93513/X-Men-2-X2-Version-B-original-movie-poster-buy-now-at-starstills__20537.1568909170.jpg?c=2",
+      "source": "https://www.starstills.com/x2-single-sided-regular-style-b-original-cinema-poster/"
+    },
+    "x-men-last-stand": {
+      "title": "X-Men: The Last Stand",
+      "year": 2006,
+      "url": "https://image.tmdb.org/t/p/original/qeihxx1LUEUUUN7AFOHLvu0bCxN.jpg",
+      "source": "https://www.themoviedb.org/movie/36668-x-men-the-last-stand/images/posters"
+    },
+    "fantastic-four-2005": {
+      "title": "Fantastic Four",
+      "year": 2005,
+      "url": "https://static.wikia.nocookie.net/fantasticfourmovies/images/c/c5/Fantastic_Four_Theatrical_Poster.jpg/revision/latest/scale-to-width-down/1200?cb=20190607001725",
+      "source": "https://fantasticfourmovies.fandom.com/wiki/Fantastic_Four_(film)"
+    },
+    "daredevil-2003": {
+      "title": "Daredevil",
+      "year": 2003,
+      "url": "https://i.ebayimg.com/images/g/Je4AAOSwzqtjVH8w/s-l1200.jpg",
+      "source": "https://www.ebay.com/itm/226028913942"
+    },
+    "elektra": {
+      "title": "Elektra",
+      "year": 2005,
+      "url": "https://peliculas.lavanguardia.com/imagenes/w500/tPNM1iP7YS9w4OQsBOChLzbHmBF.jpg",
+      "source": "https://peliculas.lavanguardia.com/peliculas/elektra-9947"
+    },
+    "hulk-2003": {
+      "title": "Hulk",
+      "year": 2003,
+      "url": "https://artofthemovies.co.uk/cdn/shop/products/IMG_9258.jpg?v=1662131019&width=1946",
+      "source": "https://artofthemovies.co.uk/products/hulk-2003-anglee-ds-os-01"
+    },
+    "ghost-rider": {
+      "title": "Ghost Rider",
+      "year": 2007,
+      "url": "https://hellhorror.com/images/inTheaters/origs/a9b8e-ghost-rider-poster.jpeg",
+      "source": "https://hellhorror.com/movies/ghost-rider-review-9157.html"
+    },
+    "big-hero-6": {
+      "title": "Big Hero 6",
+      "year": 2014,
+      "url": "https://thanhnien.mediacdn.vn/uploaded/minhnguyet/2016_05_31/phimhay17_IMQJ.jpg?width=500",
+      "source": "https://thanhnien.vn/20-bo-phim-danh-cho-thieu-nhi-dang-xem-nhat-moi-thoi-dai-185565881.htm"
+    }
   },
   "credit": "Imágenes promocionales de las películas; derechos de sus respectivos estudios. Las páginas de origen de cada imagen están incluidas en este archivo."
 }

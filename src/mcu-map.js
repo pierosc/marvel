@@ -1,4 +1,4 @@
-import { escapeHtml } from './catalog.js';
+import { escapeHtml, narrativeLanes } from './catalog.js';
 import { renderCrossings } from './mcu-crossings.js';
 
 const routes = {
@@ -63,63 +63,105 @@ const phases = [
   ['Historias de otras Tierras', 'Los Cuatro Fantásticos defienden una Tierra alternativa. En la realidad de Peter Parker, Nueva York sigue viviendo las consecuencias del hechizo de Strange.', '2025–2026']
 ];
 const escape = escapeHtml;
-const rowHeight = 68;
-const xAt = (routesInPhase, name) => 9 + 66 * routesInPhase.indexOf(name) / Math.max(1, routesInPhase.length - 1);
-const stopAt = (station, routeKeys) => station.length === 1 ? xAt(routeKeys, station[0]) : 92;
+const laneHeight = 82;
+const stationUnit = 100;
 
-function phaseArtwork(movies, routeKeys, allMovies) {
-  const height = rowHeight * movies.length;
-  const firstIndex = allMovies.indexOf(movies[0]);
-  const lastIndex = allMovies.indexOf(movies.at(-1));
-  const drawing = routeKeys.map(route => {
-    const x = xAt(routeKeys, route);
-    const stops = movies.flatMap((m, i) => stations[m.id][0].includes(route) ? [i] : []);
-    const previous = allMovies.slice(0, firstIndex).some(m => stations[m.id]?.[0].includes(route));
-    const subsequent = allMovies.slice(lastIndex + 1).some(m => stations[m.id]?.[0].includes(route));
-    const cy = i => (i + .5) * rowHeight;
-    const parts = [];
-    let position = previous ? 0 : cy(stops[0]) - 25;
-    parts.push('M', x, position);
-    for (const stop of stops) {
-      const y = cy(stop);
-      const target = stopAt(stations[movies[stop].id][0], routeKeys);
-      if (target === x) {
-        parts.push('V', y);
-      } else {
-        const fan = Math.min(5,routeKeys.indexOf(route)*.45);
-        parts.push('V', y - 26, 'C', x, y - 13 + fan, target, y - 12 + fan, target, y);
-        if (stop !== stops.at(-1) || subsequent) parts.push('C', target, y + 12 - fan, x, y + 13 - fan, x, y + 26);
-      }
-      position = y;
+function posterFor(movie, posters) {
+  const direct = posters[movie.id];
+  if (direct?.url && (!direct.year || direct.year === movie.year)) return direct;
+  return Object.values(posters).find(poster =>
+    poster.title === movie.originalTitle && (!poster.year || poster.year === movie.year)
+  );
+}
+
+function stationInfo(movie) {
+  return stations[movie.id] || [[], movie.tagline];
+}
+
+// X coordinates are measured in whole card cells. Each route leaves the
+// previous poster, follows its own lane and rises to the next matching poster.
+function connectionLines(movies) {
+  const paths = [];
+  Object.entries(routes).forEach(([route, [, color]], laneIndex) => {
+    const stops = [];
+    movies.forEach((movie, index) => {
+      const threads = stationInfo(movie)[0];
+      const port = threads.indexOf(route);
+      if (port < 0) return;
+      const spread = Math.min(36, (threads.length - 1) * 6);
+      const offset = threads.length > 1 ? spread * (port / (threads.length - 1) - .5) : 0;
+      stops.push((index + .5) * stationUnit + offset);
+    });
+    if (!stops.length) return;
+    const y = 13 + laneIndex * 4;
+    let d = '';
+    if (stops.length === 1) {
+      d = 'M '+stops[0]+' 0 V '+(y - 4)+' Q '+stops[0]+' '+y+' '+(stops[0]+4)+' '+y+' h 8';
     }
-    const lastStop = stops.at(-1);
-    if (subsequent) parts.push('V', height);
-    else if (stations[movies[lastStop].id][0].length === 1) parts.push('V', position + 18);
-    return '<path d="'+parts.join(' ')+'" stroke="'+routes[route][1]+'" vector-effect="non-scaling-stroke"/>';
-  }).join('');
-  return '<svg class="mmap-wires" aria-hidden="true" viewBox="0 0 100 '+height+'" preserveAspectRatio="none"><g fill="none" stroke-width="2.3" stroke-linecap="round">'+drawing+'</g></svg>';
+    for (let i = 1; i < stops.length; i++) {
+      const from = stops[i - 1];
+      const to = stops[i];
+      d += ' M '+from+' 0 C '+from+' '+(y*.62)+' '+(from+7)+' '+y+' '+(from+15)+' '+y+
+        ' H '+(to-15)+' C '+(to-7)+' '+y+' '+to+' '+(y*.62)+' '+to+' 0';
+    }
+    paths.push('<path stroke="'+color+'" d="'+d+'" vector-effect="non-scaling-stroke"/>');
+  });
+  return '<svg class="mmap-wires" aria-hidden="true" viewBox="0 0 '+movies.length*stationUnit+' '+laneHeight+'" preserveAspectRatio="none"><g fill="none" stroke-width="2.6" stroke-linecap="round">'+paths.join('')+'</g></svg>';
 }
 
-function phaseBlock(allMovies, phase) {
-  const movies = allMovies.filter(m => m.phase === phase && stations[m.id]);
-  if (!movies.length) return '';
-  const routeKeys = Object.keys(routes).filter(key => movies.some(m => stations[m.id][0].includes(key)));
-  const phaseDescription = phases[phase - 1];
-  const legend = routeKeys.map(key => '<li><i style="--route:'+routes[key][1]+'"></i>'+routes[key][0]+'</li>').join('');
-  const rows = movies.map(movie => {
-    const [threads, note] = stations[movie.id];
-    const x = stopAt(threads, routeKeys);
-    const junction = threads.length > 1;
-    const names = threads.map(k=>routes[k][0]).join(', ');
-    return '<button type="button" class="mmap-stop'+(junction?' junction':'')+'" data-map-movie="'+escape(movie.id)+'" aria-label="Abrir resumen de '+escape(movie.title)+', '+movie.year+'" title="'+escape(names)+'"><span class="mmap-year">'+movie.year+'</span><span class="mmap-platform" aria-hidden="true"><i style="--x:'+x+'%;--route:'+routes[threads[0]][1]+'"></i></span><span class="mmap-stop-copy"><strong>'+escape(movie.title)+'</strong><span>'+escape(note)+'</span></span><span class="mmap-open" aria-hidden="true">+</span></button>';
-  }).join('');
-  return '<section class="mmap-phase" id="mcu-phase-'+phase+'" aria-labelledby="mcu-phase-title-'+phase+'"><aside class="mmap-brief"><div class="mmap-phase-line"><span>Fase '+phase+'</span><span>'+phaseDescription[2]+'</span></div><h2 id="mcu-phase-title-'+phase+'">'+phaseDescription[0]+'</h2><p>'+phaseDescription[1]+'</p><h3>Franquicias y personajes</h3><ul class="mmap-legend">'+legend+'</ul></aside><div class="mmap-schedule"><div class="mmap-column-head"><span>Estreno</span><span>Conexiones</span><span>Película</span></div><div class="mmap-stations">'+phaseArtwork(movies,routeKeys,allMovies)+rows+'</div></div></section>';
+function stationCard(movie, index, posters, lane, firstInLane, story) {
+  const era = story ? movie.era : movie.year;
+  const attributes = story ? '' : ' data-station-phase="'+movie.phase+'"'+(firstInLane?' id="mcu-phase-'+movie.phase+'"':'');
+  const poster = posterFor(movie, posters);
+  const [threads, note] = stationInfo(movie);
+  const franchiseNames = threads.map(route => routes[route][0]).join(', ');
+  const imageSource = poster?.file || poster?.url;
+  const posterTag = imageSource ? '<img data-map-poster="'+escape(movie.id)+'" src="'+escape(imageSource)+'" referrerpolicy="no-referrer" alt="Portada de '+escape(movie.title)+'" width="160" height="240" loading="'+(index<6?'eager':'lazy')+'" decoding="async">' : '';
+  const opening = '<button type="button" class="mmap-stop" data-map-movie="'+escape(movie.id)+'"'+attributes+' aria-label="Abrir resumen de '+escape(movie.title)+', '+escape(era)+(story?', '+escape(lane.title):'')+'" title="'+escape(franchiseNames)+'">';
+  return opening+'<span class="mmap-poster" style="--cover-rule:'+(routes[threads[0]]?.[1] || '#555')+'"><span class="mmap-missing" aria-hidden="true">Portada no disponible</span>'+posterTag+'</span>'+
+    '<span class="mmap-label"><span class="mmap-year">'+escape(era)+'</span><strong>'+escape(movie.title)+'</strong><span class="mmap-station-note">'+escape(note)+'</span></span></button>';
 }
 
-export function renderMcuMap(movies, alternate = false) {
+function timelineBands(lanes) {
+  return '<div class="mmap-bands" aria-hidden="true">'+lanes.map(({title, phase, years, items})=>{
+    const caption = phase ? '<b>Fase '+phase+'</b> '+escape(title)+' <small>'+escape(years)+'</small>' : escape(title);
+    return '<div class="mmap-band" style="--films:'+items.length+'"><span>'+caption+'</span></div>';
+  }).join('')+'</div>';
+}
+
+function arrow(direction) {
+  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+(direction<0?'M19 12H5m6-6-6 6 6 6':'M5 12h14m-6-6 6 6-6 6')+'"/></svg>';
+}
+
+export function renderMcuMap(movies, assets = {}, order = 'release') {
+  const story = order === 'story';
   const released = movies.filter(m => m.universe === 'mcu');
-  const shortcuts = phases.map((phase, i) => '<button type="button" data-map-phase="'+(i+1)+'" aria-label="Ir a fase '+(i+1)+': '+phase[0]+'">Fase '+(i+1)+'</button>').join('');
-  return '<main id="content" class="mmap"><header class="mmap-intro"><div><p class="mmap-kicker">Universo Cinematográfico de Marvel</p><h1>El mapa del <em>MCU</em></h1></div><div class="mmap-summary"><p>Iron Man, Thor y el Capitán América se unen en los Avengers. Los Acuerdos de Sokovia dividen al equipo antes de que Thanos haga desaparecer a la mitad de la vida del universo. Tras Endgame, otros héroes heredan sus responsabilidades y los encuentros entre realidades abren el multiverso.</p></div></header><nav class="mmap-toolbar" aria-label="Navegar por el mapa"><span class="mmap-order">Orden de estreno</span><div class="mmap-jumps">'+shortcuts+'</div><button type="button" class="mmap-alternate" data-map-order="story">Ver orden de la historia</button></nav><div class="mmap-key"><span><i></i> Película</span><span><i class="interchange"></i> Cruce de historias</span><p>Selecciona una estación para abrir su resumen. Contiene spoilers.</p></div>'+phases.map((_,i)=>phaseBlock(released,i+1)).join('')+renderCrossings()+'<div class="mmap-more"><p>¿Buscas las otras películas de Marvel?</p><button type="button" data-map-other>Explorar otros universos</button></div></main>';
+  const posters = assets.posters || {};
+  const lanes = story ? narrativeLanes(released) : phases.map(([title,,years], i) => ({
+    title, years, phase:i+1, items:released.filter(movie => movie.phase === i+1)
+  })).filter(lane => lane.items.length);
+  const ordered = lanes.flatMap(lane => lane.items);
+  let index = 0;
+  const cards = lanes.map(lane => lane.items.map((movie, i) =>
+    stationCard(movie, index++, posters, lane, i === 0, story)
+  ).join('')).join('');
+  const heading = story ? 'Películas en orden de la historia' : 'Películas en orden de estreno';
+  const hint = story ? 'Sigue primero la historia principal y después las realidades alternativas. Abre una portada para ver el resumen.' : 'Abre una portada para ver el resumen. Las líneas de color conectan sus franquicias.';
+  const shortcuts = phases.map(([name],i)=>'<button type="button" data-map-phase="'+(i+1)+'" aria-label="Ir a la fase '+(i+1)+': '+escape(name)+'">Fase '+(i+1)+'</button>').join('');
+  const legend = Object.values(routes).map(([name,color])=>'<li><i style="--route:'+color+'"></i>'+escape(name)+'</li>').join('');
+  const phaseNotes = phases.map(([name,description,years],i)=>'<div><small>Fase '+(i+1)+' &middot; '+escape(years)+'</small><h3>'+escape(name)+'</h3><p>'+escape(description)+'</p></div>').join('');
+  return `<main id="content" class="mmap">
+    <header class="mmap-intro"><div><p class="mmap-kicker">Universo Cinematográfico de Marvel</p><h1>Línea del <em>tiempo</em></h1></div><p class="mmap-summary">Los primeros héroes se unen en los Avengers. Los Acuerdos de Sokovia los dividen antes de la llegada de Thanos. Tras <i>Endgame</i>, otros héroes heredan su legado y las historias se extienden a realidades paralelas.</p></header>
+    <section aria-label="${heading}" class="mmap-cinema${story?' mmap-story':''}">
+      <nav class="mmap-toolbar" aria-label="Navegación de la línea del tiempo">${story?'<span class="mmap-story-caption">Cronología por continuidad</span>':'<div class="mmap-jumps">'+shortcuts+'</div>'}<button class="mmap-alternate" type="button" data-map-order="${story?'release':'story'}">${story?'Ver orden de estreno':'Ver orden de la historia'}</button></nav>
+      <div class="mmap-instructions"><div><h2>${heading}</h2><p>${hint}</p></div><div class="mmap-arrows"><button type="button" data-map-step="-1" aria-label="Desplazar la línea del tiempo a la izquierda" aria-controls="mcu-rail" disabled>${arrow(-1)}</button><button type="button" data-map-step="1" aria-label="Desplazar la línea del tiempo a la derecha" aria-controls="mcu-rail">${arrow(1)}</button></div></div>
+      <div id="mcu-rail" class="mmap-rail" tabindex="0" role="region" aria-label="Línea del tiempo horizontal. Selecciona una portada para abrir la película.">
+        <div class="mmap-filmstrip">${timelineBands(lanes)}<div class="mmap-track">${cards}${connectionLines(ordered)}</div></div>
+      </div>
+      <details class="mmap-legend-box"><summary>Colores de las franquicias</summary><ul class="mmap-legend">${legend}</ul></details>
+    </section>
+    ${story?'':'<details class="mmap-phase-guide"><summary>Qué ocurre en cada fase</summary><div class="mmap-phase-notes">'+phaseNotes+'</div></details>'}
+    ${renderCrossings()}
+    <div class="mmap-more"><p>Otras películas de Marvel</p><button type="button" data-map-other>Explorar otros universos</button></div>
+  </main>`;
 }
-
-

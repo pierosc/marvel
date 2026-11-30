@@ -25,6 +25,14 @@ function replaceTag(template, expression, replacement) {
 }
 
 const inlineScript = script => '<script>' + script.replace(/<\/script/gi, '<\\/script') + '</script>';
+// Keep the standalone presentation's timeline usable when opened from disk.
+await Promise.all(Object.values(data[2].posters).filter(poster => poster.file).map(async poster => {
+  const mimeTypes = {'.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.png':'image/png'};
+  const mime = mimeTypes[path.extname(poster.file)];
+  if (!mime || !/^assets\/posters\/[a-z0-9-]+\.[a-z]+$/.test(poster.file)) throw new Error('Invalid poster file: '+poster.file);
+  const bytes = await readFile(source('public/'+poster.file));
+  poster.file = 'data:'+mime+';base64,'+bytes.toString('base64');
+}));
 const dataScript = inlineScript('globalThis.MARVEL_ATLAS_DATA=' + JSON.stringify(data) + ';');
 function inlineModule(name, sourceText) {
   const exports = [];

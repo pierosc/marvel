@@ -2,7 +2,10 @@
 
 [Abrir el mapa del MCU](https://pierosc.github.io/marvel/)
 
-El mapa principal explica las seis fases del MCU. Las líneas muestran cómo se encuentran las franquicias. Pulsa una película para abrir sus tres diapositivas con el argumento, los momentos clave y sus consecuencias. Cada resumen tiene un enlace propio, por ejemplo [Iron Man](https://pierosc.github.io/marvel/#movie/iron-man/1). Vuelve al [mapa](https://pierosc.github.io/marvel/#timeline) para elegir otra película.
+La línea del tiempo recorre el MCU de izquierda a derecha. Cada portada abre las diapositivas de esa película con su argumento, sus momentos clave y sus consecuencias. Puedes deslizar la línea en el móvil o recorrerla con las flechas. Las líneas de colores muestran dónde se cruzan las franquicias. Cada resumen tiene su propio enlace, como el de [Iron Man](https://pierosc.github.io/marvel/#movie/iron-man/1).
+
+- El orden de estreno comienza con *Iron Man* y permite saltar directamente a cualquiera de las seis fases. [Ver los estrenos](https://pierosc.github.io/marvel/#timeline)
+- El orden de la historia empieza con Steve Rogers en la Segunda Guerra Mundial. Las portadas muestran en qué época sucede cada aventura. Las historias de Deadpool y de los Cuatro Fantásticos tienen tramos propios. [Ver la cronología narrativa](https://pierosc.github.io/marvel/#timeline/story)
 
 La selección reúne 96 largometrajes en siete grupos. Incluye 38 películas del MCU y otras 58 de X-Men, Spider-Man, Spider-Verse, Sony, adaptaciones clásicas y animación. Las continuidades alternativas tienen recorridos propios. Las fechas narrativas son orientativas cuando una historia abarca varios años. El alcance editorial son las películas, sin capítulos ni temporadas de Netflix.
 
@@ -19,7 +22,7 @@ La compilación actualiza `docs/`, `dist/` y `Marvel-Atlas.html`. Sube los archi
 
 ## Abrir en una computadora
 
-Abre `Marvel-Atlas.html` directamente para presentar sin instalar dependencias. El mapa, los textos y los controles están integrados en ese archivo. Las fotografías y los fotogramas proceden de fuentes externas y requieren Internet. Cada imagen tiene un pie y una página de origen.
+Abre `Marvel-Atlas.html` directamente para presentar sin instalar dependencias. El mapa, sus 38 portadas, los textos y los controles funcionan sin conexión. Los fotogramas de las diapositivas se cargan desde sus fuentes y requieren Internet. Cada fotograma tiene un pie y un enlace a la fuente.
 
 Para usar el servidor de desarrollo, ejecuta `npm run dev` y abre `http://localhost:4173`.
 
