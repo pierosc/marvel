@@ -57,37 +57,78 @@ test('User-visible text is escaped for safe HTML insertion', () => {
   assert.equal(escapeHtml('<img src=x onerror="alert(1)"> &'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp;');
 });
 
-test('Portable HTML boots without a server, shows the catalogue, and can advance presentation', async () => {
+test('GitHub Pages contains the same presentation and resolves static files under /marvel/', async () => {
+  const published = new URL('../docs/', import.meta.url);
+  const html = await readFile(new URL('index.html', published), 'utf8');
+  assert.equal(html, await readFile(new URL('../index.html', import.meta.url), 'utf8'));
+  const local = [...html.matchAll(/(?:href|src)="([^"#]+)"/g)]
+    .map(match => match[1]).filter(url => !/^https?:/.test(url));
+  assert.ok(local.some(url => url.endsWith('app.js')));
+  for (const url of local) {
+    const absolute = new URL(url, 'https://example.org/marvel/');
+    assert.ok(absolute.pathname.startsWith('/marvel/'), url);
+    assert.ok((await readFile(new URL(url, published))).length, url);
+  }
+  for (const file of ['movies.json','other-movies.json','assets.json','stills.json','story-visual.js','guide-index.js','app.js','styles.css']) {
+    assert.equal(await readFile(new URL('src/' + file, published), 'utf8'), await readFile(new URL('../src/' + file, import.meta.url), 'utf8'), file);
+  }
+});
+
+test('Standalone presentation includes the complete data and Iron Man illustrations', async () => {
   const html = await readFile(new URL('../Marvel-Atlas.html', import.meta.url), 'utf8');
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
   assert.equal(scripts.length, 2);
-  const elements = new Map();
-  const fakeElement = () => ({innerHTML:'',textContent:'',className:'',id:'',dataset:{},isConnected:true,classList:{add(){},remove(){},toggle(){}},addEventListener(){},querySelector(){return null},querySelectorAll(){return []},setAttribute(){},showModal(){},focus(){},remove(){elements.delete(this.id)}});
-  elements.set('app', fakeElement()); elements.set('toast', fakeElement());
-  const document = {
-    querySelector: selector => elements.get(selector.slice(1)) || null,
-    querySelectorAll: () => [], addEventListener(){}, activeElement:null,
-    createElement: fakeElement,
-    body: {classList:{add(){},remove(){}}, append(element){elements.set(element.id,element)}}
-  };
+  const context = vm.createContext({});
+  new vm.Script(scripts[0]).runInContext(context);
+  new vm.Script(scripts[1]);
+  const [mcuData, otherData, posters, stills] = context.MARVEL_ATLAS_DATA;
+  assert.equal(mcuData.length + otherData.length, all.length);
+  assert.ok(Object.keys(posters.posters).length);
+  assert.ok(Object.keys(stills).length);
+  assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*src\/app\.js/);
+  for (const part of [1, 2, 3]) {
+    const file = 'iron-man-' + part + '.svg';
+    const embedded = context.MARVEL_ATLAS_ART[file];
+    assert.match(embedded, /^data:image\/svg\+xml;base64,/);
+    const source = await readFile(new URL('../public/assets/art/' + file, import.meta.url));
+    assert.deepEqual(Buffer.from(embedded.split(',')[1], 'base64'), source);
+  }
+});
+
+test('Portable entry opens the first slide and advances through the story into Hulk', async () => {
+  const html = await readFile(new URL('../Marvel-Atlas.html', import.meta.url), 'utf8');
+  const app = {innerHTML: ''};
+  const listeners = new Map();
+  const location = {hash: ''};
   const errors = [];
-  const context = vm.createContext({document,location:{hash:''},history:{replaceState(){},pushState(){}},window:{addEventListener(){},scrollTo(){}},localStorage:{getItem(){return null},setItem(){}},IntersectionObserver:class{observe(){}unobserve(){}},console:{error(...args){errors.push(args)}},setTimeout,clearTimeout,setInterval,clearInterval,URL,AbortSignal,CSS:{escape:s=>s}});
-  scripts.forEach(script => new vm.Script(script).runInContext(context));
-  await new Promise(resolve => setTimeout(resolve, 0));
+  const document = {
+    querySelector: selector => selector === '#app' ? app : null,
+    addEventListener: (name, handler) => listeners.set(name, handler)
+  };
+  const context = vm.createContext({
+    document, location,
+    history: {replaceState(_state, _title, hash) {location.hash = hash;}},
+    localStorage: {getItem() {return null;}},
+    window: {addEventListener() {}},
+    console: {error: (...args) => errors.push(args)}
+  });
+  for (const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+    new vm.Script(match[1]).runInContext(context);
+  }
   assert.deepEqual(errors, []);
-  assert.match(elements.get('app').innerHTML, /UN UNIVERSO/);
-  assert.match(elements.get('app').innerHTML, /96/);
-  assert.match(elements.get('app').innerHTML, /Iron Man/);
-  assert.match(elements.get('app').innerHTML, /MCU/);
-  vm.runInContext("startPresentation('iron-man')", context);
-  assert.match(elements.get('overlay').innerHTML, /Todo empieza con una armadura/);
-  vm.runInContext('advance(1)', context);
-  assert.match(elements.get('overlay').innerHTML, /Lo que cambia la historia/);
-  vm.runInContext('advance(1)', context);
-  assert.match(elements.get('overlay').innerHTML, /Nick Fury/);
-  vm.runInContext('advance(1)', context);
-  assert.match(elements.get('overlay').innerHTML, /Hulk/);
-  vm.runInContext('closeOverlay()', context);
-  assert.ok(!elements.has('overlay'));
-  assert.deepEqual(errors, []);
+  assert.match(document.title, /Iron Man/);
+  assert.match(app.innerHTML, /<img[^>]+src="data:image\/svg\+xml;base64,/);
+  assert.match(app.innerHTML, /Yinsen/);
+  const advance = () => listeners.get('keydown')({
+    key: 'ArrowRight', target: {matches: () => false}, preventDefault() {}
+  });
+  advance();
+  assert.equal(location.hash, '#movie/iron-man/2');
+  assert.match(app.innerHTML, /Iron Monger/);
+  advance();
+  assert.equal(location.hash, '#movie/iron-man/3');
+  assert.match(app.innerHTML, /Nick Fury/);
+  advance();
+  assert.equal(location.hash, '#movie/incredible-hulk/1');
+  assert.match(document.title, /Hulk/);
 });

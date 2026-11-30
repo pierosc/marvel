@@ -1,26 +1,79 @@
-import { cp, mkdir, rm, readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-const root = fileURLToPath(new URL('../', import.meta.url));
-const dest = path.join(root, 'dist');
-// Only the generated dist directory inside this project is replaced.
-if (path.dirname(dest) !== path.resolve(root)) throw new Error('Invalid output directory');
-await rm(dest, { recursive: true, force: true });
-await mkdir(dest, { recursive: true });
-await cp(path.join(root, 'index.html'), path.join(dest, 'index.html'));
-await cp(path.join(root, 'src'), path.join(dest, 'src'), { recursive: true });
-await cp(path.join(root, 'public'), dest, { recursive: true });
-const [html, css, catalog, app, mcu, other, assets] = await Promise.all([
-  'index.html', 'src/styles.css', 'src/catalog.js', 'src/app.js', 'src/movies.json', 'src/other-movies.json', 'src/assets.json'
-].map(name => readFile(path.join(root, name), 'utf8')));
-const safe = text => text.replaceAll('</script', '<\\/script');
-const embeddedData = JSON.stringify([JSON.parse(mcu), JSON.parse(other), JSON.parse(assets)]);
-const script = catalog.replaceAll('export ', '') + '\nconst esc=escapeHtml;\n' + app.replace(/^import .*?;\s*/s, '');
-const portable = html
-  .replace('<link rel="stylesheet" href="/src/styles.css" />', `<style>${css}</style>`)
-  .replace('<script type="module" src="/src/app.js"></script>', '')
-  .replace('<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />', '')
-  .replace('</body>', `<script>globalThis.MARVEL_ATLAS_DATA=${safe(embeddedData)};<\/script><script>${safe(script)}<\/script></body>`);
-// Escaping keeps film text inside script data.
-await writeFile(path.join(root, 'Marvel-Atlas.html'), portable);
-console.log('Built static frontend in dist/ and portable Marvel-Atlas.html');
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(fileURLToPath(new URL('../', import.meta.url)));
+const source = name => path.join(root, name);
+const readText = name => readFile(source(name), 'utf8');
+const dataFiles = ['movies.json', 'other-movies.json', 'assets.json', 'stills.json'];
+const [html, css, catalog, indexModule, visualModule, app, data] = await Promise.all([
+  readText('index.html'),
+  readText('src/styles.css'),
+  readText('src/catalog.js'),
+  readText('src/guide-index.js'),
+  readText('src/story-visual.js'),
+  readText('src/app.js'),
+  Promise.all(dataFiles.map(async file => JSON.parse(await readText('src/' + file))))
+]);
+
+// Fail before replacing either distribution if a template path changed.
+function replaceTag(template, expression, replacement) {
+  if (!expression.test(template)) throw new Error('Missing template element: ' + expression);
+  return template.replace(expression, () => replacement);
+}
+
+const art = {};
+const artDirectory = source('public/assets/art');
+for (const name of await readdir(artDirectory)) {
+  if (!name.endsWith('.svg')) continue;
+  const bytes = await readFile(path.join(artDirectory, name));
+  art[name] = 'data:image/svg+xml;base64,' + bytes.toString('base64');
+}
+for (const name of ['iron-man-1.svg', 'iron-man-2.svg', 'iron-man-3.svg']) {
+  if (!art[name]) throw new Error('Missing slide illustration: ' + name);
+}
+const inlineScript = script => '<script>' + script.replace(/<\/script/gi, '<\\/script') + '</script>';
+const dataScript = inlineScript(
+  'globalThis.MARVEL_ATLAS_DATA=' + JSON.stringify(data) +
+  ';globalThis.MARVEL_ATLAS_ART=' + JSON.stringify(art) + ';'
+);
+function inlineModule(name, sourceText) {
+  const exports = [];
+  // Resolve named imports against previously initialized modules. A private
+  // scope per module preserves aliases and prevents helper-name collisions.
+  const transformed = sourceText
+    .replace(/^import\s*\{([^}]+)\}\s*from ['"]\.\/([\w-]+)\.js['"];?\s*/gm,
+      (_, names, dependency) => 'const {' + names.replace(/\s+as\s+/g, ': ') + '} = modules[' + JSON.stringify(dependency) + '];\n')
+    .replace(/^export\s+((?:async\s+)?function|const|let|class)\s+(\w+)/gm, (_, kind, symbol) => {
+      exports.push(symbol);
+      return kind + ' ' + symbol;
+    });
+  return 'modules[' + JSON.stringify(name) + '] = (() => {\n' + transformed + '\nreturn {' + exports.join(', ') + '};\n})();';
+}
+const bundledScript = inlineScript([
+  'const modules = Object.create(null);',
+  inlineModule('catalog', catalog),
+  inlineModule('guide-index', indexModule),
+  inlineModule('story-visual', visualModule),
+  inlineModule('app', app)
+].join('\n'));
+let portable = replaceTag(html, /<link\b[^>]*href="(?:\.\/|\/)?src\/styles\.css"[^>]*>/, '<style>' + css + '</style>');
+portable = replaceTag(portable, /<script\b[^>]*src="(?:\.\/|\/)?src\/app\.js"[^>]*><\/script>/, '');
+portable = portable.replace(/<link\b[^>]*href="(?:\.\/|\/)?assets\/favicon\.svg"[^>]*>/, '');
+portable = replaceTag(portable, /<\/body>/, dataScript + bundledScript + '</body>');
+
+for (const output of ['dist', 'docs']) {
+  const directory = source(output);
+  if (path.dirname(directory) !== root) throw new Error('Invalid output directory');
+  await rm(directory, {recursive: true, force: true});
+  await mkdir(directory);
+  await cp(source('src'), path.join(directory, 'src'), {recursive: true});
+  await cp(source('public'), directory, {recursive: true});
+  await writeFile(path.join(directory, 'index.html'), html);
+  if (output === 'docs') await writeFile(path.join(directory, '.nojekyll'), '');
+}
+await writeFile(source('Marvel-Atlas.html'), portable);
+console.log('Generated dist/, docs/ and Marvel-Atlas.html.');
+
+
+
