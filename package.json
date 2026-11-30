@@ -1,0 +1,14 @@
+{
+  "name": "marvel-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Una guía cinematográfica interactiva de los universos Marvel.",
+  "scripts": {
+    "dev": "node scripts/server.mjs",
+    "start": "node scripts/server.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

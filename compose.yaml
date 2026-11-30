@@ -1,0 +1,9 @@
+name: marvel-atlas
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:${MARVEL_PORT:-8080}:80"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true

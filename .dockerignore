@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+tests
+scripts
+README.md
+*.zip
+*.log
+Marvel-Atlas.html

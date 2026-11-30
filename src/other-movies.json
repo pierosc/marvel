@@ -1,0 +1,1738 @@
+[
+  {
+    "id": "x-men",
+    "title": "X-Men",
+    "originalTitle": "X-Men",
+    "year": 2000,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "X-Men · línea original",
+    "chronology": 2000,
+    "era": "Principios de los 2000",
+    "tagline": "El mundo teme lo que desconoce.",
+    "synopsis": "Logan y Rogue llegan a la escuela de Charles Xavier, donde los mutantes aprenden a convivir con sus poderes. Mientras Xavier defiende la coexistencia, Magneto prepara una transformación masiva que podría matar a sus víctimas. Los X-Men deben demostrar que pueden proteger al mismo mundo que los rechaza.",
+    "moments": [
+      "Rogue encuentra refugio en la escuela de Xavier.",
+      "Magneto pretende utilizar su poder para activar una máquina.",
+      "El equipo impide el ataque en la Estatua de la Libertad."
+    ],
+    "connection": "Presenta el conflicto entre Xavier y Magneto y la búsqueda de Logan sobre su pasado.",
+    "characters": [
+      "Wolverine",
+      "Rogue",
+      "Professor X",
+      "Magneto",
+      "Jean Grey"
+    ],
+    "color": "#d6aa42",
+    "wikiTitle": "X-Men_(film)",
+    "source": "https://en.wikipedia.org/wiki/X-Men_(film)",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "x2",
+    "title": "X2: X-Men United",
+    "originalTitle": "X2",
+    "year": 2003,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "X-Men · línea original",
+    "chronology": 2003,
+    "era": "Después de X-Men",
+    "tagline": "Los enemigos comparten una misma amenaza.",
+    "synopsis": "Un ataque contra el presidente ofrece a William Stryker la excusa para perseguir a los mutantes. La escuela de Xavier es invadida y los supervivientes pactan con Magneto. Logan descubre una conexión con el programa que alteró su cuerpo mientras Stryker prepara un exterminio mediante Cerebro.",
+    "moments": [
+      "Nightcrawler es utilizado para provocar una crisis política.",
+      "Stryker invade la escuela y manipula a Xavier.",
+      "Jean Grey se sacrifica para salvar al equipo en Alkali Lake."
+    ],
+    "connection": "La aparente muerte de Jean abre el conflicto de Fénix; el pasado de Wolverine queda ligado a Stryker.",
+    "characters": [
+      "Wolverine",
+      "Jean Grey",
+      "Nightcrawler",
+      "William Stryker",
+      "Magneto"
+    ],
+    "color": "#6586c9",
+    "wikiTitle": "X2_(film)",
+    "source": "https://en.wikipedia.org/wiki/X2_(film)",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "x-men-last-stand",
+    "title": "X-Men: La batalla final",
+    "originalTitle": "X-Men: The Last Stand",
+    "year": 2006,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "X-Men · línea original",
+    "chronology": 2006,
+    "era": "Después de X2",
+    "tagline": "Una cura divide a los mutantes.",
+    "synopsis": "La aparición de una cura para la mutación divide a humanos y mutantes. Jean regresa convertida en una fuerza incontrolable y Magneto aprovecha el conflicto para iniciar una guerra. Logan se enfrenta a una decisión devastadora cuando la persona que quiere amenaza con destruirlo todo.",
+    "moments": [
+      "Jean reaparece y pierde el control de Fénix.",
+      "Magneto reúne un ejército contra la cura.",
+      "Logan detiene a Jean en la batalla de Alcatraz."
+    ],
+    "connection": "Cierra la trilogía original; su desenlace pesa sobre Logan y precede al futuro que Days of Future Past intenta evitar.",
+    "characters": [
+      "Wolverine",
+      "Jean Grey",
+      "Magneto",
+      "Storm",
+      "Beast"
+    ],
+    "color": "#cf403d",
+    "wikiTitle": "X-Men:_The_Last_Stand",
+    "source": "https://en.wikipedia.org/wiki/X-Men:_The_Last_Stand",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "wolverine-origins",
+    "title": "X-Men Orígenes: Wolverine",
+    "originalTitle": "X-Men Origins: Wolverine",
+    "year": 2009,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "Wolverine · línea original",
+    "chronology": 1979,
+    "era": "Principalmente 1979",
+    "tagline": "Antes del héroe, existió un arma.",
+    "synopsis": "La historia de James Logan recorre su relación con Victor Creed y su paso por una unidad militar de operaciones especiales. Tras intentar abandonar la violencia, Logan acepta un procedimiento que recubre su esqueleto de adamantium. La búsqueda de venganza termina revelando las manipulaciones del programa Arma X.",
+    "moments": [
+      "Logan y Victor combaten juntos durante décadas.",
+      "Stryker transforma a Logan con adamantium.",
+      "Una bala de adamantium borra parte de sus recuerdos."
+    ],
+    "connection": "Explica la amnesia de Logan y ofrece una versión temprana de Wade Wilson, diferente de la continuidad posterior de Deadpool.",
+    "characters": [
+      "Wolverine",
+      "Victor Creed",
+      "William Stryker",
+      "Kayla Silverfox",
+      "Wade Wilson"
+    ],
+    "color": "#bd9051",
+    "wikiTitle": "X-Men_Origins:_Wolverine",
+    "source": "https://en.wikipedia.org/wiki/X-Men_Origins:_Wolverine",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "x-men-first-class",
+    "title": "X-Men: Primera generación",
+    "originalTitle": "X-Men: First Class",
+    "year": 2011,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "X-Men · origen compartido",
+    "chronology": 1962,
+    "era": "1962",
+    "tagline": "La amistad que dividió una especie.",
+    "synopsis": "Charles Xavier y Erik Lehnsherr se unen para detener a Sebastian Shaw durante la crisis de los misiles de Cuba. Reúnen a jóvenes mutantes y descubren que sus ideas sobre la humanidad son incompatibles. Una victoria conjunta termina dando origen a los dos grandes bandos de la saga.",
+    "moments": [
+      "Charles y Erik reclutan a la primera generación.",
+      "Shaw intenta desencadenar una guerra nuclear.",
+      "Erik se convierte en Magneto y Charles pierde la movilidad."
+    ],
+    "connection": "Establece el origen de la escuela y de la Hermandad; conecta con el punto de ruptura temporal de Days of Future Past.",
+    "characters": [
+      "Charles Xavier",
+      "Erik Lehnsherr",
+      "Mystique",
+      "Beast",
+      "Sebastian Shaw"
+    ],
+    "color": "#e1c148",
+    "wikiTitle": "X-Men:_First_Class",
+    "source": "https://en.wikipedia.org/wiki/X-Men:_First_Class",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "the-wolverine",
+    "title": "Wolverine: Inmortal",
+    "originalTitle": "The Wolverine",
+    "year": 2013,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "Wolverine · línea original",
+    "chronology": 2013,
+    "era": "Después de La batalla final",
+    "tagline": "Incluso un inmortal puede perderlo todo.",
+    "synopsis": "Atormentado por la muerte de Jean, Logan viaja a Japón para despedirse de un hombre al que salvó durante la guerra. Allí queda atrapado en una lucha familiar por poder y herencia. Cuando su capacidad de curación empieza a fallar, debe elegir cómo vivir con su dolor.",
+    "moments": [
+      "Logan vuelve a encontrarse con la familia Yashida.",
+      "Su factor curativo queda debilitado.",
+      "Combate al Samurai de Plata y recupera su voluntad de vivir."
+    ],
+    "connection": "La escena final reúne a Logan con Xavier y Magneto ante la amenaza que desemboca en Days of Future Past.",
+    "characters": [
+      "Wolverine",
+      "Mariko Yashida",
+      "Yukio",
+      "Viper",
+      "Ichirō Yashida"
+    ],
+    "color": "#b84948",
+    "wikiTitle": "The_Wolverine_(film)",
+    "source": "https://en.wikipedia.org/wiki/The_Wolverine_(film)",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "days-of-future-past",
+    "title": "X-Men: Días del futuro pasado",
+    "originalTitle": "X-Men: Days of Future Past",
+    "year": 2014,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "X-Men · bifurcación temporal",
+    "chronology": 1973,
+    "era": "1973 y un futuro de 2023",
+    "tagline": "Cambiar el pasado tiene un precio.",
+    "synopsis": "En un futuro dominado por Centinelas, los mutantes están al borde de la extinción. Kitty envía la conciencia de Logan a 1973 para impedir el asesinato que impulsa esa persecución. Convencer a los jóvenes Xavier y Magneto exige reconstruir una alianza rota antes de que la historia se repita.",
+    "moments": [
+      "Logan viaja mentalmente desde 2023 hasta 1973.",
+      "Mystique debe decidir si mata a Bolivar Trask.",
+      "El cambio en 1973 altera el futuro de los X-Men."
+    ],
+    "connection": "Es la bifurcación de la saga: modifica la línea original y permite los acontecimientos de Apocalypse y Dark Phoenix.",
+    "characters": [
+      "Wolverine",
+      "Professor X",
+      "Magneto",
+      "Mystique",
+      "Kitty Pryde"
+    ],
+    "color": "#a37cc1",
+    "wikiTitle": "X-Men:_Days_of_Future_Past",
+    "source": "https://en.wikipedia.org/wiki/X-Men:_Days_of_Future_Past",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "deadpool",
+    "title": "Deadpool",
+    "originalTitle": "Deadpool",
+    "year": 2016,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "Deadpool",
+    "chronology": 2016,
+    "era": "Época contemporánea",
+    "tagline": "La venganza nunca tuvo tantos chistes.",
+    "synopsis": "Wade Wilson acepta un tratamiento experimental para intentar curar su cáncer. Obtiene una regeneración extraordinaria, pero queda desfigurado y es abandonado por los responsables. Convertido en Deadpool, persigue a Ajax para recuperar su aspecto y reencontrarse con Vanessa, mientras los X-Men intentan reclutarlo.",
+    "moments": [
+      "El experimento activa la regeneración de Wade.",
+      "Wade adopta la identidad de Deadpool.",
+      "Rescata a Vanessa y ajusta cuentas con Ajax."
+    ],
+    "connection": "Abre una rama cómica de los X-Men y establece la relación de Wade con Colossus y Negasonic.",
+    "characters": [
+      "Deadpool",
+      "Vanessa",
+      "Ajax",
+      "Colossus",
+      "Negasonic Teenage Warhead"
+    ],
+    "color": "#c83e43",
+    "wikiTitle": "Deadpool_(film)",
+    "source": "https://en.wikipedia.org/wiki/Deadpool_(film)",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "x-men-apocalypse",
+    "title": "X-Men: Apocalipsis",
+    "originalTitle": "X-Men: Apocalypse",
+    "year": 2016,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "X-Men · línea alternativa",
+    "chronology": 1983,
+    "era": "1983 · línea alterada",
+    "tagline": "Un dios despierta en otro mundo.",
+    "synopsis": "Un antiguo mutante despierta en los años ochenta y considera que la humanidad ha perdido su rumbo. Apocalipsis recluta a cuatro jinetes, incluido un Magneto marcado por la pérdida. Los jóvenes alumnos de Xavier deben convertirse en un equipo para detener una transformación mundial impuesta por la fuerza.",
+    "moments": [
+      "Apocalipsis recluta a Magneto, Storm, Psylocke y Angel.",
+      "Xavier es capturado para ampliar el poder del villano.",
+      "Jean libera su fuerza y ayuda a derrotar a Apocalipsis."
+    ],
+    "connection": "Desarrolla a la nueva generación de Cyclops, Jean y Storm en la realidad surgida tras Days of Future Past.",
+    "characters": [
+      "Professor X",
+      "Magneto",
+      "Jean Grey",
+      "Cyclops",
+      "Apocalypse"
+    ],
+    "color": "#6d72c3",
+    "wikiTitle": "X-Men:_Apocalypse",
+    "source": "https://en.wikipedia.org/wiki/X-Men:_Apocalypse",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "logan",
+    "title": "Logan",
+    "originalTitle": "Logan",
+    "year": 2017,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "Wolverine · futuro alternativo",
+    "chronology": 2029,
+    "era": "2029 · futuro de Logan",
+    "tagline": "El último viaje de un héroe.",
+    "synopsis": "Un Logan envejecido y enfermo cuida de Charles Xavier cerca de la frontera mexicana. La llegada de Laura, una niña con poderes muy parecidos a los suyos, lo obliga a huir de una organización que fabrica mutantes. El viaje convierte su agotamiento en una última oportunidad para proteger a alguien.",
+    "moments": [
+      "Laura escapa del programa Transigen.",
+      "Logan descubre su vínculo genético con ella.",
+      "Se sacrifica para que los niños puedan cruzar la frontera."
+    ],
+    "connection": "Es la despedida de esta versión de Logan; Deadpool & Wolverine retoma su legado y presenta otra variante del personaje.",
+    "characters": [
+      "Logan",
+      "Laura",
+      "Charles Xavier",
+      "Donald Pierce",
+      "X-24"
+    ],
+    "color": "#bd9454",
+    "wikiTitle": "Logan_(film)",
+    "source": "https://en.wikipedia.org/wiki/Logan_(film)",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "deadpool-2",
+    "title": "Deadpool 2",
+    "originalTitle": "Deadpool 2",
+    "year": 2018,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "Deadpool",
+    "chronology": 2018,
+    "era": "Después de Deadpool",
+    "tagline": "Una familia también puede ser caótica.",
+    "synopsis": "Tras una pérdida devastadora, Wade intenta recuperar un propósito y proteger al joven mutante Russell. Cable llega desde el futuro para matar al chico antes de que se convierta en un asesino. Deadpool forma un equipo improvisado y descubre que salvar una vida puede cambiar muchas otras.",
+    "moments": [
+      "Wade intenta incorporarse a los X-Men.",
+      "Cable persigue a Russell para evitar una tragedia futura.",
+      "El sacrificio de Wade rompe el ciclo de violencia."
+    ],
+    "connection": "Consolida a la familia de Wade e introduce viajes temporales que preparan el salto multiversal de Deadpool & Wolverine.",
+    "characters": [
+      "Deadpool",
+      "Cable",
+      "Domino",
+      "Russell",
+      "Colossus"
+    ],
+    "color": "#c94046",
+    "wikiTitle": "Deadpool_2",
+    "source": "https://en.wikipedia.org/wiki/Deadpool_2",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "dark-phoenix",
+    "title": "X-Men: Dark Phoenix",
+    "originalTitle": "Dark Phoenix",
+    "year": 2019,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "X-Men · línea alternativa",
+    "chronology": 1992,
+    "era": "1992 · línea alterada",
+    "tagline": "El poder amenaza con consumirla.",
+    "synopsis": "Durante una misión espacial, Jean absorbe una energía que multiplica sus poderes y desestabiliza sus recuerdos. Sus compañeros se dividen entre ayudarla y detenerla, mientras visitantes extraterrestres intentan apoderarse de esa fuerza. Las decisiones de Xavier quedan expuestas cuando Jean empieza a cuestionar quién ha definido su vida.",
+    "moments": [
+      "Una fuerza cósmica transforma a Jean.",
+      "Los secretos de Xavier fracturan al equipo.",
+      "Jean combate a Vuk y desaparece con la energía de Fénix."
+    ],
+    "connection": "Cierra la etapa de los jóvenes X-Men de esta línea alternativa, sin enlazar directamente con el MCU.",
+    "characters": [
+      "Jean Grey",
+      "Professor X",
+      "Magneto",
+      "Mystique",
+      "Vuk"
+    ],
+    "color": "#dc784c",
+    "wikiTitle": "Dark_Phoenix_(film)",
+    "source": "https://en.wikipedia.org/wiki/Dark_Phoenix_(film)",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "new-mutants",
+    "title": "Los nuevos mutantes",
+    "originalTitle": "The New Mutants",
+    "year": 2020,
+    "phase": 0,
+    "universe": "xmen",
+    "saga": "Nuevos mutantes",
+    "chronology": 2020,
+    "era": "Época no precisada",
+    "tagline": "El miedo también tiene superpoderes.",
+    "synopsis": "Cinco adolescentes mutantes permanecen aislados en una instalación que promete ayudarlos a controlar sus poderes. Dani descubre que las pesadillas de sus compañeros cobran forma y que el centro oculta un propósito mucho más oscuro. Para escapar, deberán confiar entre sí y enfrentarse a sus propios traumas.",
+    "moments": [
+      "Dani llega al centro dirigido por la doctora Reyes.",
+      "El grupo descubre su conexión con la corporación Essex.",
+      "Los jóvenes se unen contra el Oso Demonio y abandonan la instalación."
+    ],
+    "connection": "Es una historia lateral de la franquicia X-Men; su fecha y su encaje exacto entre las otras películas no están fijados.",
+    "characters": [
+      "Dani Moonstar",
+      "Rahne Sinclair",
+      "Illyana Rasputin",
+      "Sam Guthrie",
+      "Roberto da Costa"
+    ],
+    "color": "#719398",
+    "wikiTitle": "The_New_Mutants_(film)",
+    "source": "https://en.wikipedia.org/wiki/The_New_Mutants_(film)",
+    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
+  },
+  {
+    "id": "spider-man-2002",
+    "title": "Spider-Man",
+    "originalTitle": "Spider-Man",
+    "year": 2002,
+    "phase": 0,
+    "universe": "spiderman",
+    "saga": "Spider-Man · Sam Raimi",
+    "chronology": 2002,
+    "era": "Inicio de la trilogía Raimi",
+    "tagline": "Un gran poder cambia una vida.",
+    "synopsis": "Peter Parker recibe habilidades arácnidas tras la picadura de una araña alterada. Su primera reacción es aprovecharlas para sí mismo, hasta que una tragedia familiar le enseña el coste de la indiferencia. Mientras aprende a ser Spider-Man, Norman Osborn se convierte en el peligroso Duende Verde.",
+    "moments": [
+      "La muerte del tío Ben cambia las prioridades de Peter.",
+      "Norman Osborn descubre la identidad de Spider-Man.",
+      "Peter vence al Duende, pero pierde la confianza de Harry."
+    ],
+    "connection": "Inicia la trilogía de Tobey Maguire; esta versión de Peter reaparece en No Way Home.",
+    "characters": [
+      "Peter Parker",
+      "Mary Jane Watson",
+      "Norman Osborn",
+      "Harry Osborn",
+      "Tía May"
+    ],
+    "color": "#d74646",
+    "wikiTitle": "Spider-Man_(2002_film)",
+    "source": "https://en.wikipedia.org/wiki/Spider-Man_(2002_film)",
+    "chronologyNote": "Fechas narrativas orientativas; esta continuidad es independiente del MCU."
+  },
+  {
+    "id": "spider-man-2",
+    "title": "Spider-Man 2",
+    "originalTitle": "Spider-Man 2",
+    "year": 2004,
+    "phase": 0,
+    "universe": "spiderman",
+    "saga": "Spider-Man · Sam Raimi",
+    "chronology": 2004,
+    "era": "Después de Spider-Man",
+    "tagline": "Ser un héroe también exige renunciar.",
+    "synopsis": "Peter no consigue equilibrar sus estudios, su trabajo y su relación con Mary Jane. Sus dudas afectan a sus poderes justo cuando un experimento transforma a Otto Octavius en Doctor Octopus. La ciudad necesita a Spider-Man, pero Peter debe decidir qué significa aceptar esa responsabilidad sin perderse a sí mismo.",
+    "moments": [
+      "Un accidente fusiona los brazos mecánicos con Octavius.",
+      "Peter abandona temporalmente su traje.",
+      "Otto recupera el control y se sacrifica para detener su reactor."
+    ],
+    "connection": "Mary Jane descubre la verdad; Harry encuentra el legado del Duende y prepara el conflicto de Spider-Man 3.",
+    "characters": [
+      "Peter Parker",
+      "Mary Jane Watson",
+      "Otto Octavius",
+      "Harry Osborn",
+      "Tía May"
+    ],
+    "color": "#d58c49",
+    "wikiTitle": "Spider-Man_2",
+    "source": "https://en.wikipedia.org/wiki/Spider-Man_2",
+    "chronologyNote": "Fechas narrativas orientativas; esta continuidad es independiente del MCU."
+  },
+  {
+    "id": "spider-man-3",
+    "title": "Spider-Man 3",
+    "originalTitle": "Spider-Man 3",
+    "year": 2007,
+    "phase": 0,
+    "universe": "spiderman",
+    "saga": "Spider-Man · Sam Raimi",
+    "chronology": 2007,
+    "era": "Final de la trilogía Raimi",
+    "tagline": "Tu peor enemigo puede ser interior.",
+    "synopsis": "Un simbionte extraterrestre amplifica los poderes y la arrogancia de Peter. Mientras Harry busca vengar a su padre, la aparición de Sandman reabre las heridas de la muerte del tío Ben. Peter debe desprenderse de la rabia que alimenta su nuevo traje antes de perder a quienes quiere.",
+    "moments": [
+      "Peter adopta el traje negro y se vuelve más agresivo.",
+      "El simbionte se une a Eddie Brock y crea a Venom.",
+      "Harry ayuda a Peter y muere durante la batalla final."
+    ],
+    "connection": "Concluye la trilogía Raimi; sus personajes vuelven a conectar con el multiverso en No Way Home.",
+    "characters": [
+      "Peter Parker",
+      "Mary Jane Watson",
+      "Harry Osborn",
+      "Sandman",
+      "Eddie Brock"
+    ],
+    "color": "#747b94",
+    "wikiTitle": "Spider-Man_3",
+    "source": "https://en.wikipedia.org/wiki/Spider-Man_3",
+    "chronologyNote": "Fechas narrativas orientativas; esta continuidad es independiente del MCU."
+  },
+  {
+    "id": "amazing-spider-man",
+    "title": "The Amazing Spider-Man",
+    "originalTitle": "The Amazing Spider-Man",
+    "year": 2012,
+    "phase": 0,
+    "universe": "spiderman",
+    "saga": "Spider-Man · Marc Webb",
+    "chronology": 2012,
+    "era": "Inicio de la saga Webb",
+    "tagline": "Una nueva mirada bajo la máscara.",
+    "synopsis": "Peter investiga la desaparición de sus padres y entra en contacto con Oscorp. Tras obtener poderes arácnidos, desarrolla una relación con Gwen Stacy y ayuda al científico Curt Connors. El intento de regenerar un brazo convierte a Connors en el Lagarto y amenaza con transformar a toda Nueva York.",
+    "moments": [
+      "Peter encuentra pistas sobre el trabajo de su padre.",
+      "Connors se transforma en el Lagarto.",
+      "El capitán Stacy muere y pide a Peter que proteja a Gwen alejándose."
+    ],
+    "connection": "Reinicia Spider-Man con Andrew Garfield y deja abierta la investigación sobre Oscorp y la familia Parker.",
+    "characters": [
+      "Peter Parker",
+      "Gwen Stacy",
+      "Curt Connors",
+      "George Stacy",
+      "Tía May"
+    ],
+    "color": "#5a9bc6",
+    "wikiTitle": "The_Amazing_Spider-Man_(film)",
+    "source": "https://en.wikipedia.org/wiki/The_Amazing_Spider-Man_(film)",
+    "chronologyNote": "Fechas narrativas orientativas; esta continuidad es independiente del MCU."
+  },
+  {
+    "id": "amazing-spider-man-2",
+    "title": "The Amazing Spider-Man 2",
+    "originalTitle": "The Amazing Spider-Man 2",
+    "year": 2014,
+    "phase": 0,
+    "universe": "spiderman",
+    "saga": "Spider-Man · Marc Webb",
+    "chronology": 2014,
+    "era": "Después de The Amazing Spider-Man",
+    "tagline": "El amor no detiene todas las caídas.",
+    "synopsis": "Peter intenta sostener su relación con Gwen mientras investiga el trabajo de su padre. Max Dillon obtiene poderes eléctricos y Harry Osborn busca una cura que cree encontrar en Spider-Man. La presión de ambos conflictos conduce a una batalla que cambia para siempre la vida de Peter.",
+    "moments": [
+      "Max Dillon se convierte en Electro.",
+      "Harry utiliza tecnología de Oscorp y se transforma en el Duende.",
+      "Gwen muere y Peter debe aprender a continuar."
+    ],
+    "connection": "La pérdida de Gwen define al Peter de Andrew Garfield cuando regresa en No Way Home.",
+    "characters": [
+      "Peter Parker",
+      "Gwen Stacy",
+      "Harry Osborn",
+      "Electro",
+      "Tía May"
+    ],
+    "color": "#58a5d0",
+    "wikiTitle": "The_Amazing_Spider-Man_2",
+    "source": "https://en.wikipedia.org/wiki/The_Amazing_Spider-Man_2",
+    "chronologyNote": "Fechas narrativas orientativas; esta continuidad es independiente del MCU."
+  },
+  {
+    "id": "into-spider-verse",
+    "title": "Spider-Man: Un nuevo universo",
+    "originalTitle": "Spider-Man: Into the Spider-Verse",
+    "year": 2018,
+    "phase": 0,
+    "universe": "spiderverse",
+    "saga": "Spider-Verse",
+    "chronology": 2018,
+    "era": "Tierra de Miles Morales",
+    "tagline": "Cualquiera puede llevar la máscara.",
+    "synopsis": "Miles Morales recibe poderes arácnidos y presencia la muerte del Spider-Man de su mundo. Un experimento de Kingpin trae a Nueva York a héroes de otras realidades. Para devolverlos a casa y salvar a su ciudad, Miles debe dejar de imitar a los demás y descubrir su propia manera de ser Spider-Man.",
+    "moments": [
+      "El colisionador reúne a varios héroes arácnidos.",
+      "Miles descubre que su tío Aaron es el Merodeador.",
+      "Acepta sus poderes y detiene a Kingpin."
+    ],
+    "connection": "Presenta a Miles, Gwen y el multiverso animado; sus vínculos continúan en Across the Spider-Verse.",
+    "characters": [
+      "Miles Morales",
+      "Gwen Stacy",
+      "Peter B. Parker",
+      "Kingpin",
+      "Aaron Davis"
+    ],
+    "color": "#d94b79",
+    "wikiTitle": "Spider-Man:_Into_the_Spider-Verse",
+    "source": "https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse",
+    "chronologyNote": "Fechas narrativas orientativas; esta continuidad es independiente del MCU."
+  },
+  {
+    "id": "across-spider-verse",
+    "title": "Spider-Man: A través del Spider-Verso",
+    "originalTitle": "Spider-Man: Across the Spider-Verse",
+    "year": 2023,
+    "phase": 0,
+    "universe": "spiderverse",
+    "saga": "Spider-Verse",
+    "chronology": 2019,
+    "era": "Después de Un nuevo universo",
+    "tagline": "Nadie debería escribir tu destino.",
+    "synopsis": "Miles vuelve a encontrarse con Gwen y descubre una organización de héroes arácnidos que protege el multiverso. Miguel O’Hara considera inevitables ciertas tragedias, pero Miles se niega a aceptar ese destino. Mientras la Mancha se vuelve más peligrosa, su intento de volver a casa lo lleva a la realidad equivocada.",
+    "moments": [
+      "La Mancha convierte su resentimiento en una amenaza dimensional.",
+      "Miles rechaza el sacrificio que Miguel considera necesario.",
+      "Acaba en la Tierra-42, donde otra versión suya es el Merodeador."
+    ],
+    "connection": "Termina con una historia abierta que prepara Beyond the Spider-Verse; esa secuela no forma parte de los resúmenes estrenados.",
+    "characters": [
+      "Miles Morales",
+      "Gwen Stacy",
+      "Miguel O’Hara",
+      "La Mancha",
+      "Hobie Brown"
+    ],
+    "color": "#ab68dd",
+    "wikiTitle": "Spider-Man:_Across_the_Spider-Verse",
+    "source": "https://en.wikipedia.org/wiki/Spider-Man:_Across_the_Spider-Verse",
+    "chronologyNote": "Fechas narrativas orientativas; esta continuidad es independiente del MCU."
+  },
+  {
+    "id": "venom",
+    "title": "Venom",
+    "originalTitle": "Venom",
+    "year": 2018,
+    "phase": 0,
+    "universe": "sony",
+    "saga": "Venom",
+    "chronology": 2018,
+    "era": "Inicio de la saga Venom",
+    "tagline": "Dos voces dentro del mismo héroe.",
+    "synopsis": "El periodista Eddie Brock investiga a una corporación que experimenta con organismos extraterrestres. Uno de esos simbiontes se une a él y le concede una fuerza brutal a cambio de compartir su cuerpo. Eddie y Venom deben aprender a colaborar para impedir una invasión que su propio anfitrión ha ayudado a descubrir.",
+    "moments": [
+      "Eddie se convierte en el huésped de Venom.",
+      "La Fundación Vida intenta traer más simbiontes a la Tierra.",
+      "Eddie y Venom detienen a Riot."
+    ],
+    "connection": "Inicia la relación entre Eddie y Venom y presenta a Cletus Kasady para la siguiente película.",
+    "characters": [
+      "Eddie Brock",
+      "Venom",
+      "Anne Weying",
+      "Carlton Drake",
+      "Riot"
+    ],
+    "color": "#718591",
+    "wikiTitle": "Venom_(2018_film)",
+    "source": "https://en.wikipedia.org/wiki/Venom_(2018_film)",
+    "chronologyNote": "Las películas de Sony no forman una cronología narrativa única; el orden de cada saga se interpreta por separado."
+  },
+  {
+    "id": "venom-carnage",
+    "title": "Venom: Carnage liberado",
+    "originalTitle": "Venom: Let There Be Carnage",
+    "year": 2021,
+    "phase": 0,
+    "universe": "sony",
+    "saga": "Venom",
+    "chronology": 2021,
+    "era": "Después de Venom",
+    "tagline": "La convivencia puede ser monstruosa.",
+    "synopsis": "Eddie intenta convivir con Venom mientras entrevista al asesino Cletus Kasady. Un encuentro entre ambos da origen a Carnage, un simbionte que comparte la violencia de su huésped. Separados por sus propias discusiones, Eddie y Venom deben reconciliarse para frenar a una amenaza que los supera.",
+    "moments": [
+      "Kasady obtiene un simbionte y escapa de prisión.",
+      "Eddie y Venom se separan por sus desacuerdos.",
+      "Se reúnen para enfrentar a Carnage y Shriek."
+    ],
+    "connection": "La escena final desplaza a Eddie al MCU; No Way Home muestra su regreso y deja un fragmento del simbionte.",
+    "characters": [
+      "Eddie Brock",
+      "Venom",
+      "Cletus Kasady",
+      "Carnage",
+      "Shriek"
+    ],
+    "color": "#b84746",
+    "wikiTitle": "Venom:_Let_There_Be_Carnage",
+    "source": "https://en.wikipedia.org/wiki/Venom:_Let_There_Be_Carnage",
+    "chronologyNote": "Las películas de Sony no forman una cronología narrativa única; el orden de cada saga se interpreta por separado."
+  },
+  {
+    "id": "morbius",
+    "title": "Morbius",
+    "originalTitle": "Morbius",
+    "year": 2022,
+    "phase": 0,
+    "universe": "sony",
+    "saga": "Universo Sony · Morbius",
+    "chronology": 2022,
+    "era": "Continuidad de Sony",
+    "tagline": "La cura despierta una nueva hambre.",
+    "synopsis": "Michael Morbius mezcla su investigación médica con ADN de murciélago para combatir una enfermedad sanguínea. El tratamiento funciona, pero lo convierte en un ser que necesita sangre humana. Su amigo Milo elige abrazar esa transformación, obligando a Michael a confrontar las consecuencias de una cura que no sabe controlar.",
+    "moments": [
+      "El experimento concede a Michael habilidades vampíricas.",
+      "Milo toma el tratamiento y comienza a matar.",
+      "Michael detiene a Milo, pero no resuelve su propia transformación."
+    ],
+    "connection": "Es una historia del universo de Sony; la escena del Buitre sugiere una conexión multiversal que no queda desarrollada.",
+    "characters": [
+      "Michael Morbius",
+      "Milo",
+      "Martine Bancroft",
+      "Emil Nicholas",
+      "Adrian Toomes"
+    ],
+    "color": "#8b79bd",
+    "wikiTitle": "Morbius_(film)",
+    "source": "https://en.wikipedia.org/wiki/Morbius_(film)",
+    "chronologyNote": "Las películas de Sony no forman una cronología narrativa única; el orden de cada saga se interpreta por separado."
+  },
+  {
+    "id": "madame-web",
+    "title": "Madame Web",
+    "originalTitle": "Madame Web",
+    "year": 2024,
+    "phase": 0,
+    "universe": "sony",
+    "saga": "Universo Sony · Madame Web",
+    "chronology": 2003,
+    "era": "2003",
+    "tagline": "Ver el futuro no significa aceptarlo.",
+    "synopsis": "La paramédica Cassandra Webb empieza a experimentar visiones tras un accidente. Sus poderes la conectan con tres jóvenes perseguidas por Ezekiel Sims, un hombre que teme morir a manos de ellas. Cassandra investiga el pasado de su madre para entender sus capacidades y alterar el futuro que parece inevitable.",
+    "moments": [
+      "Cassandra descubre que puede anticipar acontecimientos.",
+      "Protege a Julia, Anya y Mattie de Ezekiel.",
+      "Aprende a usar sus visiones y derrota a su perseguidor."
+    ],
+    "connection": "Presenta una rama independiente de personajes arácnidos; las futuras identidades heroicas de las jóvenes aparecen como visiones.",
+    "characters": [
+      "Cassandra Webb",
+      "Julia Cornwall",
+      "Anya Corazon",
+      "Mattie Franklin",
+      "Ezekiel Sims"
+    ],
+    "color": "#bd5263",
+    "wikiTitle": "Madame_Web_(film)",
+    "source": "https://en.wikipedia.org/wiki/Madame_Web_(film)",
+    "chronologyNote": "Las películas de Sony no forman una cronología narrativa única; el orden de cada saga se interpreta por separado."
+  },
+  {
+    "id": "venom-last-dance",
+    "title": "Venom: El último baile",
+    "originalTitle": "Venom: The Last Dance",
+    "year": 2024,
+    "phase": 0,
+    "universe": "sony",
+    "saga": "Venom",
+    "chronology": 2024,
+    "era": "Después de Carnage liberado",
+    "tagline": "El final exige soltar a alguien.",
+    "synopsis": "Eddie y Venom son perseguidos por fuerzas militares y criaturas enviadas por Knull, el creador de los simbiontes. Su vínculo contiene la clave capaz de liberar a esa entidad. La huida los conduce a un laboratorio secreto, donde deben elegir entre su supervivencia compartida y la seguridad del mundo.",
+    "moments": [
+      "Los cazadores de Knull rastrean el vínculo de Eddie y Venom.",
+      "El enfrentamiento alcanza una instalación militar secreta.",
+      "Venom se sacrifica para destruir a los cazadores."
+    ],
+    "connection": "Cierra la trilogía de Eddie Brock con una despedida y deja abierta la amenaza de Knull.",
+    "characters": [
+      "Eddie Brock",
+      "Venom",
+      "Rex Strickland",
+      "Teddy Payne",
+      "Knull"
+    ],
+    "color": "#4aa6b6",
+    "wikiTitle": "Venom:_The_Last_Dance",
+    "source": "https://en.wikipedia.org/wiki/Venom:_The_Last_Dance",
+    "chronologyNote": "Las películas de Sony no forman una cronología narrativa única; el orden de cada saga se interpreta por separado."
+  },
+  {
+    "id": "kraven",
+    "title": "Kraven el Cazador",
+    "originalTitle": "Kraven the Hunter",
+    "year": 2024,
+    "phase": 0,
+    "universe": "sony",
+    "saga": "Universo Sony · Kraven",
+    "chronology": 2024,
+    "era": "Época contemporánea",
+    "tagline": "El depredador nace de una familia.",
+    "synopsis": "Sergei Kravinoff rompe con su padre, un criminal que entiende la vida como una lucha entre cazadores y presas. Tras una experiencia que transforma su cuerpo, se convierte en un vigilante de capacidades animales. El secuestro de su hermano lo obliga a volver al mundo violento del que intentó escapar.",
+    "moments": [
+      "Sergei sobrevive al ataque de un león y obtiene poderes.",
+      "Persigue a quienes han secuestrado a Dmitri.",
+      "La caída de Rhino y las decisiones familiares cambian su relación con Dmitri."
+    ],
+    "connection": "Es un origen autónomo de Kraven dentro de las adaptaciones de Sony; no incluye un encuentro con Spider-Man.",
+    "characters": [
+      "Sergei Kravinoff",
+      "Dmitri Kravinoff",
+      "Nikolai Kravinoff",
+      "Calypso",
+      "Rhino"
+    ],
+    "color": "#b5864c",
+    "wikiTitle": "Kraven_the_Hunter_(film)",
+    "source": "https://en.wikipedia.org/wiki/Kraven_the_Hunter_(film)",
+    "chronologyNote": "Las películas de Sony no forman una cronología narrativa única; el orden de cada saga se interpreta por separado."
+  },
+  {
+    "id": "blade",
+    "title": "Blade",
+    "originalTitle": "Blade",
+    "year": 1998,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Blade",
+    "chronology": 1998,
+    "era": "Inicio de la trilogía Blade",
+    "tagline": "La noche tiene su propio cazador.",
+    "synopsis": "Blade nació con las ventajas de los vampiros y sin muchas de sus debilidades. Con ayuda de Whistler, combate a una sociedad vampírica que opera en secreto. Deacon Frost quiere romper el viejo orden mediante un ritual, y la sangre de Blade es la pieza que necesita para completarlo.",
+    "moments": [
+      "Karen descubre el mundo vampírico tras ser atacada.",
+      "Frost prepara un ritual para encarnar al dios de la sangre.",
+      "Blade utiliza un anticoagulante para derrotarlo."
+    ],
+    "connection": "Inicia la trilogía de Wesley Snipes; su Blade reaparece como personaje legado en Deadpool & Wolverine.",
+    "characters": [
+      "Blade",
+      "Abraham Whistler",
+      "Karen Jenson",
+      "Deacon Frost"
+    ],
+    "color": "#ae3543",
+    "wikiTitle": "Blade_(film)",
+    "source": "https://en.wikipedia.org/wiki/Blade_(film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "blade-2",
+    "title": "Blade II",
+    "originalTitle": "Blade II",
+    "year": 2002,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Blade",
+    "chronology": 2002,
+    "era": "Después de Blade",
+    "tagline": "A veces debes aliarte con monstruos.",
+    "synopsis": "Una nueva cepa de vampiros llamada Reapers se alimenta tanto de humanos como de vampiros. Blade acepta una alianza con sus enemigos para detenerla y dirige a una unidad entrenada para matarlo. La investigación descubre que el brote es el resultado de una ambición que la élite vampírica quiere ocultar.",
+    "moments": [
+      "Blade recupera a Whistler y se une al Bloodpack.",
+      "Nomak revela la existencia de experimentos vampíricos.",
+      "Blade derrota a Nomak y pierde a Nyssa."
+    ],
+    "connection": "Continúa la guerra de Blade y Whistler contra los vampiros, ahora marcada por traiciones dentro de ambos bandos.",
+    "characters": [
+      "Blade",
+      "Whistler",
+      "Nyssa",
+      "Jared Nomak",
+      "Reinhardt"
+    ],
+    "color": "#719564",
+    "wikiTitle": "Blade_II",
+    "source": "https://en.wikipedia.org/wiki/Blade_II",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "blade-trinity",
+    "title": "Blade: Trinity",
+    "originalTitle": "Blade: Trinity",
+    "year": 2004,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Blade",
+    "chronology": 2004,
+    "era": "Final de la trilogía Blade",
+    "tagline": "La leyenda original vuelve a despertar.",
+    "synopsis": "Los vampiros incriminan a Blade ante las autoridades mientras despiertan a Drake, el origen de su especie. Separado de Whistler, Blade se une a los Nightstalkers, una nueva generación de cazadores. Juntos buscan convertir la sangre del enemigo en un arma capaz de acabar con la amenaza vampírica.",
+    "moments": [
+      "La persecución policial destruye el refugio de Blade.",
+      "Abigail Whistler y Hannibal King se incorporan a la lucha.",
+      "El virus Daystar se libera durante el combate contra Drake."
+    ],
+    "connection": "Cierra la trilogía original e introduce a los Nightstalkers como aliados de Blade.",
+    "characters": [
+      "Blade",
+      "Abigail Whistler",
+      "Hannibal King",
+      "Drake",
+      "Danica Talos"
+    ],
+    "color": "#b5474f",
+    "wikiTitle": "Blade:_Trinity",
+    "source": "https://en.wikipedia.org/wiki/Blade:_Trinity",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "fantastic-four-2005",
+    "title": "Los 4 Fantásticos",
+    "originalTitle": "Fantastic Four",
+    "year": 2005,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Fantastic Four · Tim Story",
+    "chronology": 2005,
+    "era": "Inicio de la saga de 2005",
+    "tagline": "Una familia transformada por el cosmos.",
+    "synopsis": "Una misión espacial expone a Reed Richards, Sue Storm, Johnny Storm y Ben Grimm a una nube de energía. Sus cuerpos cambian y sus vidas pasan a ser públicas. Mientras intentan aceptar sus nuevas identidades, Victor von Doom transforma su resentimiento y sus propios poderes en una amenaza para todos.",
+    "moments": [
+      "La radiación cósmica otorga poderes al equipo.",
+      "Ben lucha con su transformación permanente en la Cosa.",
+      "Los cuatro unen sus habilidades para detener a Doom."
+    ],
+    "connection": "Presenta la familia fantástica de esta continuidad; sus aventuras siguen en Rise of the Silver Surfer.",
+    "characters": [
+      "Reed Richards",
+      "Sue Storm",
+      "Johnny Storm",
+      "Ben Grimm",
+      "Victor von Doom"
+    ],
+    "color": "#4b9ac8",
+    "wikiTitle": "Fantastic_Four_(2005_film)",
+    "source": "https://en.wikipedia.org/wiki/Fantastic_Four_(2005_film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "silver-surfer",
+    "title": "Los 4 Fantásticos y Silver Surfer",
+    "originalTitle": "Fantastic Four: Rise of the Silver Surfer",
+    "year": 2007,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Fantastic Four · Tim Story",
+    "chronology": 2007,
+    "era": "Después de Los 4 Fantásticos",
+    "tagline": "El universo viene a cobrar su deuda.",
+    "synopsis": "La boda de Reed y Sue se interrumpe cuando un visitante plateado provoca fenómenos extremos alrededor del planeta. El equipo descubre que Silver Surfer prepara la llegada de Galactus. Doom intenta aprovechar la crisis, mientras Sue busca al ser que aún puede elegir detrás del heraldo cósmico.",
+    "moments": [
+      "Silver Surfer anuncia una amenaza planetaria.",
+      "Doom roba la tabla para apropiarse de su poder.",
+      "El Surfer se rebela contra Galactus para salvar la Tierra."
+    ],
+    "connection": "Amplía esta saga hacia el cosmos y cierra la etapa cinematográfica iniciada en 2005.",
+    "characters": [
+      "Reed Richards",
+      "Sue Storm",
+      "Johnny Storm",
+      "Ben Grimm",
+      "Silver Surfer"
+    ],
+    "color": "#8badd1",
+    "wikiTitle": "Fantastic_Four:_Rise_of_the_Silver_Surfer",
+    "source": "https://en.wikipedia.org/wiki/Fantastic_Four:_Rise_of_the_Silver_Surfer",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "fantastic-four-2015",
+    "title": "Los 4 Fantásticos (2015)",
+    "originalTitle": "Fantastic Four",
+    "year": 2015,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Fantastic Four · Josh Trank",
+    "chronology": 2015,
+    "era": "Continuidad independiente",
+    "tagline": "Cruzar el límite transforma para siempre.",
+    "synopsis": "Un grupo de jóvenes científicos construye un dispositivo para viajar a otra dimensión. Una expedición precipitada termina en un accidente que altera sus cuerpos y deja a Victor atrás. Cuando las autoridades quieren convertirlos en armas, los supervivientes deben reunirse y detener la amenaza surgida del mundo que descubrieron.",
+    "moments": [
+      "El viaje a la Dimensión Cero termina en una catástrofe.",
+      "Los supervivientes son estudiados por el ejército.",
+      "El equipo combate a un Victor transformado."
+    ],
+    "connection": "Es un reinicio independiente de las películas de 2005 y 2007 y de The Fantastic Four: First Steps.",
+    "characters": [
+      "Reed Richards",
+      "Sue Storm",
+      "Johnny Storm",
+      "Ben Grimm",
+      "Victor von Doom"
+    ],
+    "color": "#718b9c",
+    "wikiTitle": "Fantastic_Four_(2015_film)",
+    "source": "https://en.wikipedia.org/wiki/Fantastic_Four_(2015_film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "hulk-2003",
+    "title": "Hulk",
+    "originalTitle": "Hulk",
+    "year": 2003,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Hulk · Ang Lee",
+    "chronology": 2003,
+    "era": "Continuidad independiente",
+    "tagline": "La rabia recuerda lo que olvidaste.",
+    "synopsis": "Una exposición a radiación gamma activa en Bruce Banner una transformación ligada a los experimentos de su padre. Perseguido por el ejército, Bruce intenta entender los recuerdos reprimidos que alimentan su ira. Betty Ross se convierte en su principal vínculo humano mientras una amenaza familiar emerge del pasado.",
+    "moments": [
+      "Un accidente de laboratorio desencadena la primera transformación.",
+      "David Banner revela sus experimentos y obtiene poderes absorbentes.",
+      "Bruce confronta a su padre y termina ocultándose en Sudamérica."
+    ],
+    "connection": "Es una adaptación independiente dirigida por Ang Lee; The Incredible Hulk del MCU presenta otra continuidad.",
+    "characters": [
+      "Bruce Banner",
+      "Betty Ross",
+      "David Banner",
+      "Thaddeus Ross",
+      "Glenn Talbot"
+    ],
+    "color": "#76a052",
+    "wikiTitle": "Hulk_(film)",
+    "source": "https://en.wikipedia.org/wiki/Hulk_(film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "daredevil-2003",
+    "title": "Daredevil",
+    "originalTitle": "Daredevil",
+    "year": 2003,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Daredevil y Elektra",
+    "chronology": 2003,
+    "era": "Antes de Elektra",
+    "tagline": "La justicia también escucha en la oscuridad.",
+    "synopsis": "Ciego desde niño, Matt Murdock utiliza sus sentidos extraordinarios como abogado y vigilante de Hell’s Kitchen. Su relación con Elektra lo enfrenta a la red criminal de Kingpin y al asesino Bullseye. Entre la venganza y la justicia, Matt debe decidir qué límites está dispuesto a conservar.",
+    "moments": [
+      "Matt conoce a Elektra mientras investiga a Kingpin.",
+      "Bullseye asesina al padre de Elektra y después la hiere mortalmente.",
+      "Daredevil derrota a Kingpin y decide no matarlo."
+    ],
+    "connection": "La historia de Elektra continúa en su película de 2005; esta versión no es la del Daredevil del MCU.",
+    "characters": [
+      "Matt Murdock",
+      "Elektra Natchios",
+      "Kingpin",
+      "Bullseye",
+      "Foggy Nelson"
+    ],
+    "color": "#bb4149",
+    "wikiTitle": "Daredevil_(film)",
+    "source": "https://en.wikipedia.org/wiki/Daredevil_(film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "elektra",
+    "title": "Elektra",
+    "originalTitle": "Elektra",
+    "year": 2005,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Daredevil y Elektra",
+    "chronology": 2005,
+    "era": "Después de Daredevil",
+    "tagline": "Una asesina puede elegir proteger.",
+    "synopsis": "Resucitada tras su muerte, Elektra trabaja como asesina hasta que recibe el encargo de matar a un padre y a su hija. En lugar de cumplirlo, decide protegerlos de la Mano. La joven Abby resulta ser el centro de una disputa que obliga a Elektra a enfrentar sus recuerdos y recuperar su humanidad.",
+    "moments": [
+      "Elektra rechaza matar a Mark y Abby.",
+      "La Mano persigue a la niña por sus capacidades especiales.",
+      "Elektra derrota a Kirigi y salva a Abby."
+    ],
+    "connection": "Continúa la versión de Jennifer Garner; el personaje reaparece años después en Deadpool & Wolverine.",
+    "characters": [
+      "Elektra Natchios",
+      "Abby Miller",
+      "Mark Miller",
+      "Stick",
+      "Kirigi"
+    ],
+    "color": "#c84d58",
+    "wikiTitle": "Elektra_(2005_film)",
+    "source": "https://en.wikipedia.org/wiki/Elektra_(2005_film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "punisher-1989",
+    "title": "The Punisher (1989)",
+    "originalTitle": "The Punisher",
+    "year": 1989,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Punisher · Dolph Lundgren",
+    "chronology": 1989,
+    "era": "Continuidad independiente",
+    "tagline": "Una guerra personal bajo la ciudad.",
+    "synopsis": "La muerte de su familia convierte al antiguo policía Frank Castle en un ejecutor clandestino. Su campaña contra el crimen debilita a la mafia, pero abre paso a una organización aún más despiadada. Cuando secuestran a los hijos de los mafiosos, Frank debe aliarse con un viejo enemigo para rescatarlos.",
+    "moments": [
+      "Frank libra una guerra secreta contra la mafia.",
+      "La Yakuza secuestra a los hijos de sus rivales.",
+      "Castle rescata a los niños y vuelve a su vida clandestina."
+    ],
+    "connection": "Es la primera adaptación cinematográfica del personaje y no comparte continuidad con las versiones de 2004 o 2008.",
+    "characters": [
+      "Frank Castle",
+      "Jake Berkowitz",
+      "Gianni Franco",
+      "Lady Tanaka"
+    ],
+    "color": "#939aa4",
+    "wikiTitle": "The_Punisher_(1989_film)",
+    "source": "https://en.wikipedia.org/wiki/The_Punisher_(1989_film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "punisher-2004",
+    "title": "The Punisher (2004)",
+    "originalTitle": "The Punisher",
+    "year": 2004,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Punisher · Thomas Jane",
+    "chronology": 2004,
+    "era": "Continuidad independiente",
+    "tagline": "La pérdida convierte la justicia en venganza.",
+    "synopsis": "Después de una operación encubierta, Frank Castle y su familia se convierten en objetivo del criminal Howard Saint. Frank sobrevive a la masacre y prepara una venganza metódica. Mientras sus vecinos intentan acercarse a él, desmantela desde dentro la confianza, el dinero y la familia de su enemigo.",
+    "moments": [
+      "Saint ordena el asesinato de la familia Castle.",
+      "Frank manipula a Saint para enfrentar a sus propios aliados.",
+      "Destruye el imperio de Saint y adopta la identidad del Punisher."
+    ],
+    "connection": "Reinicia al personaje con Thomas Jane; Punisher: War Zone vuelve a empezar con otra continuidad.",
+    "characters": [
+      "Frank Castle",
+      "Howard Saint",
+      "Joan",
+      "Quentin Glass",
+      "Dave"
+    ],
+    "color": "#a06d55",
+    "wikiTitle": "The_Punisher_(2004_film)",
+    "source": "https://en.wikipedia.org/wiki/The_Punisher_(2004_film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "punisher-war-zone",
+    "title": "Punisher: Zona de guerra",
+    "originalTitle": "Punisher: War Zone",
+    "year": 2008,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Punisher · Ray Stevenson",
+    "chronology": 2008,
+    "era": "Continuidad independiente",
+    "tagline": "La violencia deja un rostro nuevo.",
+    "synopsis": "Frank Castle persigue al mafioso Billy Russoti y lo deja terriblemente desfigurado. Convertido en Jigsaw, Russoti reúne criminales para vengarse. La muerte accidental de un agente encubierto obliga a Frank a confrontar el coste de su cruzada y a proteger a la familia que él mismo ha dejado vulnerable.",
+    "moments": [
+      "Russoti sobrevive al ataque y se convierte en Jigsaw.",
+      "Frank descubre que ha matado a un agente infiltrado.",
+      "Rescata a la familia del agente y derrota a Jigsaw."
+    ],
+    "connection": "Es un reinicio autónomo de Punisher, con un tono más violento y sin continuidad con la película de 2004.",
+    "characters": [
+      "Frank Castle",
+      "Billy Russoti",
+      "Microchip",
+      "Angela Donatelli",
+      "Loony Bin Jim"
+    ],
+    "color": "#a94547",
+    "wikiTitle": "Punisher:_War_Zone",
+    "source": "https://en.wikipedia.org/wiki/Punisher:_War_Zone",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "ghost-rider",
+    "title": "Ghost Rider",
+    "originalTitle": "Ghost Rider",
+    "year": 2007,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Ghost Rider · Nicolas Cage",
+    "chronology": 2007,
+    "era": "Inicio de la saga Ghost Rider",
+    "tagline": "Todo pacto termina pasando factura.",
+    "synopsis": "Johnny Blaze vende su alma para salvar a su padre y años después se convierte en un famoso motociclista. El pacto lo obliga a transformarse en Ghost Rider cuando Blackheart amenaza con conquistar el mundo. Johnny intenta proteger a Roxanne y encontrar una forma de usar su maldición contra quienes la controlan.",
+    "moments": [
+      "Mephistopheles reclama la deuda de Johnny.",
+      "Blackheart busca las almas del contrato de San Venganza.",
+      "Johnny lo derrota y decide conservar sus poderes para desafiar a Mephistopheles."
+    ],
+    "connection": "Establece la maldición de Johnny; Spirit of Vengeance retoma al personaje con una interpretación renovada de sus reglas.",
+    "characters": [
+      "Johnny Blaze",
+      "Roxanne Simpson",
+      "Blackheart",
+      "Mephistopheles",
+      "Carter Slade"
+    ],
+    "color": "#df853b",
+    "wikiTitle": "Ghost_Rider_(2007_film)",
+    "source": "https://en.wikipedia.org/wiki/Ghost_Rider_(2007_film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "ghost-rider-spirit",
+    "title": "Ghost Rider: Espíritu de venganza",
+    "originalTitle": "Ghost Rider: Spirit of Vengeance",
+    "year": 2011,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Ghost Rider · Nicolas Cage",
+    "chronology": 2011,
+    "era": "Después de Ghost Rider",
+    "tagline": "La maldición busca una segunda oportunidad.",
+    "synopsis": "Johnny se esconde en Europa y lucha por contener al espíritu que lo posee. Un monje le ofrece liberarlo si rescata a Danny, un niño destinado a convertirse en huésped del diablo. La misión le obliga a entender el origen de su poder y a decidir si puede transformarlo en algo distinto.",
+    "moments": [
+      "Moreau pide a Johnny que proteja a Danny.",
+      "Roarke intenta usar al niño como nuevo cuerpo.",
+      "Johnny vuelve a convertirse en Rider para detener el ritual."
+    ],
+    "connection": "Es la segunda película de Nicolas Cage como Johnny Blaze, separada de las versiones televisivas del MCU.",
+    "characters": [
+      "Johnny Blaze",
+      "Danny",
+      "Nadya",
+      "Moreau",
+      "Roarke"
+    ],
+    "color": "#d88b39",
+    "wikiTitle": "Ghost_Rider:_Spirit_of_Vengeance",
+    "source": "https://en.wikipedia.org/wiki/Ghost_Rider:_Spirit_of_Vengeance",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "howard-duck",
+    "title": "Howard el pato",
+    "originalTitle": "Howard the Duck",
+    "year": 1986,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Howard the Duck",
+    "chronology": 1986,
+    "era": "Continuidad independiente",
+    "tagline": "Un visitante muy lejos de casa.",
+    "synopsis": "Howard, un pato humanoide de otro planeta, aparece inesperadamente en Cleveland. Mientras intenta regresar a su mundo, entabla amistad con la cantante Beverly. Un experimento científico que podría ayudarlo también abre la puerta a una entidad hostil, y Howard debe elegir entre volver a casa o salvar la Tierra.",
+    "moments": [
+      "Un rayo transporta a Howard desde su planeta.",
+      "Un Señor Oscuro posee al científico Walter Jenning.",
+      "Howard destruye la máquina que permitiría la invasión."
+    ],
+    "connection": "Es una aventura independiente y una de las primeras adaptaciones de Marvel; el Howard del MCU es otra versión.",
+    "characters": [
+      "Howard",
+      "Beverly Switzler",
+      "Phil Blumburtt",
+      "Walter Jenning"
+    ],
+    "color": "#c69353",
+    "wikiTitle": "Howard_the_Duck_(film)",
+    "source": "https://en.wikipedia.org/wiki/Howard_the_Duck_(film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "captain-america-1990",
+    "title": "Capitán América (1990)",
+    "originalTitle": "Captain America",
+    "year": 1990,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Captain America · Matt Salinger",
+    "chronology": 1990,
+    "era": "Segunda Guerra Mundial y años noventa",
+    "tagline": "Un soldado fuera de su tiempo.",
+    "synopsis": "Steve Rogers recibe un tratamiento experimental para combatir a Red Skull durante la Segunda Guerra Mundial. Una misión termina con Steve congelado y olvidado durante décadas. Al despertar, descubre que su enemigo continúa operando bajo otra identidad y que debe rescatar al presidente de una conspiración internacional.",
+    "moments": [
+      "Steve se convierte en Capitán América durante la guerra.",
+      "Despierta décadas después de quedar atrapado en el hielo.",
+      "Vuelve a enfrentar a Red Skull y rescata al presidente."
+    ],
+    "connection": "Es una adaptación anterior al MCU y completamente independiente de las películas protagonizadas por Chris Evans.",
+    "characters": [
+      "Steve Rogers",
+      "Red Skull",
+      "Tom Kimball",
+      "Sharon",
+      "Bernie"
+    ],
+    "color": "#668db9",
+    "wikiTitle": "Captain_America_(1990_film)",
+    "source": "https://en.wikipedia.org/wiki/Captain_America_(1990_film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "man-thing",
+    "title": "Man-Thing: La naturaleza del miedo",
+    "originalTitle": "Man-Thing",
+    "year": 2005,
+    "phase": 0,
+    "universe": "classics",
+    "saga": "Man-Thing",
+    "chronology": 2005,
+    "era": "Continuidad independiente",
+    "tagline": "El pantano recuerda a sus invasores.",
+    "synopsis": "Un nuevo sheriff investiga desapariciones en una comunidad de Luisiana donde una empresa petrolera explota tierras sagradas. La búsqueda revela asesinatos ocultos y una presencia monstruosa ligada al pantano. El conflicto entre codicia, violencia y territorio termina cobrando forma en una criatura que responde al miedo.",
+    "moments": [
+      "Kyle Williams investiga las desapariciones de Bywater.",
+      "La investigación descubre lo ocurrido con Ted Sallis.",
+      "La criatura se enfrenta a los responsables de la explotación del pantano."
+    ],
+    "connection": "Es una adaptación de terror autónoma y no se vincula con el Man-Thing presentado en Werewolf by Night del MCU.",
+    "characters": [
+      "Kyle Williams",
+      "Teri Richards",
+      "Fred Schist",
+      "Rene Laroque",
+      "Man-Thing"
+    ],
+    "color": "#6a9b6c",
+    "wikiTitle": "Man-Thing_(film)",
+    "source": "https://en.wikipedia.org/wiki/Man-Thing_(film)",
+    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
+  },
+  {
+    "id": "ultimate-avengers",
+    "title": "Ultimate Avengers",
+    "originalTitle": "Ultimate Avengers",
+    "year": 2006,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Ultimate Avengers",
+    "chronology": 2006,
+    "era": "Inicio de Ultimate Avengers",
+    "tagline": "Un equipo nace cuando nadie basta.",
+    "synopsis": "Steve Rogers despierta décadas después de la Segunda Guerra Mundial y encuentra una Tierra amenazada por los Chitauri. Nick Fury reúne a varios héroes que apenas saben trabajar juntos. El intento de Bruce Banner por controlar a Hulk añade un peligro interno a una misión que ya parece imposible.",
+    "moments": [
+      "S.H.I.E.L.D. recupera a Steve del hielo.",
+      "Fury reúne a Iron Man, Thor, Wasp, Giant-Man y Black Widow.",
+      "Tras enfrentar a los invasores, el equipo debe contener a Hulk."
+    ],
+    "connection": "Es una continuidad animada inspirada en los cómics Ultimate, con una secuela directa situada en Wakanda.",
+    "characters": [
+      "Captain America",
+      "Iron Man",
+      "Hulk",
+      "Black Widow",
+      "Nick Fury"
+    ],
+    "color": "#637eae",
+    "wikiTitle": "Ultimate_Avengers",
+    "source": "https://en.wikipedia.org/wiki/Ultimate_Avengers",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  },
+  {
+    "id": "ultimate-avengers-2",
+    "title": "Ultimate Avengers 2",
+    "originalTitle": "Ultimate Avengers 2",
+    "year": 2006,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Ultimate Avengers",
+    "chronology": 2006.5,
+    "era": "Después de Ultimate Avengers",
+    "tagline": "La invasión alcanza un reino oculto.",
+    "synopsis": "La amenaza Chitauri regresa y dirige su atención hacia el vibranium de Wakanda. T’Challa hereda el manto de Black Panther tras la muerte de su padre, pero desconfía de los visitantes. Los Avengers deben superar esa distancia para combatir a un enemigo que conecta la guerra de Steve con el presente.",
+    "moments": [
+      "Kleiser ataca Wakanda y T’Challa asume el liderazgo.",
+      "Los Avengers llegan a un reino que no desea su intervención.",
+      "El equipo y Black Panther unen fuerzas contra la invasión."
+    ],
+    "connection": "Continúa directamente Ultimate Avengers y amplía ese universo con Wakanda y Black Panther.",
+    "characters": [
+      "Black Panther",
+      "Captain America",
+      "Iron Man",
+      "Wasp",
+      "Giant-Man"
+    ],
+    "color": "#9876af",
+    "wikiTitle": "Ultimate_Avengers_2",
+    "source": "https://en.wikipedia.org/wiki/Ultimate_Avengers_2",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  },
+  {
+    "id": "invincible-iron-man",
+    "title": "The Invincible Iron Man",
+    "originalTitle": "The Invincible Iron Man",
+    "year": 2007,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Iron Man · animación independiente",
+    "chronology": 2007,
+    "era": "Continuidad independiente",
+    "tagline": "La tecnología desafía una profecía antigua.",
+    "synopsis": "Un proyecto arqueológico de Tony Stark en China despierta fuerzas ligadas al regreso del Mandarín. Herido y capturado, Tony construye una armadura y descubre que su ciencia forma parte de una profecía. Para detener a los guardianes elementales, tendrá que comprender un poder que no puede reducir a tecnología.",
+    "moments": [
+      "El proyecto de Stark altera una ciudad enterrada.",
+      "Tony crea una armadura para sobrevivir y escapar.",
+      "Confronta la resurrección del Mandarín y el destino de Li Mei."
+    ],
+    "connection": "Reimagina el origen de Iron Man antes de la película de 2008, sin pertenecer a la continuidad del MCU.",
+    "characters": [
+      "Tony Stark",
+      "James Rhodes",
+      "Li Mei",
+      "Mandarin",
+      "Pepper Potts"
+    ],
+    "color": "#d29549",
+    "wikiTitle": "The_Invincible_Iron_Man_(film)",
+    "source": "https://en.wikipedia.org/wiki/The_Invincible_Iron_Man_(film)",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  },
+  {
+    "id": "doctor-strange-animated",
+    "title": "Doctor Strange: El hechicero supremo",
+    "originalTitle": "Doctor Strange: The Sorcerer Supreme",
+    "year": 2007,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Doctor Strange · animación independiente",
+    "chronology": 2007,
+    "era": "Continuidad independiente",
+    "tagline": "Sanar exige aprender otra realidad.",
+    "synopsis": "Un accidente termina con la carrera del cirujano Stephen Strange y lo empuja a buscar una cura en el Tíbet. Allí aprende que sus heridas no son únicamente físicas. Mientras estudia las artes místicas, Dormammu prepara una entrada a la Tierra a través de las mentes de varios niños.",
+    "moments": [
+      "Strange estudia con el Anciano y Wong.",
+      "Mordo se alía con Dormammu para obtener poder.",
+      "Strange salva a los niños y acepta el papel de Hechicero Supremo."
+    ],
+    "connection": "Es una adaptación animada autónoma del origen de Strange; no anticipa los acontecimientos del MCU.",
+    "characters": [
+      "Stephen Strange",
+      "Wong",
+      "Anciano",
+      "Mordo",
+      "Dormammu"
+    ],
+    "color": "#a479bd",
+    "wikiTitle": "Doctor_Strange:_The_Sorcerer_Supreme",
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange:_The_Sorcerer_Supreme",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  },
+  {
+    "id": "next-avengers",
+    "title": "Next Avengers: Héroes del mañana",
+    "originalTitle": "Next Avengers: Heroes of Tomorrow",
+    "year": 2008,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Next Avengers",
+    "chronology": 2008,
+    "era": "Futuro alternativo sin año definido",
+    "tagline": "El legado aprende a luchar solo.",
+    "synopsis": "Ultron ha derrotado a los Avengers y Tony Stark mantiene a sus hijos ocultos para protegerlos. Cuando los jóvenes activan por accidente un sistema que revela su refugio, deben salir al mundo que heredaron. Su supervivencia depende de formar una familia propia y encontrar aliados que todavía puedan resistir.",
+    "moments": [
+      "Los hijos de los Avengers descubren el alcance del dominio de Ultron.",
+      "El escondite de Tony queda expuesto.",
+      "Los jóvenes se unen a Hulk para enfrentar al conquistador mecánico."
+    ],
+    "connection": "Explora un futuro alternativo protagonizado por la siguiente generación; no es una secuela cronológica del MCU.",
+    "characters": [
+      "James Rogers",
+      "Torunn",
+      "Azari",
+      "Henry Pym Jr.",
+      "Tony Stark"
+    ],
+    "color": "#76a7bb",
+    "wikiTitle": "Next_Avengers:_Heroes_of_Tomorrow",
+    "source": "https://en.wikipedia.org/wiki/Next_Avengers:_Heroes_of_Tomorrow",
+    "chronologyNote": "La historia no proporciona un año canónico. El valor de orden usa el año de estreno; la época narrativa se describe en la etiqueta, dentro de una continuidad independiente."
+  },
+  {
+    "id": "hulk-vs",
+    "title": "Hulk vs.",
+    "originalTitle": "Hulk Vs",
+    "year": 2009,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Hulk · antología animada",
+    "chronology": 2009,
+    "era": "Dos historias independientes",
+    "tagline": "Dos batallas para una fuerza imparable.",
+    "synopsis": "Esta antología reúne dos enfrentamientos independientes. En uno, Wolverine busca a Hulk y termina atrapado en un conflicto con el programa Arma X. En el otro, Loki intenta utilizar la furia de Hulk contra Asgard, pero descubre que separar esa fuerza de Bruce Banner puede dejarla completamente fuera de control.",
+    "moments": [
+      "Wolverine y Hulk caen en manos del programa Arma X.",
+      "Los experimentos enfrentan a los héroes con antiguos enemigos de Logan.",
+      "En la otra historia, Thor y Loki deben frenar la destrucción de Asgard."
+    ],
+    "connection": "Es una colección de dos mediometrajes sin continuidad con el MCU; se incluye como un lanzamiento animado conjunto.",
+    "characters": [
+      "Hulk",
+      "Wolverine",
+      "Thor",
+      "Loki",
+      "Deadpool"
+    ],
+    "color": "#76a555",
+    "wikiTitle": "Hulk_Vs",
+    "source": "https://en.wikipedia.org/wiki/Hulk_Vs",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  },
+  {
+    "id": "planet-hulk",
+    "title": "Planet Hulk",
+    "originalTitle": "Planet Hulk",
+    "year": 2010,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Planet Hulk",
+    "chronology": 2010,
+    "era": "Continuidad independiente · Sakaar",
+    "tagline": "Un exiliado puede cambiar un planeta.",
+    "synopsis": "Los héroes de la Tierra envían a Hulk al espacio por considerarlo demasiado peligroso. Su nave llega a Sakaar, donde es esclavizado y obligado a luchar como gladiador. Los compañeros que encuentra en la arena le ofrecen algo que nunca tuvo en la Tierra: pertenencia y una causa propia.",
+    "moments": [
+      "Hulk es desterrado y capturado en Sakaar.",
+      "Forma un vínculo con otros gladiadores.",
+      "Se enfrenta al Rey Rojo y libera a los oprimidos."
+    ],
+    "connection": "Adapta el arco de los cómics que también inspiró elementos de Thor: Ragnarok, aunque ambas películas pertenecen a continuidades distintas.",
+    "characters": [
+      "Hulk",
+      "Caiera",
+      "Korg",
+      "Miek",
+      "Red King"
+    ],
+    "color": "#b97849",
+    "wikiTitle": "Planet_Hulk_(film)",
+    "source": "https://en.wikipedia.org/wiki/Planet_Hulk_(film)",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  },
+  {
+    "id": "thor-tales-asgard",
+    "title": "Thor: Tales of Asgard",
+    "originalTitle": "Thor: Tales of Asgard",
+    "year": 2011,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Thor · animación independiente",
+    "chronology": 2011,
+    "era": "Juventud de Thor · fecha no precisada",
+    "tagline": "Antes del martillo, llega la humildad.",
+    "synopsis": "Un Thor adolescente cree estar preparado para cualquier aventura y sale de Asgard acompañado por Loki. La búsqueda de la espada de Surtur lo lleva a Jotunheim y acerca a dos reinos a la guerra. El príncipe descubre que la valentía sin juicio puede poner en peligro a todo su pueblo.",
+    "moments": [
+      "Thor y Loki se embarcan con los Tres Guerreros.",
+      "El hallazgo de la espada desencadena un conflicto con los gigantes.",
+      "Thor enfrenta las consecuencias de su arrogancia y la traición de Algrim."
+    ],
+    "connection": "Es una aventura juvenil independiente: sus personajes y acontecimientos no deben encajarse en la cronología del MCU.",
+    "characters": [
+      "Thor",
+      "Loki",
+      "Odin",
+      "Sif",
+      "Algrim"
+    ],
+    "color": "#81a2c4",
+    "wikiTitle": "Thor:_Tales_of_Asgard",
+    "source": "https://en.wikipedia.org/wiki/Thor:_Tales_of_Asgard",
+    "chronologyNote": "La historia no proporciona un año canónico. El valor de orden usa el año de estreno; la época narrativa se describe en la etiqueta, dentro de una continuidad independiente."
+  },
+  {
+    "id": "rise-technovore",
+    "title": "Iron Man: Rise of Technovore",
+    "originalTitle": "Iron Man: Rise of Technovore",
+    "year": 2013,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Marvel Anime",
+    "chronology": 2013,
+    "era": "Continuidad de Marvel Anime",
+    "tagline": "La próxima amenaza aprende de tu armadura.",
+    "synopsis": "El lanzamiento de un satélite de Stark es atacado por una tecnología capaz de superar a Iron Man. Tony investiga por su cuenta mientras S.H.I.E.L.D. intenta detenerlo. Una alianza inesperada con Punisher lo conduce hasta Ezekiel Stane y un organismo tecnológico que amenaza con expandirse más allá de su creador.",
+    "moments": [
+      "Un ataque destruye el lanzamiento del satélite Howard.",
+      "Tony se une temporalmente a Punisher para investigar.",
+      "Ezekiel Stane pierde el control de Technovore y Iron Man debe detenerlo."
+    ],
+    "connection": "Forma parte de las adaptaciones de Marvel al anime; comparte ese enfoque con Avengers Confidential, sin pertenecer al MCU.",
+    "characters": [
+      "Tony Stark",
+      "Ezekiel Stane",
+      "Punisher",
+      "War Machine",
+      "Black Widow"
+    ],
+    "color": "#a65e62",
+    "wikiTitle": "Iron_Man:_Rise_of_Technovore",
+    "source": "https://en.wikipedia.org/wiki/Iron_Man:_Rise_of_Technovore",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  },
+  {
+    "id": "heroes-united-hulk",
+    "title": "Iron Man & Hulk: Heroes United",
+    "originalTitle": "Iron Man and Hulk: Heroes United",
+    "year": 2013,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Heroes United",
+    "chronology": 2013,
+    "era": "Inicio de Heroes United",
+    "tagline": "La fuerza y el ingenio cooperan.",
+    "synopsis": "Un experimento de Hydra combina energía gamma con tecnología de Stark y crea a Zzzax, una entidad que absorbe electricidad. Iron Man y Hulk se ven obligados a colaborar a pesar de sus estilos opuestos. Detener al nuevo ser exige que Tony confíe en la inteligencia de su compañero tanto como en su fuerza.",
+    "moments": [
+      "Hydra utiliza a Hulk en un experimento energético.",
+      "Zzzax escapa y comienza a absorber energía.",
+      "Hulk y Iron Man combinan sus habilidades para detenerlo."
+    ],
+    "connection": "Inicia la pareja de películas Heroes United; la siguiente sustituye a Hulk como coprotagonista por Captain America.",
+    "characters": [
+      "Iron Man",
+      "Hulk",
+      "Zzzax",
+      "Abomination"
+    ],
+    "color": "#8aa653",
+    "wikiTitle": "Iron_Man_and_Hulk:_Heroes_United",
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_and_Hulk:_Heroes_United",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  },
+  {
+    "id": "heroes-united-cap",
+    "title": "Iron Man & Captain America: Heroes United",
+    "originalTitle": "Iron Man and Captain America: Heroes United",
+    "year": 2014,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Heroes United",
+    "chronology": 2014,
+    "era": "Después de Iron Man & Hulk",
+    "tagline": "Dos estilos, una responsabilidad compartida.",
+    "synopsis": "Tony y Steve compiten por demostrar cuál de sus métodos funciona mejor. Cuando Red Skull y Taskmaster combinan tecnología robada con un plan de Hydra, esa rivalidad se vuelve peligrosa. Los héroes deben entender el valor del otro para impedir que un ejército de soldados alterados cambie el equilibrio mundial.",
+    "moments": [
+      "Taskmaster roba tecnología de Stark.",
+      "Red Skull prepara un ejército y una amenaza a gran escala.",
+      "Steve y Tony abandonan su competencia para frustrar el plan."
+    ],
+    "connection": "Es la segunda película de Heroes United y mantiene su continuidad animada independiente.",
+    "characters": [
+      "Iron Man",
+      "Captain America",
+      "Red Skull",
+      "Taskmaster",
+      "Hulk"
+    ],
+    "color": "#6a99b7",
+    "wikiTitle": "Iron_Man_and_Captain_America:_Heroes_United",
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_and_Captain_America:_Heroes_United",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  },
+  {
+    "id": "avengers-confidential",
+    "title": "Avengers Confidential: Black Widow & Punisher",
+    "originalTitle": "Avengers Confidential: Black Widow & Punisher",
+    "year": 2014,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Marvel Anime",
+    "chronology": 2014,
+    "era": "Continuidad de Marvel Anime",
+    "tagline": "La misión exige una alianza incómoda.",
+    "synopsis": "Punisher interrumpe una operación de S.H.I.E.L.D. al perseguir a un traficante de armas. Para evitar su encarcelamiento, acepta trabajar con Black Widow contra Leviathan. La investigación enfrenta sus métodos opuestos y devuelve a Natasha a una relación del pasado vinculada a un peligroso programa de soldados mejorados.",
+    "moments": [
+      "Fury obliga a Punisher a colaborar con Natasha.",
+      "Leviathan utiliza tecnología robada y experimentos humanos.",
+      "Los dos protagonistas frenan la operación con ayuda de los Avengers."
+    ],
+    "connection": "Es una aventura de espionaje dentro de las adaptaciones de Marvel al anime, independiente de las películas del MCU.",
+    "characters": [
+      "Black Widow",
+      "Punisher",
+      "Nick Fury",
+      "Elihas Starr",
+      "Iron Man"
+    ],
+    "color": "#c25c61",
+    "wikiTitle": "Avengers_Confidential:_Black_Widow_&_Punisher",
+    "source": "https://en.wikipedia.org/wiki/Avengers_Confidential:_Black_Widow_&_Punisher",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  },
+  {
+    "id": "big-hero-6",
+    "title": "Grandes héroes",
+    "originalTitle": "Big Hero 6",
+    "year": 2014,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Big Hero 6 · Disney",
+    "chronology": 2014,
+    "era": "San Fransokyo · futuro no precisado",
+    "tagline": "Cuidar también es un superpoder.",
+    "synopsis": "Hiro, un joven prodigio de la robótica, encuentra consuelo en Baymax después de perder a su hermano. El descubrimiento de un robo relacionado con sus inventos lo lleva a reunir a sus amigos en un equipo de héroes. Su búsqueda de justicia pone a prueba la diferencia entre proteger y vengarse.",
+    "moments": [
+      "Hiro hereda a Baymax, el robot médico de Tadashi.",
+      "El equipo descubre quién controla los microbots robados.",
+      "Hiro rescata a Abigail y reconstruye a Baymax."
+    ],
+    "connection": "Adapta libremente un equipo de Marvel a una continuidad propia de Disney, sin conexión narrativa con el MCU.",
+    "characters": [
+      "Hiro Hamada",
+      "Baymax",
+      "Go Go",
+      "Honey Lemon",
+      "Fred"
+    ],
+    "color": "#d8775b",
+    "wikiTitle": "Big_Hero_6_(film)",
+    "source": "https://en.wikipedia.org/wiki/Big_Hero_6_(film)",
+    "chronologyNote": "La historia no proporciona un año canónico. El valor de orden usa el año de estreno; la época narrativa se describe en la etiqueta, dentro de una continuidad independiente."
+  },
+  {
+    "id": "frost-fight",
+    "title": "Marvel Super Hero Adventures: Frost Fight!",
+    "originalTitle": "Marvel Super Hero Adventures: Frost Fight!",
+    "year": 2015,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Marvel Animation · aventuras",
+    "chronology": 2015,
+    "era": "Aventura navideña independiente",
+    "tagline": "La Navidad necesita refuerzos extraordinarios.",
+    "synopsis": "Loki y el gigante Ymir buscan apropiarse de un poder capaz de cambiar el mundo: el de Santa Claus. Los héroes de Marvel siguen su rastro en una aventura navideña que mezcla Asgard y la Tierra. El joven Reptil intenta demostrar que también tiene un lugar entre sus modelos a seguir.",
+    "moments": [
+      "Loki y Ymir buscan a Santa para robar su poder.",
+      "Los Avengers investigan el plan junto a Reptil.",
+      "Los héroes se unen para impedir que los villanos arruinen la celebración."
+    ],
+    "connection": "Es un largometraje animado navideño autónomo; su tono y sus personajes proceden del ámbito de Marvel Animation.",
+    "characters": [
+      "Iron Man",
+      "Captain America",
+      "Captain Marvel",
+      "Reptil",
+      "Loki"
+    ],
+    "color": "#70a9be",
+    "wikiTitle": "Marvel_Super_Hero_Adventures:_Frost_Fight!",
+    "source": "https://en.wikipedia.org/wiki/Marvel_Super_Hero_Adventures:_Frost_Fight!",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  },
+  {
+    "id": "hulk-monsters",
+    "title": "Hulk: Where Monsters Dwell",
+    "originalTitle": "Hulk: Where Monsters Dwell",
+    "year": 2016,
+    "phase": 0,
+    "universe": "animation",
+    "saga": "Marvel Animation · aventuras",
+    "chronology": 2016,
+    "era": "Halloween · continuidad animada",
+    "tagline": "Las pesadillas encuentran una puerta abierta.",
+    "synopsis": "En Halloween, Doctor Strange reúne a Hulk y a un grupo de monstruos heroicos para investigar criaturas que invaden Nueva York. Nightmare manipula los sueños para alcanzar el mundo real y enfrenta a Hulk con Bruce Banner. Los aliados deberán proteger la ciudad mientras ambos aprenden a dejar de tratarse como enemigos.",
+    "moments": [
+      "Strange descubre que las víctimas se transforman a través de los sueños.",
+      "Nightmare manipula la separación entre Hulk y Banner.",
+      "Los héroes lo enfrentan dentro de la Dimensión de los Sueños."
+    ],
+    "connection": "Es una aventura animada de Halloween independiente del MCU, con los Howling Commandos sobrenaturales como aliados.",
+    "characters": [
+      "Hulk",
+      "Bruce Banner",
+      "Doctor Strange",
+      "Nightmare",
+      "Man-Thing"
+    ],
+    "color": "#8c70b5",
+    "wikiTitle": "Hulk:_Where_Monsters_Dwell",
+    "source": "https://en.wikipedia.org/wiki/Hulk:_Where_Monsters_Dwell",
+    "chronologyNote": "La animación reúne universos independientes. Las fechas de historias futuristas o mitológicas son aproximaciones de orden, no años canónicos; sigue las secuelas de cada saga por separado."
+  }
+]
