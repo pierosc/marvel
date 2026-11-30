@@ -11,4 +11,57 @@
 @media(max-width:365px){.bar nav{gap:5px}.brand>span{display:none}.steps button{padding:6px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 .plate figcaption button{font-size:12px;color:var(--red);padding:3px 0;text-decoration:underline;text-underline-offset:3px}.image-box img[src$=".svg"]{object-position:center 57%}
+
+.film-watch-priority {
+  --film-priority-color: #4b5756;
+  --film-priority-background: #eaeae4;
+  --film-priority-ring-style: dotted;
+  --film-priority-ring-width: 2px;
+  margin: -14px 0 20px;
+  max-width: 54ch;
+  padding: 9px 12px;
+  border-inline-start: 2px solid var(--film-priority-color);
+  background: var(--film-priority-background);
+  color: var(--film-priority-color);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.film-watch-priority[data-priority='essential'] {
+  --film-priority-color: #674a0b;
+  --film-priority-background: #f5ecd3;
+  --film-priority-ring-style: double;
+  --film-priority-ring-width: 3px;
+}
+.film-watch-priority[data-priority='recap'] {
+  --film-priority-color: #225a6a;
+  --film-priority-background: #e0edf0;
+  --film-priority-ring-style: solid;
+}
+.film-watch-priority-label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+}
+.film-watch-priority-label i {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  border: var(--film-priority-ring-width) var(--film-priority-ring-style) currentColor;
+  border-radius: 50%;
+}
+.film-watch-priority-label small {
+  font-size: 11px;
+  font-weight: 600;
+}
+.film-watch-priority p {
+  margin: 2px 0 0;
+  color: #47433e;
+}
+@media (max-width: 680px) {
+  .film-watch-priority {
+    order: 2;
+    margin: -3px 0 0;
+  }
+}
 .photo-status{align-self:center;text-align:center;padding:24px;color:#ede9e0;font-size:15px}.image-box>img{object-fit:contain;background:#201f1d}

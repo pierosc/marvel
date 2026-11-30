@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { filterMovies, narrativeLanes, escapeHtml, universes } from '../src/catalog.js';
 import { storyDate } from '../src/narrative-time.js';
+import { doomsdayLevels, getDoomsdayPriority } from '../src/doomsday-priority.js';
 const mcu = JSON.parse(await readFile(new URL('../src/movies.json', import.meta.url)));
 const other = JSON.parse(await readFile(new URL('../src/other-movies.json', import.meta.url)));
 const series = JSON.parse(await readFile(new URL('../src/series.json', import.meta.url)));
@@ -42,6 +43,20 @@ test('Every film and series is unique, complete, assigned to a supported univers
   }
   assert.ok(series.some(item => item.id === 'the-punisher'));
   assert.ok(films.some(item => item.id === 'venom'));
+});
+
+test('Doomsday viewing priorities cover every film and give a specific reason', () => {
+  const reasons = new Set();
+  for (const { id } of films) {
+    const priority = getDoomsdayPriority(id);
+    assert.ok(priority && Object.hasOwn(doomsdayLevels, priority.level), id);
+    assert.ok(priority.reason.trim().length > 20, id);
+    reasons.add(priority.reason);
+  }
+  assert.equal(reasons.size, films.length);
+  for (const id of [...series.map(item => item.id), 'avengers-doomsday']) {
+    assert.equal(getDoomsdayPriority(id), undefined, id);
+  }
 });
 
 test('Search handles accents, case, whitespace and character names', () => {
@@ -110,6 +125,18 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
     assert.equal(app.querySelector('.mv-header, .mv-intro, .mv-details'), null);
     const movieNodes = [...app.querySelectorAll('#mcu-rail button[data-map-movie]')];
     assert.deepEqual(movieNodes.map(node => node.dataset.mapMovie).sort(), all.map(movie => movie.id).sort());
+    const legend = [...app.querySelectorAll('.mv-priority-legend li[data-priority]')];
+    assert.deepEqual(legend.map(item => [item.dataset.priority, item.textContent.trim()]), Object.entries(doomsdayLevels));
+    for (const node of movieNodes) {
+      const id = node.dataset.mapMovie;
+      const priority = getDoomsdayPriority(id);
+      assert.equal(node.dataset.priority, priority?.level, id);
+      if (priority) {
+        const description = app.ownerDocument.getElementById(node.getAttribute('aria-describedby'));
+        assert.equal(description?.textContent, doomsdayLevels[priority.level] + '. ' + priority.reason, id);
+      }
+    }
+    assert.equal(app.querySelector('[data-multiverse-node="avengers-doomsday"]').dataset.priority, undefined);
     const lanes = [...app.querySelectorAll('#mcu-rail .mv-lane[data-lane]')];
     assert.ok(lanes.every(lane => lane.querySelector('.mv-lane-summary')?.textContent.trim()));
     for (const lane of lanes) {
@@ -137,6 +164,9 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
     await clickControl(noWayHome);
     assert.equal(location.hash, '#movie/no-way-home/1');
     assert.equal(app.querySelector('#film-title').textContent, mcu.find(film => film.id === 'no-way-home').title);
+    const priorityPanel = app.querySelector('[data-doomsday-priority]');
+    assert.equal(priorityPanel?.dataset.priority, getDoomsdayPriority('no-way-home').level);
+    assert.ok(priorityPanel.textContent.includes(getDoomsdayPriority('no-way-home').reason));
     assert.ok([...app.querySelectorAll('img')].some(img => img.src === stillsByFilm['no-way-home'][0].url), entry);
     await clickControl('[data-action="timeline"]');
     assert.equal(location.hash, '#multiverse');

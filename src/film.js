@@ -1,5 +1,6 @@
 import { createElement as h, Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { universes } from './catalog.js';
+import { doomsdayLevels, getDoomsdayPriority } from './doomsday-priority.js';
 
 export const chapters = ['La historia', 'Momentos clave', 'La conexión'];
 const pad = number => String(number).padStart(2, '0');
@@ -135,6 +136,7 @@ export function Film({
 }) {
   const universe = universes.find(entry => entry.id === movie.universe);
   const series = movie.kind === 'series';
+  const priority = series ? undefined : getDoomsdayPriority(movie.id);
   const photos = stills.filter(scene => scene.url && scene.source);
   const start = photos.length ? chapter % photos.length : 0;
   const posterSources = series ? [...new Set([poster?.file, poster?.url, poster?.fallbackUrl].filter(Boolean))] : [];
@@ -160,6 +162,16 @@ export function Film({
             movie.duration ? h('span', null, movie.duration, ' min') : null
           ),
           h('h1', { id: 'film-title', tabIndex: -1, className: movie.title.length > 27 ? 'long' : '' }, movie.title),
+          priority && h('div', {
+            className: 'film-watch-priority', 'data-doomsday-priority': '', 'data-priority': priority.level
+          },
+            h('div', { className: 'film-watch-priority-label' },
+              h('i', { 'aria-hidden': true }),
+              h('strong', null, doomsdayLevels[priority.level]),
+              h('small', null, 'Rumbo a Doomsday')
+            ),
+            h('p', null, priority.reason)
+          ),
           h('div', { className: 'part-label' }, pad(chapter + 1), ' ', h('i'), ' ', chapters[chapter]),
           h(SlideCopy, { movie, chapter }),
           movie.note && h('small', { className: 'film-note' }, movie.note)

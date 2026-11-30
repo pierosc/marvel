@@ -236,7 +236,7 @@
   font-size: calc(9px / var(--mv-zoom));
 }
 .mv-viewport[data-zoom-detail='compact'] .mv-lane-info { display: none; }
-.mv-lane-earth-tooltip {
+.mv-tooltip {
   position: absolute;
   z-index: 3;
   display: block;
@@ -254,7 +254,15 @@
   overflow-wrap: anywhere;
   cursor: default;
 }
-.mv-viewport[data-dragging] ~ .mv-lane-earth-tooltip,
+.mv-priority-tooltip {
+  max-width: min(268px, 100% - 16px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.mv-priority-tooltip > * { display: block; }
+.mv-priority-tooltip strong { margin-bottom: 3px; color: var(--mv-priority-color); }
+.mv-tooltip-film { margin-bottom: 3px; font-weight: 700; }
+.mv-viewport[data-dragging] ~ .mv-tooltip,
 .mv-viewport[data-zoom-detail='overview'] ~ .mv-lane-earth-tooltip { visibility: hidden; }
 
 .mv-node {
@@ -284,7 +292,8 @@
 .mv-node-circle img { -webkit-user-drag: none; }
 .mv-node:hover .mv-node-circle, .mv-node:focus-visible .mv-node-circle {
   transform: scale(1.14);
-  box-shadow: 0 0 0 3px var(--mv-graph), 0 0 0 5px var(--lane-color), 0 4px 13px #101413a0;
+  box-shadow: 0 0 0 3px var(--mv-graph),
+    0 0 0 5px var(--mv-priority-color, var(--lane-color)), 0 4px 13px #101413a0;
 }
 .mv-viewport[data-dragging] .mv-node:hover .mv-node-circle { transform: none; }
 .mv-node-caption {
@@ -324,6 +333,24 @@
 .mv-node[data-milestone]:hover .mv-node-circle, .mv-node[data-milestone]:focus-visible .mv-node-circle {
   box-shadow: 0 0 0 4px var(--mv-graph), 0 0 0 6px var(--lane-color);
 }
+.multiverse-map [data-priority='essential'] {
+  --mv-priority-color: #f2cf74;
+  --mv-priority-width: 4px;
+  --mv-priority-style: double;
+}
+.multiverse-map [data-priority='recap'] {
+  --mv-priority-color: #8bd6ee;
+  --mv-priority-width: 2px;
+  --mv-priority-style: solid;
+}
+.multiverse-map [data-priority='optional'] {
+  --mv-priority-color: #a9b3b2;
+  --mv-priority-width: 2px;
+  --mv-priority-style: dotted;
+}
+.mv-node[data-priority] .mv-node-circle, .mv-priority-swatch {
+  border: var(--mv-priority-width) var(--mv-priority-style) var(--mv-priority-color);
+}
 .mv-viewport[data-zoom-detail='compact'] .mv-lane-summary,
 .mv-viewport[data-zoom-detail='overview'] :is(.mv-lane-row, .mv-node-caption, .mv-time-tick, .mv-axis-heading) {
   visibility: hidden;
@@ -331,6 +358,9 @@
 .mv-viewport[data-zoom-detail='overview'] .mv-node-circle {
   background: var(--lane-color);
   box-shadow: none;
+}
+.mv-viewport[data-zoom-detail='overview'] .mv-node[data-priority] .mv-node-circle {
+  background: var(--mv-priority-color);
 }
 .mv-viewport[data-zoom-detail='overview'] .mmap-poster { visibility: hidden; }
 .mv-viewport[data-zoom-detail='overview'] .mv-node {
@@ -347,6 +377,54 @@
 }
 .mv-viewport[data-zoom-detail='overview'] .mv-connections [data-kind='context'] {
   stroke-dasharray: calc(.8px / var(--mv-zoom)) calc(2px / var(--mv-zoom));
+}
+
+.mv-priority-legend {
+  position: absolute;
+  z-index: 4;
+  inset-inline-start: max(17px, env(safe-area-inset-left));
+  inset-block-end: max(17px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 5px;
+  max-width: calc(100% - 34px);
+  padding: 7px 11px 8px;
+  border: 1px solid #f7f2e642;
+  border-radius: 6px;
+  background: #212a26;
+  color: #f7f2e6;
+  box-shadow: 0 4px 15px #14191480;
+  pointer-events: none;
+}
+.mv-priority-legend h2 {
+  margin: 0;
+  color: #d8e0d1;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.mv-priority-legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mv-priority-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+.mv-priority-swatch {
+  display: block;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
 }
 
 .mv-hud {
@@ -561,6 +639,9 @@
 
 @media (pointer: coarse) {
   .mv-pan { display: none; }
+}
+@media (max-width: 820px) {
+  .mv-priority-legend { inset-block-end: calc(max(17px, env(safe-area-inset-bottom)) + 48px); }
 }
 @media (max-width: 680px) {
   .multiverse-map { --mv-lane-space: clamp(112px, 33vw, 154px); --mv-lane-inset: 12px; }

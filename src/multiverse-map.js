@@ -1,6 +1,7 @@
 import { createElement as h, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Poster } from './mcu-map.js';
 import { createMultiverseGraph } from './multiverse-data.js';
+import { doomsdayLevels, getDoomsdayPriority } from './doomsday-priority.js';
 import { getLaneEarth } from './multiverse-earths.js';
 import { useMapDrag } from './use-map-drag.js';
 import { useMapZoom } from './use-map-zoom.js';
@@ -101,11 +102,11 @@ function TimeAxis({ ticks }) {
   );
 }
 
-function earthTooltipId(laneId) {
-  return 'mv-earth-tooltip-' + laneId;
+function tooltipId(type, id) {
+  return 'mv-' + type + '-tooltip-' + id;
 }
 
-function placeEarthTooltip(tooltip, trigger, viewport) {
+function placeMapTooltip(tooltip, trigger, viewport, type) {
   const margin = 8;
   const gap = 9;
   const anchor = trigger.getBoundingClientRect();
@@ -113,13 +114,15 @@ function placeEarthTooltip(tooltip, trigger, viewport) {
   const origin = tooltip.parentElement.getBoundingClientRect();
   const axis = viewport.querySelector('.mv-time-axis')?.getBoundingClientRect();
   const minY = Math.max(frame.top, axis?.bottom || 0) + margin;
-  const maxY = Math.max(minY + 36, frame.bottom - 64);
+  const legend = tooltip.parentElement.querySelector('.mv-priority-legend')?.getBoundingClientRect();
+  const maxY = Math.max(minY + 36, Math.min(frame.bottom - 64, (legend?.top ?? frame.bottom) - margin));
   if (anchor.bottom <= minY || anchor.top >= frame.bottom || anchor.right <= frame.left ||
       anchor.left >= frame.right) return false;
 
   const spaceToRight = frame.right - anchor.right - gap - margin;
-  const beside = spaceToRight >= 126;
-  tooltip.style.maxWidth = Math.min(246, beside ? spaceToRight : frame.width - 2 * margin) + 'px';
+  const beside = spaceToRight >= (type === 'priority' ? 205 : 126);
+  const maxWidth = type === 'priority' ? 268 : 246;
+  tooltip.style.maxWidth = Math.min(maxWidth, beside ? spaceToRight : frame.width - 2 * margin) + 'px';
   const { width, height } = tooltip.getBoundingClientRect();
   const desiredX = beside ? anchor.right + gap : anchor.left;
   const preferredY = beside ? anchor.top + (anchor.height - height) / 2 :
@@ -131,7 +134,7 @@ function placeEarthTooltip(tooltip, trigger, viewport) {
   return true;
 }
 
-function useEarthTooltip(railRef, zoom) {
+function useMapTooltip(railRef, zoom) {
   const [active, setActive] = useState(null);
   const popup = useRef(null);
   const leaveTimer = useRef(null);
@@ -147,12 +150,12 @@ function useEarthTooltip(railRef, zoom) {
     }, 160);
   }
 
-  function show(trigger, laneId, text, mode) {
+  function show(trigger, item, mode) {
     cancelLeave();
     setActive(current => {
       if (current?.trigger === trigger && mode === 'hover' && current.mode !== 'hover') return current;
       if (current?.trigger === trigger && mode === 'pinned' && current.mode === 'pinned') return null;
-      return { trigger, laneId, text, mode };
+      return { trigger, item, mode };
     });
   }
 
@@ -161,11 +164,12 @@ function useEarthTooltip(railRef, zoom) {
   useLayoutEffect(() => {
     if (!active) return;
     const viewport = railRef.current;
-    const { trigger } = active;
+    const { trigger, item } = active;
     let frame;
     function update() {
-      if (viewport.dataset.zoomDetail === 'overview' || viewport.hasAttribute('data-dragging') ||
-          !placeEarthTooltip(popup.current, trigger, viewport)) setActive(null);
+      if ((item.type === 'earth' && viewport.dataset.zoomDetail === 'overview') ||
+          viewport.hasAttribute('data-dragging') ||
+          !placeMapTooltip(popup.current, trigger, viewport, item.type)) setActive(null);
     }
     function onScroll() {
       cancelAnimationFrame(frame);
@@ -192,40 +196,46 @@ function useEarthTooltip(railRef, zoom) {
     };
   }, [active, railRef, zoom]);
 
-  function triggerProps(laneId, text) {
-    const id = earthTooltipId(laneId);
+  function triggerProps(item) {
+    const id = tooltipId(item.type, item.id);
     return {
-      'aria-describedby': active?.laneId === laneId ? id : id + '-description',
+      'aria-describedby': active?.item.id === item.id && active.item.type === item.type ? id : id + '-description',
       onPointerEnter: event => {
         if (event.pointerType !== 'touch' && !railRef.current.hasAttribute('data-dragging')) {
-          show(event.currentTarget, laneId, text, 'hover');
+          show(event.currentTarget, item, 'hover');
         }
       },
       onPointerLeave: event => leave(event.currentTarget),
       onFocus: event => {
-        if (event.currentTarget.matches(':focus-visible')) show(event.currentTarget, laneId, text, 'focus');
+        if (event.currentTarget.matches(':focus-visible')) show(event.currentTarget, item, 'focus');
       },
       onBlur: event => {
         const trigger = event.currentTarget;
         setActive(current => current?.trigger === trigger ? null : current);
       },
-      onClick: event => show(event.currentTarget, laneId, text, 'pinned')
+      onClick: item.type === 'earth' ? event => show(event.currentTarget, item, 'pinned') : undefined
     };
   }
 
-  const tooltip = active && h('span', {
-    id: earthTooltipId(active.laneId),
-    className: 'mv-lane-earth-tooltip',
-    'data-earth-lane': active.laneId,
+  const item = active?.item;
+  const priority = item?.type === 'priority';
+  const tooltip = item && h('span', {
+    id: tooltipId(item.type, item.id),
+    className: 'mv-tooltip ' + (priority ? 'mv-priority-tooltip' : 'mv-lane-earth-tooltip'),
+    'data-earth-lane': priority ? undefined : item.id,
+    'data-priority-movie': priority ? item.id : undefined,
+    'data-priority': item.level,
     role: 'tooltip',
     ref: popup,
     onPointerEnter: cancelLeave,
     onPointerLeave: () => leave(active.trigger)
-  }, active.text);
+  }, priority && h('span', { className: 'mv-tooltip-film', 'aria-hidden': true }, item.title),
+    priority ? h('strong', null, item.text) : item.text,
+    priority && h('span', null, item.reason));
   return { triggerProps, tooltip };
 }
 
-function LaneLabels({ graph, earthTooltip }) {
+function LaneLabels({ graph, mapTooltip }) {
   return graph.lanes.map(lane => {
     const earth = getLaneEarth(lane.id);
     return h('div', { className: 'mv-lane-row', key: lane.id, style: { top: lane.y } },
@@ -234,21 +244,23 @@ function LaneLabels({ graph, earthTooltip }) {
           className: 'mv-lane-earth-trigger',
           type: 'button',
           'data-earth-lane': lane.id,
-          ...earthTooltip.triggerProps(lane.id, earth)
+          ...mapTooltip.triggerProps({ type: 'earth', id: lane.id, text: earth })
         }, h('strong', null, lane.label), h('span', { className: 'mv-lane-info', 'aria-hidden': true }, 'i')) :
           h('strong', null, lane.label),
-        earth && h('span', { id: earthTooltipId(lane.id) + '-description', hidden: true }, earth),
+        earth && h('span', { id: tooltipId('earth', lane.id) + '-description', hidden: true }, earth),
         lane.summary && h('span', { className: 'mv-lane-summary' }, lane.summary)
       )
     );
   });
 }
 
-function MapNode({ graph, node, movie, poster, scenes, index, onSelect }) {
+function MapNode({ graph, node, movie, poster, scenes, index, mapTooltip, onSelect }) {
   const label = node.label || movie?.title;
   const title = movie?.title || label;
   const date = node.timeLabel ?? node.year;
   const series = movie?.kind === 'series';
+  const priority = movie && !series ? getDoomsdayPriority(movie.id) : undefined;
+  const priorityLabel = priority && doomsdayLevels[priority.level];
   const milestone = node.id === crossoverId ? 'crossover' : node.status;
   const photos = !poster && scenes?.filter(scene => scene.url && scene.source);
   const image = poster || (photos?.length ? { url: photos[0].url, fallbackUrl: photos[1]?.url } : undefined);
@@ -259,13 +271,17 @@ function MapNode({ graph, node, movie, poster, scenes, index, onSelect }) {
     'data-map-movie': movie?.id,
     'data-multiverse-node': node.id,
     'data-media-kind': movie ? (series ? 'series' : 'film') : undefined,
+    'data-priority': priority?.level,
     'data-time-kind': node.timeKind,
     'data-story-time': node.timeYear,
     'data-lane': node.lane,
     'data-milestone': milestone,
     'aria-haspopup': node.id === doomsdayId ? 'dialog' : undefined,
     'aria-label': 'Abrir ' + title + (series ? ', serie' : '') + (date ? ', ' + date : ''),
-    title,
+    title: priority ? undefined : title,
+    ...(priority && mapTooltip.triggerProps({
+      type: 'priority', id: movie.id, text: priorityLabel, title, ...priority
+    })),
     onClick: () => onSelect(node, movie)
   },
     h('span', { className: 'mv-node-circle' },
@@ -274,7 +290,19 @@ function MapNode({ graph, node, movie, poster, scenes, index, onSelect }) {
     h('span', { className: 'mv-node-caption' },
       h('strong', null, label),
       date && h('small', { className: 'mv-date-label' }, date, series && h('span', { className: 'mv-series-tag' }, ' · Serie'))
-    )
+    ),
+    priority && h('span', { id: tooltipId('priority', movie.id) + '-description', hidden: true },
+      priorityLabel + '. ' + priority.reason)
+  );
+}
+
+function PriorityLegend() {
+  return h('section', { className: 'mv-priority-legend', 'aria-label': 'Prioridad de las películas rumbo a Doomsday' },
+    h('h2', null, 'Rumbo a Doomsday'),
+    h('ul', null, Object.entries(doomsdayLevels).map(([level, label]) =>
+      h('li', { key: level, 'data-priority': level },
+        h('span', { className: 'mv-priority-swatch', 'aria-hidden': true }), label)
+    ))
   );
 }
 
@@ -496,7 +524,7 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
   const graph = useMemo(() => indexGraph(movies), [movies]);
   const zoomControls = useMapZoom({ viewportRef: rail, contentRef: content, width: graph.width, height: graph.height, initialZoom });
   const { zoom } = zoomControls;
-  const earthTooltip = useEarthTooltip(rail, zoom);
+  const mapTooltip = useMapTooltip(rail, zoom);
   const canScroll = useScrollControls(rail, stage);
   const [showDoomsday, setShowDoomsday] = useState(false);
   const posters = assets.posters || {};
@@ -598,18 +626,19 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
             }))
           ),
           h(Connections, { graph }),
-          h(LaneLabels, { graph, earthTooltip }),
+          h(LaneLabels, { graph, mapTooltip }),
           graph.nodes.map((node, index) => {
             const id = filmId(node);
             return h(MapNode, {
               key: node.id, graph, node, index, movie: graph.movieById.get(id),
-              poster: posters[id], scenes: stills[id], onSelect: selectNode
+              poster: posters[id], scenes: stills[id], mapTooltip, onSelect: selectNode
             });
           })
         )
       )
     ),
-    earthTooltip.tooltip,
+    h(PriorityLegend),
+    mapTooltip.tooltip,
     showDoomsday && h(DoomsdayDialog, {
       graph, onClose: () => setShowDoomsday(false),
       onSelect: node => {

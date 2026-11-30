@@ -6,6 +6,8 @@ El mapa se lee de izquierda a derecha según cuándo ocurren los acontecimientos
 
 Cada línea explica la historia que recorre. Pasa el puntero por el nombre de la ruta o selecciónalo para ver su Tierra o continuidad. Las películas de Tobey Maguire, Andrew Garfield y Tom Holland se unen en *Spider-Man: No Way Home*. Las rutas de los X-Men, los Avengers y los Cuatro Fantásticos aportan contexto para *Avengers: Doomsday*.
 
+La leyenda **Rumbo a Doomsday** indica la prioridad de cada película. El aro dorado doble señala **Imprescindible**, el celeste liso señala **Con el resumen basta** y el gris punteado señala **Opcional**. Pasa el puntero o enfoca una miniatura para leer el motivo breve de su clasificación. También aparece al abrir cada ficha. La selección se basa en la guía de visionado y las conexiones anunciadas. [Guía de Disney+](https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday) · [Conexiones publicadas por Disney](https://thewaltdisneycompany.com/news/russo-brothers-avengers-endgame-doomsday/)
+
 Arrastra el mapa con el botón izquierdo del mouse o con el dedo. Usa la rueda para acercar o alejar el punto bajo el cursor. Los controles **+**, **−** y **Ver mapa completo** también funcionan con el teclado y en pantallas táctiles. El menú **Rutas** te lleva a una línea y cada título abre su ficha. [Abrir No Way Home](https://pierosc.github.io/marvel/#movie/no-way-home/1)
 
 - El orden de estreno comienza con *Iron Man* y permite saltar directamente a cualquiera de las seis fases. [Ver los estrenos](https://pierosc.github.io/marvel/#timeline)
