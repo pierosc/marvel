@@ -232,7 +232,8 @@
 }
 .mv-node-caption strong { font-size: 11px; font-weight: 750; }
 .mv-node-caption small { color: #c8cdc0; font-size: 10px; line-height: 1; }
-.mv-node[data-lane='webb'] .mv-node-caption { width: 145px; }
+.mv-node[data-lane='webb'] .mv-node-caption { top: calc(100% + 5px); width: 135px; }
+.mv-node[data-lane='webb'] .mv-node-caption strong { font-size: 10px; }
 .mv-node[data-milestone] { --mv-dot: 71px; }
 .mv-node[data-milestone] .mv-node-circle { border-width: 3px; }
 .mv-node[data-milestone] .mv-node-caption strong { color: var(--lane-color); font-size: 15px; }
