@@ -14,6 +14,7 @@ La selección reúne 96 largometrajes en siete grupos. Incluye 38 películas del
 GitHub Pages sirve la carpeta `docs/` de la rama `main` en `/marvel/`. Para actualizar el sitio después de modificar el mapa, los textos o las fotografías, ejecuta los siguientes comandos en la carpeta del proyecto con Node.js 20 o posterior.
 
 ```sh
+npm ci
 npm run build
 npm test
 ```
@@ -26,7 +27,7 @@ La portada de Pages y [la entrada directa a la línea del tiempo](https://pieros
 
 Abre `Marvel-Atlas.html` directamente para presentar sin instalar dependencias. El mapa, sus 38 portadas, los textos y los controles funcionan sin conexión. Los fotogramas de las diapositivas se cargan desde sus fuentes y requieren Internet. Cada fotograma tiene un pie y un enlace a la fuente.
 
-Para usar el servidor de desarrollo, ejecuta `npm run dev` y abre `http://localhost:4173`.
+Para usar el servidor de desarrollo, ejecuta `npm ci`, luego `npm run dev`, y abre `http://localhost:4173`.
 
 ## Docker
 
@@ -50,7 +51,7 @@ Abre `http://localhost:8088` si elegiste ese puerto. Usa `docker compose down` p
 - `src/movies.json` y `src/other-movies.json` contienen las películas, su narración y sus fuentes.
 - `src/stills.json` conserva las imágenes de escenas, sus pies y créditos. `src/assets.json` conserva las fuentes de los carteles.
 - `src/mcu-map.js` y `src/mcu-map.css` contienen el mapa, sus cruces y sus controles.
-- `src/app.js` controla la presentación y la selección de películas. Los estilos están en `src/styles.css`.
-- `scripts/build.mjs` prepara ambas distribuciones y la versión portable.
+- `src/app.js` y `src/guide-index.js` contienen los componentes de React para la presentación y el catálogo. Los estilos están en `src/styles.css`.
+- `scripts/build.mjs` genera el HTML inicial del mapa, empaqueta el JavaScript con esbuild y prepara ambas distribuciones y la versión portable.
 
 La selección original se cerró el 30 de noviembre de 2026. Las imágenes promocionales pertenecen a sus respectivos titulares. Proyecto fan.

@@ -1,5 +1,6 @@
-import { escapeHtml, narrativeLanes } from './catalog.js';
-import { renderCrossings } from './mcu-crossings.js';
+import { createElement as h, useEffect, useRef, useState } from 'react';
+import { narrativeLanes } from './catalog.js';
+import { Crossings } from './mcu-crossings.js';
 
 const routes = {
   stark: ['Iron Man', '#b52d32'], banner: ['Hulk', '#388340'],
@@ -57,99 +58,339 @@ const phases = [
   'Nace el equipo', 'El costo de ser héroes', 'La guerra por las Gemas',
   'Vivir después del Blip', 'Nuevos equipos y legados', 'Historias de otras Tierras'
 ];
-const escape = escapeHtml;
 const laneHeight = 82;
 const stationUnit = 100;
 
-function connectionLines(movies) {
-  const paths = [];
-  Object.entries(routes).forEach(([route, [, color]], laneIndex) => {
+function ConnectionLines({ movies }) {
+  const paths = Object.entries(routes).flatMap(([route, [, color]], laneIndex) => {
     const stops = [];
     movies.forEach((movie, index) => {
       const threads = movieRoutes[movie.id] || [];
       const port = threads.indexOf(route);
       if (port < 0) return;
       const spread = Math.min(36, (threads.length - 1) * 6);
-      const offset = threads.length > 1 ? spread * (port / (threads.length - 1) - .5) : 0;
-      stops.push((index + .5) * stationUnit + offset);
+      const offset = threads.length > 1 ? spread * (port / (threads.length - 1) - 0.5) : 0;
+      stops.push((index + 0.5) * stationUnit + offset);
     });
-    if (!stops.length) return;
+    if (!stops.length) return [];
+
     const y = 13 + laneIndex * 4;
     let d = '';
     if (stops.length === 1) {
-      d = 'M '+stops[0]+' 0 V '+(y - 4)+' Q '+stops[0]+' '+y+' '+(stops[0]+4)+' '+y+' h 8';
+      d = 'M ' + stops[0] + ' 0 V ' + (y - 4) + ' Q ' + stops[0] + ' ' + y + ' ' + (stops[0] + 4) + ' ' + y + ' h 8';
     }
     for (let i = 1; i < stops.length; i++) {
       const from = stops[i - 1];
       const to = stops[i];
-      d += ' M '+from+' 0 C '+from+' '+(y*.62)+' '+(from+7)+' '+y+' '+(from+15)+' '+y+
-        ' H '+(to-15)+' C '+(to-7)+' '+y+' '+to+' '+(y*.62)+' '+to+' 0';
+      d += ' M ' + from + ' 0 C ' + from + ' ' + (y * 0.62) + ' ' + (from + 7) + ' ' + y + ' ' + (from + 15) + ' ' + y +
+        ' H ' + (to - 15) + ' C ' + (to - 7) + ' ' + y + ' ' + to + ' ' + (y * 0.62) + ' ' + to + ' 0';
     }
-    paths.push('<path stroke="'+color+'" d="'+d+'" vector-effect="non-scaling-stroke"/>');
+    return h('path', { key: route, stroke: color, d, vectorEffect: 'non-scaling-stroke' });
   });
-  return '<svg class="mmap-wires" aria-hidden="true" viewBox="0 0 '+movies.length*stationUnit+' '+laneHeight+'" preserveAspectRatio="none"><g fill="none" stroke-width="2" stroke-linecap="round">'+paths.join('')+'</g></svg>';
+
+  return h('svg', {
+    className: 'mmap-wires',
+    'aria-hidden': true,
+    viewBox: '0 0 ' + movies.length * stationUnit + ' ' + laneHeight,
+    preserveAspectRatio: 'none'
+  }, h('g', { fill: 'none', strokeWidth: 2, strokeLinecap: 'round' }, paths));
 }
 
-function station(movie, posters, index, lane, indexInLane, story) {
-  const era = story ? movie.era : String(movie.year);
-  const previous = lane.items[indexInLane - 1];
-  const previousEra = previous && (story ? previous.era : String(previous.year));
-  const first = indexInLane === 0;
-  const group = story ? lane.title : 'Fase '+movie.phase;
-  const poster = posters[movie.id] || Object.values(posters).find(entry =>
-    entry.title === movie.originalTitle && (!entry.year || entry.year === movie.year)
+function Poster({ movie, poster, index }) {
+  const sources = [...new Set([poster?.file, poster?.url, poster?.fallbackUrl].filter(Boolean))];
+  const [sourceIndex, setSourceIndex] = useState(0);
+  const image = useRef(null);
+  const source = sources[sourceIndex];
+
+  useEffect(() => {
+    if (image.current?.complete && !image.current.naturalWidth) setSourceIndex(sourceIndex + 1);
+  }, [source, sourceIndex]);
+
+  return h('span', { className: 'mmap-poster' },
+    h('span', { className: 'mmap-initial', 'aria-hidden': true }, movie.title.slice(0, 1)),
+    source && h('img', {
+      ref: image,
+      'data-map-poster': movie.id,
+      src: source,
+      alt: 'Portada de ' + movie.title,
+      width: 56,
+      height: 56,
+      loading: index < 15 ? 'eager' : 'lazy',
+      decoding: 'async',
+      referrerPolicy: 'no-referrer',
+      onError: () => setSourceIndex(sourceIndex + 1)
+    })
   );
-  const imageSource = poster?.file || poster?.url;
-  const image = imageSource
-    ? '<img data-map-poster="'+escape(movie.id)+'" src="'+escape(imageSource)+'" alt="Portada de '+escape(movie.title)+'" width="56" height="56" loading="'+(index < 15 ? 'eager' : 'lazy')+'" decoding="async" referrerpolicy="no-referrer">'
-    : '';
-  const phase = story ? '' : ' data-station-phase="'+movie.phase+'"'+(first ? ' id="mcu-phase-'+movie.phase+'"' : '');
-  return '<div class="mmap-station">'+
-    '<button type="button" class="mmap-stop" data-map-movie="'+escape(movie.id)+'"'+phase+' aria-label="Abrir '+escape(movie.title)+', '+escape(era)+', '+escape(group)+'">'+
-      '<span class="mmap-poster"><span class="mmap-initial" aria-hidden="true">'+escape(movie.title.slice(0,1))+'</span>'+image+'</span>'+
-      '<span class="mmap-label"><strong>'+escape(movie.title)+'</strong><span class="mmap-sr">'+escape(era)+'</span></span>'+
-    '</button>'+
-    '<span class="mmap-period" aria-hidden="true">'+(era !== previousEra ? '<span>'+escape(era)+'</span>' : '')+(first ? '<small>'+escape(group)+'</small>' : '')+'</span>'+
-  '</div>';
 }
 
-function arrow(direction) {
-  const path = direction < 0 ? 'M19 12H5m6-6-6 6 6 6' : 'M5 12h14m-6-6 6 6-6 6';
-  return '<button class="mmap-arrow" type="button" data-map-step="'+direction+'" aria-controls="mcu-rail" aria-label="'+(direction < 0 ? 'Retroceder' : 'Avanzar')+' por la línea del tiempo"'+(direction < 0 ? ' disabled' : '')+'><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg></button>';
+function Station({ movie, poster, index, previous, group, story, onOpenMovie }) {
+  const era = story ? movie.era : String(movie.year);
+  const previousEra = previous && (story ? previous.era : String(previous.year));
+
+  return h('div', { className: 'mmap-station' },
+    h('button', {
+      type: 'button',
+      className: 'mmap-stop',
+      'data-map-movie': movie.id,
+      'data-station-phase': story ? undefined : movie.phase,
+      id: !story && !previous ? 'mcu-phase-' + movie.phase : undefined,
+      'aria-label': 'Abrir ' + movie.title + ', ' + era + ', ' + group,
+      onClick: () => onOpenMovie(movie.id)
+    },
+      h(Poster, { movie, poster, index }),
+      h('span', { className: 'mmap-label' },
+        h('strong', null, movie.title),
+        h('span', { className: 'mmap-sr' }, era)
+      )
+    ),
+    h('span', { className: 'mmap-period', 'aria-hidden': true },
+      era !== previousEra && h('span', null, era),
+      !previous && h('small', null, group)
+    )
+  );
 }
 
-function mapMenu(story) {
-  const phaseButtons = phases.map((name,i) =>
-    '<button type="button" data-map-phase="'+(i+1)+'" aria-label="Ir a la fase '+(i+1)+', '+escape(name)+'" title="'+escape(name)+'">'+(i+1)+'</button>'
-  ).join('');
-  const legend = Object.values(routes).map(([name,color]) =>
-    '<li><i style="--route:'+color+'"></i>'+escape(name)+'</li>'
-  ).join('');
-  return '<details class="mmap-menu"><summary aria-label="Opciones de la cronología" title="Opciones de la cronología">'+
-    '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h9m4 0h5M3 17h4m4 0h10"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></summary>'+
-    '<div class="mmap-menu-panel"><button data-map-order="'+(story ? 'release' : 'story')+'" type="button">'+(story ? 'Ver orden de estreno' : 'Ver orden de la historia')+'</button>'+
-    (story ? '' : '<div class="mmap-jumps" role="group" aria-label="Ir a una fase"><span>Fase</span>'+phaseButtons+'</div>')+
-    '<button type="button" data-action="index">Buscar película</button><button type="button" data-map-other>Otros universos</button>'+
-    '<label class="mmap-route-switch"><input type="checkbox"> Ver líneas de las franquicias</label><ul class="mmap-route-key">'+legend+'</ul>'+
-    renderCrossings()+'<button type="button" data-action="full">Pantalla completa</button></div></details>';
+function TimelineArrow({ direction, disabled, onStep }) {
+  const back = direction < 0;
+  return h('button', {
+    className: 'mmap-arrow',
+    type: 'button',
+    'data-map-step': direction,
+    'aria-controls': 'mcu-rail',
+    'aria-label': (back ? 'Retroceder' : 'Avanzar') + ' por la línea del tiempo',
+    disabled,
+    onClick: () => onStep(direction)
+  }, h('svg', { 'aria-hidden': true, viewBox: '0 0 24 24' },
+    h('path', { d: back ? 'M19 12H5m6-6-6 6 6 6' : 'M5 12h14m-6-6 6 6-6 6' })
+  ));
 }
 
-export function renderMcuMap(movies, assets = {}, order = 'release') {
+function TimelineMenu({ story, menuRef, phase, onJump, onOpenMovie, onOpenIndex, onChangeOrder, onFullscreen }) {
+  const phaseButtons = phases.map((name, index) =>
+    h('button', {
+      key: name,
+      type: 'button',
+      'data-map-phase': index + 1,
+      'aria-label': 'Ir a la fase ' + (index + 1) + ', ' + name,
+      'aria-current': phase === index + 1 ? 'step' : undefined,
+      title: name,
+      onClick: () => onJump(index + 1)
+    }, index + 1)
+  );
+  const legend = Object.values(routes).map(([name, color]) =>
+    h('li', { key: name }, h('i', { style: { '--route': color } }), name)
+  );
+  return h('details', { className: 'mmap-menu', ref: menuRef },
+    h('summary', { 'aria-label': 'Opciones de la cronología', title: 'Opciones de la cronología' },
+      h('svg', { 'aria-hidden': true, viewBox: '0 0 24 24' },
+        h('path', { d: 'M3 7h9m4 0h5M3 17h4m4 0h10' }),
+        h('circle', { cx: 14, cy: 7, r: 2 }),
+        h('circle', { cx: 9, cy: 17, r: 2 })
+      )
+    ),
+    h('div', { className: 'mmap-menu-panel', key: story ? 'story' : 'release' },
+      h('button', {
+        type: 'button',
+        'data-map-order': story ? 'release' : 'story',
+        onClick: () => onChangeOrder(story ? 'release' : 'story')
+      },
+        story ? 'Ver orden de estreno' : 'Ver orden de la historia'
+      ),
+      !story && h('div', { className: 'mmap-jumps', role: 'group', 'aria-label': 'Ir a una fase' },
+        h('span', null, 'Fase'), phaseButtons
+      ),
+      h('button', { type: 'button', 'data-action': 'index', onClick: () => onOpenIndex() }, 'Buscar película'),
+      h('button', { type: 'button', 'data-map-other': '', onClick: () => onOpenIndex('other') }, 'Otros universos'),
+      h('label', { className: 'mmap-route-switch' },
+        h('input', { type: 'checkbox' }), ' Ver líneas de las franquicias'
+      ),
+      h('ul', { className: 'mmap-route-key' }, legend),
+      h(Crossings, { onOpenMovie }),
+      h('button', { type: 'button', 'data-action': 'full', onClick: () => onFullscreen() }, 'Pantalla completa')
+    )
+  );
+}
+
+function positionLabel(rail, stop) {
+  const width = stop?.querySelector('.mmap-label')?.offsetWidth;
+  if (!width) return;
+  const viewport = rail.getBoundingClientRect();
+  const circle = stop.getBoundingClientRect();
+  if (circle.right <= viewport.left || circle.left >= viewport.right) {
+    stop.style.removeProperty('--label-shift');
+    return;
+  }
+  const center = circle.left + circle.width / 2;
+  const margin = width / 2 + 4;
+  const visibleCenter = Math.min(viewport.right - margin, Math.max(viewport.left + margin, center));
+  stop.style.setProperty('--label-shift', Math.round(visibleCenter - center) + 'px');
+}
+
+function positionEventLabel(event) {
+  positionLabel(event.currentTarget, event.target.closest('.mmap-stop'));
+}
+
+function useRailControls(railRef, order) {
+  const [controls, setControls] = useState({ atStart: true, atEnd: false, phase: 1 });
+
+  useEffect(() => {
+    const rail = railRef.current;
+    let frame;
+    function scheduleUpdate() {
+      if (frame !== undefined) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = undefined;
+        const maxOffset = Math.max(0, rail.scrollWidth - rail.clientWidth);
+        const atStart = rail.scrollLeft <= 2;
+        const atEnd = rail.scrollLeft >= maxOffset - 2;
+        const leadingEdge = rail.getBoundingClientRect().left;
+        const stops = [...rail.querySelectorAll('[data-station-phase]')];
+        const visible = maxOffset > 0 && atEnd ? stops.at(-1) :
+          stops.find(station => station.getBoundingClientRect().right > leadingEdge + 15);
+        const phase = Number(visible?.dataset.stationPhase) || 1;
+        setControls(current => current.atStart === atStart && current.atEnd === atEnd && current.phase === phase
+          ? current : { atStart, atEnd, phase });
+        rail.querySelectorAll('.mmap-stop:hover, .mmap-stop:focus-visible').forEach(stop => positionLabel(rail, stop));
+      });
+    }
+
+    rail.addEventListener('scroll', scheduleUpdate, { passive: true });
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(scheduleUpdate);
+    if (observer) observer.observe(rail);
+    else window.addEventListener('resize', scheduleUpdate);
+    scheduleUpdate();
+    return () => {
+      rail.removeEventListener('scroll', scheduleUpdate);
+      if (observer) observer.disconnect();
+      else window.removeEventListener('resize', scheduleUpdate);
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+    };
+  }, [railRef, order]);
+
+  return controls;
+}
+
+function slideRail(rail, direction) {
+  const stops = [...rail.querySelectorAll('.mmap-station')];
+  const left = rail.getBoundingClientRect().left;
+  const origins = stops.map(stop => rail.scrollLeft + stop.getBoundingClientRect().left - left);
+  const destination = rail.scrollLeft + direction * rail.clientWidth * 0.85;
+  const candidates = origins.filter(x => direction > 0 ? x > rail.scrollLeft + 2 : x < rail.scrollLeft - 2);
+  const offset = candidates.length ? candidates.reduce((first, second) =>
+    Math.abs(second - destination) < Math.abs(first - destination) ? second : first
+  ) : destination;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  rail.scrollTo({ left: offset, behavior: reducedMotion ? 'instant' : 'smooth' });
+}
+
+function stepFocusedStation(event) {
+  if (event.ctrlKey || event.metaKey || event.altKey || !['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+  const station = event.target.closest('.mmap-stop');
+  if (!station) return;
+  const stops = [...event.currentTarget.querySelectorAll('.mmap-stop')];
+  const next = stops[stops.indexOf(station) + (event.key === 'ArrowRight' ? 1 : -1)];
+  event.preventDefault();
+  next?.focus({ preventScroll: true });
+  next?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+}
+
+function closeMenu(menu, restoreFocus) {
+  if (!menu?.open) return;
+  menu.open = false;
+  if (restoreFocus) menu.querySelector('summary')?.focus({ preventScroll: true });
+}
+
+export function McuMap({ movies, assets = {}, order = 'release', onOpenMovie, onOpenIndex, onChangeOrder, onFullscreen }) {
+  const railRef = useRef(null);
+  const menuRef = useRef(null);
+  const { atStart, atEnd, phase } = useRailControls(railRef, order);
+
+  useEffect(() => {
+    function closeOutsideMenu(event) {
+      const menu = menuRef.current;
+      if (!menu?.contains(event.target)) closeMenu(menu, false);
+    }
+    function closeMenuOnEscape(event) {
+      if (event.key === 'Escape' && !document.querySelector('dialog[open]')) closeMenu(menuRef.current, true);
+    }
+    document.addEventListener('click', closeOutsideMenu);
+    document.addEventListener('keydown', closeMenuOnEscape);
+    return () => {
+      document.removeEventListener('click', closeOutsideMenu);
+      document.removeEventListener('keydown', closeMenuOnEscape);
+    };
+  }, []);
+
+  function menuAction(action) {
+    return value => {
+      closeMenu(menuRef.current, true);
+      action(value);
+    };
+  }
+
+  function jumpToPhase(number) {
+    const station = railRef.current.querySelector('#mcu-phase-' + number);
+    station?.scrollIntoView?.({ block: 'nearest', inline: 'start', behavior: 'instant' });
+    station?.focus({ preventScroll: true });
+  }
+
+  function changeOrder(nextOrder) {
+    railRef.current.scrollLeft = 0;
+    onChangeOrder(nextOrder);
+  }
+
   const story = order === 'story';
-  const released = movies.filter(m => m.universe === 'mcu');
-  const lanes = story ? narrativeLanes(released) : phases.map((title,i) => ({
-    title, items:released.filter(movie => movie.phase === i+1)
+  const released = movies.filter(movie => movie.universe === 'mcu');
+  const lanes = story ? narrativeLanes(released) : phases.map((title, index) => ({
+    title, items: released.filter(movie => movie.phase === index + 1)
   }));
+  const posters = assets.posters || {};
   const ordered = lanes.flatMap(lane => lane.items);
   let index = 0;
-  const stations = lanes.map(lane => lane.items.map((movie,i) =>
-    station(movie, assets.posters || {}, index++, lane, i, story)
-  ).join('')).join('');
-  return '<main id="content" class="mmap">'+
-    '<header class="mmap-head"><h1>Cronología del <b>MCU</b></h1>'+mapMenu(story)+'</header>'+
-    '<section class="mmap-stage" aria-label="'+(story ? 'Orden de la historia, por continuidad' : 'Orden de estreno')+'">'+
-      arrow(-1)+'<div id="mcu-rail" class="mmap-rail" tabindex="0" role="region" aria-label="Línea del tiempo. Selecciona una portada para abrir el resumen.">'+
-        '<div class="mmap-track">'+connectionLines(ordered)+stations+'</div>'+
-      '</div>'+arrow(1)+
-    '</section></main>';
+  const stations = lanes.flatMap(lane => lane.items.map((movie, indexInLane) => {
+    const poster = posters[movie.id] || Object.values(posters).find(entry =>
+      entry.title === movie.originalTitle && (!entry.year || entry.year === movie.year)
+    );
+    return h(Station, {
+      key: movie.id,
+      movie,
+      poster,
+      index: index++,
+      previous: lane.items[indexInLane - 1],
+      group: story ? lane.title : 'Fase ' + movie.phase,
+      story,
+      onOpenMovie
+    });
+  }));
+
+  return h('main', { id: 'content', className: 'mmap' },
+    h('header', { className: 'mmap-head' },
+      h('h1', null, 'Cronología del ', h('b', null, 'MCU')),
+      h(TimelineMenu, {
+        story,
+        menuRef,
+        phase,
+        onJump: menuAction(jumpToPhase),
+        onOpenMovie: menuAction(onOpenMovie),
+        onOpenIndex: menuAction(onOpenIndex),
+        onChangeOrder: menuAction(changeOrder),
+        onFullscreen: menuAction(onFullscreen)
+      })
+    ),
+    h('section', { className: 'mmap-stage', 'aria-label': story ? 'Orden de la historia, por continuidad' : 'Orden de estreno' },
+      h(TimelineArrow, { direction: -1, disabled: atStart, onStep: direction => slideRail(railRef.current, direction) }),
+      h('div', {
+        ref: railRef,
+        id: 'mcu-rail',
+        className: 'mmap-rail',
+        tabIndex: 0,
+        role: 'region',
+        'aria-label': 'Línea del tiempo. Selecciona una portada para abrir el resumen.',
+        onPointerOver: positionEventLabel,
+        onFocus: positionEventLabel,
+        onKeyDown: stepFocusedStation
+      }, h('div', { className: 'mmap-track' }, h(ConnectionLines, { movies: ordered }), stations)),
+      h(TimelineArrow, { direction: 1, disabled: atEnd, onStep: direction => slideRail(railRef.current, direction) })
+    )
+  );
 }

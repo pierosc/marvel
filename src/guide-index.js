@@ -1,4 +1,5 @@
-import { escapeHtml, universes, filterMovies, narrativeLanes, getStored } from './catalog.js';
+import { createElement as h, Fragment, useLayoutEffect, useRef, useState } from 'react';
+import { universes, filterMovies, narrativeLanes } from './catalog.js';
 
 const guideIndexStyles = `
 .guide-index {
@@ -68,128 +69,139 @@ const guideIndexStyles = `
 }
 `;
 
-/** Open the book index and return its native dialog for programmatic closing. */
-export function createGuideIndex({ movies, activeId, onSelect, onClose, initialTab = 'index' }) {
-  const trigger = document.activeElement;
-  const currentMovie = movies.find(movie => movie.id === activeId);
-  const availableUniverses = universes.filter(u => u.id === 'all' || movies.some(m => m.universe === u.id));
-  const names = new Map(universes.map(item => [item.id, item.name]));
-  const seen = getStored('marvel-atlas-seen', []);
-  const dialog = document.createElement('dialog');
-  const styles = document.createElement('style');
-  let tab = initialTab === 'timeline' ? 'timeline' : 'index';
-  let orderedMovies = [];
-  let closing = false;
+const universeNames = new Map(universes.map(universe => [universe.id, universe.name]));
+const modes = [
+  ['index', 'Índice de películas'],
+  ['timeline', 'Línea del tiempo']
+];
 
-  dialog.className = 'guide-index';
-  dialog.setAttribute('aria-labelledby', 'gi-heading');
-  styles.textContent = guideIndexStyles;
-  dialog.innerHTML = `
-    <div class="gi-header"><h2 id="gi-heading">Guía de la presentación</h2>
-      <button type="button" class="gi-close" aria-label="Cerrar índice" data-gi-close>×</button></div>
-    <div class="gi-controls">
-      <div class="gi-tabs" role="group" aria-label="Vista de la guía">
-        <button type="button" data-gi-tab="index">Índice de películas</button>
-        <button type="button" data-gi-tab="timeline">Línea del tiempo</button>
-      </div>
-      <div class="gi-filters">
-        <label class="gi-control">Buscar<input type="search" data-gi-search placeholder="Película o personaje" autocomplete="off"></label>
-        <label class="gi-control">Universo<select data-gi-universe>${availableUniverses.map(u =>
-          `<option value="${escapeHtml(u.id)}">${escapeHtml(u.name)}</option>`).join('')}</select></label>
-      </div>
-      <div class="gi-options">
-        <label class="gi-seen"><input type="checkbox" data-gi-seen>Solo vistas</label>
-        <label class="gi-order" data-gi-order-label>Orden
-          <select data-gi-order><option value="story">De la historia</option><option value="release">De estreno</option></select>
-        </label>
-        <span class="gi-count" data-gi-count role="status"></span>
-      </div>
-    </div>
-    <div class="gi-results" data-gi-results></div>`;
-  dialog.prepend(styles);
-  const search = dialog.querySelector('[data-gi-search]');
-  const universe = dialog.querySelector('[data-gi-universe]');
-  const seenOnly = dialog.querySelector('[data-gi-seen]');
-  const order = dialog.querySelector('[data-gi-order]');
-  const results = dialog.querySelector('[data-gi-results]');
-  if (tab === 'timeline' && currentMovie) universe.value = currentMovie.universe;
+function MovieRow({ movie, current, story, timeline, onSelect }) {
+  const title = h('span', { className: 'gi-title' }, movie.title);
+  const badge = current && h('span', { className: 'gi-current' }, 'En pantalla');
 
-  function row(movie, timeline = false, story = false) {
-    const current = movie.id === activeId;
-    const year = escapeHtml(story ? movie.era : movie.year);
-    const detail = timeline ? movie.connection : names.get(movie.universe);
-    const badge = current ? '<span class="gi-current">En pantalla</span>' : '';
-    const title = `<span class="gi-title">${escapeHtml(movie.title)}</span>`;
-    const copy = timeline ? title + badge + `<span class="gi-connection">${escapeHtml(detail)}</span>` :
-      `<span>${title}<span class="gi-meta">${escapeHtml(detail)}</span></span>${badge}`;
-    return `<button class="gi-row" type="button" data-gi-movie="${escapeHtml(movie.id)}"
-      ${current ? 'aria-current="true"' : ''}><span class="gi-year">${year}</span>${copy}</button>`;
-  }
-
-  function update() {
-    const timeline = tab === 'timeline';
-    const story = timeline && order.value === 'story';
-    dialog.querySelectorAll('[data-gi-tab]').forEach(button => {
-      button.setAttribute('aria-pressed', String(button.dataset.giTab === tab));
-    });
-    dialog.querySelector('[data-gi-order-label]').hidden = !timeline;
-    const filtered = filterMovies(movies, {
-      query: search.value, universe: universe.value, seenOnly: seenOnly.checked,
-      seen: Array.isArray(seen) ? seen : [], order: story ? 'story' : 'release'
-    });
-    dialog.querySelector('[data-gi-count]').textContent = `${filtered.length} ${filtered.length === 1 ? 'película' : 'películas'}`;
-    orderedMovies = filtered;
-    if (!filtered.length) {
-      results.innerHTML = '<div class="gi-empty"><p>Ninguna película coincide con los filtros.</p><button type="button" class="gi-reset" data-gi-reset>Limpiar filtros</button></div>';
-    } else if (timeline) {
-      const groups = story ? narrativeLanes(filtered) : [{ title: 'Estrenos', items: filtered }];
-      orderedMovies = groups.flatMap(group => group.items);
-      const note = story ? 'Cada recorrido sigue los acontecimientos principales de su continuidad. Incluye spoilers.' :
-        'Año del estreno original de cada película. Las conexiones incluyen spoilers.';
-      results.innerHTML = `<p class="gi-blurb">${note}</p>` + groups.map(group =>
-        `<section class="gi-group"><h3>${escapeHtml(group.title)}</h3><div class="gi-timeline">${group.items.map(movie => row(movie, true, story)).join('')}</div></section>`).join('');
-    } else {
-      results.innerHTML = filtered.map(movie => row(movie)).join('');
-    }
-    results.scrollTop = 0;
-  }
-
-  function closeIndex(selection) {
-    if (closing) return;
-    closing = true;
-    const movieIds = orderedMovies.map(movie => movie.id);
-    if (dialog.open) dialog.close();
-    dialog.remove();
-    if (trigger?.isConnected) trigger.focus({ preventScroll: true });
-    onClose?.();
-    if (selection) onSelect(selection, movieIds);
-  }
-
-  search.addEventListener('input', update);
-  [universe, seenOnly, order].forEach(control => control.addEventListener('change', update));
-  dialog.addEventListener('close', () => closeIndex());
-  dialog.addEventListener('cancel', event => { event.preventDefault(); closeIndex(); });
-  dialog.addEventListener('keydown', event => event.stopPropagation());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) {
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeIndex();
-      return;
-    }
-    const button = event.target.closest('button');
-    if (!button) return;
-    if (button.hasAttribute('data-gi-close')) return closeIndex();
-    if (button.dataset.giMovie) return closeIndex(button.dataset.giMovie);
-    if (button.dataset.giTab) tab = button.dataset.giTab;
-    if (button.hasAttribute('data-gi-reset')) {
-      search.value = ''; universe.value = 'all'; seenOnly.checked = false;
-    }
-    update();
-  });
-  update();
-  document.body.append(dialog);
-  dialog.showModal();
-  dialog.querySelector(`[data-gi-tab="${tab}"]`).focus({ preventScroll: true });
-  return dialog;
+  return h('button', {
+    className: 'gi-row', type: 'button', 'data-gi-movie': movie.id, 'aria-current': current || undefined,
+    onClick: () => onSelect(movie.id)
+  },
+  h('span', { className: 'gi-year' }, story ? movie.era : movie.year),
+  timeline
+    ? h(Fragment, null, title, badge, h('span', { className: 'gi-connection' }, movie.connection))
+    : h(Fragment, null,
+      h('span', null, title, h('span', { className: 'gi-meta' }, universeNames.get(movie.universe))),
+      badge
+    ));
 }
 
+export function GuideIndex({ movies, activeId, seen, onClose, onSelect, initialTab = 'index' }) {
+  const dialog = useRef(null);
+  const activeTab = useRef(null);
+  const results = useRef(null);
+  const [tab, setTab] = useState(initialTab === 'timeline' ? 'timeline' : 'index');
+  const [universe, setUniverse] = useState(() => tab === 'timeline'
+    ? movies.find(movie => movie.id === activeId)?.universe ?? 'all'
+    : 'all');
+  const [query, setQuery] = useState('');
+  const [seenOnly, setSeenOnly] = useState(false);
+  const [order, setOrder] = useState('story');
+
+  const availableUniverses = universes.filter(entry =>
+    entry.id === 'all' || movies.some(movie => movie.universe === entry.id)
+  );
+  const timeline = tab === 'timeline';
+  const story = timeline && order === 'story';
+  const filtered = filterMovies(movies, { query, universe, seenOnly, seen, order: story ? 'story' : 'release' });
+  const groups = story ? narrativeLanes(filtered) : [{ title: 'Estrenos', items: filtered }];
+  const orderedMovies = timeline ? groups.flatMap(group => group.items) : filtered;
+
+  useLayoutEffect(() => {
+    const element = dialog.current;
+    element.showModal();
+    activeTab.current.focus({ preventScroll: true });
+    return () => {
+      if (element.open) element.close();
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    results.current.scrollTop = 0;
+  }, [tab, query, universe, seenOnly, order]);
+
+  const row = movie => h(MovieRow, {
+    key: movie.id, movie, current: movie.id === activeId, story, timeline,
+    onSelect: id => onSelect(id, orderedMovies)
+  });
+
+  function reset() {
+    setQuery('');
+    setUniverse('all');
+    setSeenOnly(false);
+  }
+
+  function clickBackdrop(event) {
+    if (event.target !== event.currentTarget) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
+  }
+
+  const list = filtered.length === 0
+    ? h('div', { className: 'gi-empty' },
+      h('p', null, 'Ninguna película coincide con los filtros.'),
+      h('button', { type: 'button', className: 'gi-reset', 'data-gi-reset': '', onClick: reset }, 'Limpiar filtros'))
+    : timeline
+      ? h(Fragment, null,
+        h('p', { className: 'gi-blurb' }, story
+          ? 'Cada recorrido sigue los acontecimientos principales de su continuidad. Incluye spoilers.'
+          : 'Año del estreno original de cada película. Las conexiones incluyen spoilers.'),
+        groups.map(group => h('section', { className: 'gi-group', key: group.title },
+          h('h3', null, group.title),
+          h('div', { className: 'gi-timeline' }, group.items.map(row)))))
+      : filtered.map(row);
+
+  return h('dialog', {
+    ref: dialog, className: 'guide-index', 'aria-labelledby': 'gi-heading', onClose, onClick: clickBackdrop,
+    onCancel: event => { event.preventDefault(); onClose(); },
+    onKeyDown: event => event.stopPropagation()
+  },
+  h('style', null, guideIndexStyles),
+  h('div', { className: 'gi-header' },
+    h('h2', { id: 'gi-heading' }, 'Guía de la presentación'),
+    h('button', {
+      type: 'button', className: 'gi-close', 'aria-label': 'Cerrar índice', 'data-gi-close': '', onClick: onClose
+    }, '×')
+  ),
+  h('div', { className: 'gi-controls' },
+    h('div', { className: 'gi-tabs', role: 'group', 'aria-label': 'Vista de la guía' },
+      modes.map(([mode, label]) => h('button', {
+        key: mode, ref: mode === tab ? activeTab : undefined, type: 'button', 'data-gi-tab': mode,
+        'aria-pressed': mode === tab, onClick: () => setTab(mode)
+      }, label))
+    ),
+    h('div', { className: 'gi-filters' },
+      h('label', { className: 'gi-control' }, 'Buscar', h('input', {
+        type: 'search', 'data-gi-search': '', placeholder: 'Película o personaje', autoComplete: 'off',
+        value: query, onChange: event => setQuery(event.target.value)
+      })),
+      h('label', { className: 'gi-control' }, 'Universo', h('select', {
+        'data-gi-universe': '', value: universe, onChange: event => setUniverse(event.target.value)
+      }, availableUniverses.map(entry => h('option', { key: entry.id, value: entry.id }, entry.name))))
+    ),
+    h('div', { className: 'gi-options' },
+      h('label', { className: 'gi-seen' },
+        h('input', {
+          type: 'checkbox', 'data-gi-seen': '', checked: seenOnly, onChange: event => setSeenOnly(event.target.checked)
+        }), 'Solo vistas'
+      ),
+      h('label', { className: 'gi-order', 'data-gi-order-label': '', hidden: !timeline }, 'Orden',
+        h('select', { 'data-gi-order': '', value: order, onChange: event => setOrder(event.target.value) },
+          h('option', { value: 'story' }, 'De la historia'),
+          h('option', { value: 'release' }, 'De estreno')
+        )
+      ),
+      h('span', { className: 'gi-count', 'data-gi-count': '', role: 'status' },
+        filtered.length + (filtered.length === 1 ? ' película' : ' películas')
+      )
+    )
+  ),
+  h('div', { ref: results, className: 'gi-results', 'data-gi-results': '' }, list));
+}

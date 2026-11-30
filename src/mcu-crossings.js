@@ -1,3 +1,5 @@
+import { createElement as h } from 'react';
+
 const crossings = [
   {
     year: 2012, film: 'The Avengers', id: 'avengers',
@@ -49,16 +51,29 @@ const crossings = [
   }
 ];
 
-function filmButton(id, label) {
-  return `<button type="button" data-map-movie="${id}">${label}</button>`;
+function FilmButton({ id, label, onOpenMovie }) {
+  return h('button', { type: 'button', 'data-map-movie': id, onClick: () => onOpenMovie(id) }, label);
 }
 
-export function renderCrossings() {
-  return `<details class="mcu-crossings"><summary>Ocho cruces explicados <small>Incluye desenlaces</small></summary><div class="mcu-crossings-list">${crossings.map(crossing => `
-    <details class="mcu-crossing">
-      <summary><span>${crossing.year} · ${crossing.film}</span><strong>${crossing.question}</strong></summary>
-      <p>${crossing.explanation}</p>
-      <div class="mcu-crossing-films"><span>Películas que llevan al cruce</span>${crossing.leads.map(([id, title]) => filmButton(id, title)).join('')}</div>
-      <div class="mcu-crossing-films"><span>El encuentro</span>${filmButton(crossing.id, crossing.film)}</div>
-    </details>`).join('')}</div></details>`;
+export function Crossings({ onOpenMovie }) {
+  return h('details', { className: 'mcu-crossings' },
+    h('summary', null, 'Ocho cruces explicados ', h('small', null, 'Incluye desenlaces')),
+    h('div', { className: 'mcu-crossings-list' }, crossings.map(crossing =>
+      h('details', { className: 'mcu-crossing', key: crossing.id },
+        h('summary', null,
+          h('span', null, crossing.year + ' · ' + crossing.film),
+          h('strong', null, crossing.question)
+        ),
+        h('p', null, crossing.explanation),
+        h('div', { className: 'mcu-crossing-films' },
+          h('span', null, 'Películas que llevan al cruce'),
+          crossing.leads.map(([id, label]) => h(FilmButton, { key: id, id, label, onOpenMovie }))
+        ),
+        h('div', { className: 'mcu-crossing-films' },
+          h('span', null, 'El encuentro'),
+          h(FilmButton, { id: crossing.id, label: crossing.film, onOpenMovie })
+        )
+      )
+    ))
+  );
 }
