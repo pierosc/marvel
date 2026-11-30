@@ -20,6 +20,8 @@ npm test
 
 La compilación actualiza `docs/`, `dist/` y `Marvel-Atlas.html`. Sube los archivos generados junto con los cambios de código para publicar la nueva edición.
 
+La portada de Pages y [la entrada directa a la línea del tiempo](https://pierosc.github.io/marvel/linea-del-tiempo.html) incluyen el código, los estilos y los datos del mapa en el HTML. Los 38 carteles se cargan desde `assets/posters/` en el mismo sitio.
+
 ## Abrir en una computadora
 
 Abre `Marvel-Atlas.html` directamente para presentar sin instalar dependencias. El mapa, sus 38 portadas, los textos y los controles funcionan sin conexión. Los fotogramas de las diapositivas se cargan desde sus fuentes y requieren Internet. Cada fotograma tiene un pie y un enlace a la fuente.

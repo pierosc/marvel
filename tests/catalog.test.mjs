@@ -59,17 +59,34 @@ test('User-visible text is escaped for safe HTML insertion', () => {
   assert.equal(escapeHtml('<img src=x onerror="alert(1)"> &'), '&lt;img src=x onerror=&quot;alert(1)&quot;&gt; &amp;');
 });
 
-test('GitHub Pages contains the same presentation and resolves static files under /marvel/', async () => {
+test('Both Pages URLs open the horizontal timeline and movie slides using the code and styles in the document', async () => {
   const published = new URL('../docs/', import.meta.url);
-  const html = await readFile(new URL('index.html', published), 'utf8');
-  assert.equal(html, await readFile(new URL('../index.html', import.meta.url), 'utf8'));
-  const local = [...html.matchAll(/(?:href|src)="([^"#]+)"/g)]
-    .map(match => match[1]).filter(url => !/^https?:/.test(url));
-  assert.ok(local.some(url => url.endsWith('app.js')));
-  for (const url of local) {
-    const absolute = new URL(url, 'https://example.org/marvel/');
-    assert.ok(absolute.pathname.startsWith('/marvel/'), url);
-    assert.ok((await readFile(new URL(url, published))).length, url);
+  const site = new URL('https://pierosc.github.io/marvel/');
+  const styles = await Promise.all(['styles.css','mcu-map.css'].map(name =>
+    readFile(new URL('../src/' + name, import.meta.url), 'utf8')));
+  for (const entry of ['index.html', 'linea-del-tiempo.html']) {
+    const page = new URL(entry, published);
+    const {html, app, location, clickControl} = await openPresentation('', page);
+    assert.ok(!/<script\b[^>]*\bsrc\s*=/i.test(html), entry + ' must load the app inline');
+    assert.ok(!/<link\b[^>]*rel=["']stylesheet["']/i.test(html), entry + ' must load styles inline');
+    for (const css of styles) assert.ok(html.includes(css), entry + ' must include the current source styles');
+    assert.equal([...app.innerHTML.matchAll(/id="mcu-rail"/g)].length, 1, entry);
+    const stops = timelineStops(app.innerHTML);
+    assert.deepEqual(stops.map(([, , id]) => id), mcu.map(movie => movie.id));
+    const sources = new Set();
+    for (const [, , id, content] of stops) {
+      const source = content.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
+      const expected = posters[id].file;
+      assert.equal(new URL(source, new URL(entry, site)).href, new URL(expected, site).href, id);
+      assert.match(expected, /^assets\/posters\/[a-z0-9-]+\.jpg$/, id);
+      assert.ok((await readFile(new URL(expected, published))).length, id);
+      sources.add(source);
+    }
+    assert.equal(sources.size, 38);
+    clickControl({mapMovie:'endgame'}, 'data-map-movie');
+    assert.equal(location.hash, '#movie/endgame/1');
+    assert.match(app.innerHTML, /id="film-title"[^>]*>Avengers: Endgame</);
+    assert.ok(app.innerHTML.includes(escapeHtml(stillsByFilm.endgame[0].url)), entry);
   }
   for (const file of ['movies.json','other-movies.json','assets.json','stills.json','mcu-map.css','mcu-map.js','mcu-crossings.js','guide-index.js','app.js','styles.css']) {
     assert.equal(await readFile(new URL('src/' + file, published), 'utf8'), await readFile(new URL('../src/' + file, import.meta.url), 'utf8'), file);
@@ -99,8 +116,8 @@ test('Portable presentation includes photographic scene references for every mov
   assert.doesNotMatch(html, /<script[^>]+src=["'][^"']*src\/app\.js/);
 });
 
-async function openPortable(hash = '') {
-  const html = await readFile(new URL('../Marvel-Atlas.html', import.meta.url), 'utf8');
+async function openPresentation(hash = '', page = new URL('../Marvel-Atlas.html', import.meta.url)) {
+  const html = await readFile(page, 'utf8');
   const app = {innerHTML: '', contains: () => true};
   const documentListeners = new Map();
   const windowListeners = new Map();
@@ -128,11 +145,11 @@ async function openPortable(hash = '') {
     const button = { dataset, hasAttribute: name => name === attribute };
     documentListeners.get('click')({target: {closest: () => button}, preventDefault() {}});
   }
-  return {app, location, document, documentListeners, windowListeners, clickControl};
+  return {html, app, location, document, documentListeners, windowListeners, clickControl};
 }
 
 test('Home is a menu with an addressable point for every released MCU film', async () => {
-  const {app, location, clickControl} = await openPortable();
+  const {app, location, clickControl} = await openPresentation();
   const links = new Set([...app.innerHTML.matchAll(/data-map-movie="([^"]+)"/g)].map(m => m[1]));
   assert.deepEqual([...links].sort(), mcu.map(m => m.id).sort());
   assert.match(app.innerHTML, /Avengers/i);
@@ -151,7 +168,7 @@ function timelineStops(html) {
 }
 
 test('All six phases share one timeline with a distinct matching poster in each clickable stop', async () => {
-  const { app } = await openPortable();
+  const { app } = await openPresentation();
   const html = app.innerHTML;
   assert.equal([...html.matchAll(/id="mcu-rail"/g)].length, 1);
   assert.match(html, /data-map-step="-1"/);
@@ -188,7 +205,7 @@ test('All six phases share one timeline with a distinct matching poster in each 
 });
 
 test('Story timeline starts with Steve Rogers and keeps the alternate worlds separate', async () => {
-  const { app, location, clickControl } = await openPortable('#timeline/story');
+  const { app, location, clickControl } = await openPresentation('#timeline/story');
   const html = app.innerHTML;
   assert.match(html, /id="mcu-rail"/);
   assert.match(html, /data-map-step="-1"/);
@@ -219,7 +236,7 @@ test('Story timeline starts with Steve Rogers and keeps the alternate worlds sep
 });
 
 test('A direct link starts inside Iron Man with a real frame and returns to the main map', async () => {
-  const {app, document, location, documentListeners, windowListeners} = await openPortable('#movie/iron-man/1');
+  const {app, document, location, documentListeners, windowListeners} = await openPresentation('#movie/iron-man/1');
   assert.match(document.title, /Iron Man/);
   assert.match(app.innerHTML, /<img[^>]+src="https:\/\//);
   assert.match(app.innerHTML, /Yinsen/);
