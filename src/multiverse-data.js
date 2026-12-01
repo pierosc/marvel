@@ -9,7 +9,6 @@ const doomsdayGuide = 'https://www.disneyplus.com/explore/articles/countdown-to-
 const futurePast = fox + 'x-men-days-of-future-past';
 const deadpoolCameos = 'https://au.variety.com/2024/film/features/shawn-levy-deadpool-and-wolverine-spoilers-cameos-16778/';
 const deadpoolScript = 'https://assets.debut.disney.com/documents/Deadpool_Book_Single_Pages.pdf';
-const venomCrossover = 'https://www.syfy.com/syfy-wire/spider-man-no-way-home-writers-explain-venom-mystery';
 const marvelTimeline = 'https://www.marvel.com/articles/movies/mcu-timeline-order-disney-plus';
 const marvelSeries = 'https://www.marvel.com/tv-shows/';
 const visionTrilogy = 'https://www.disneyplus.com/explore/articles/marvel-visionquest';
@@ -30,16 +29,6 @@ const routes = [
     summary: 'Tony Stark recluta al Peter del MCU. Mysterio revela su identidad y los tres Spider-Man se encuentran.',
     films: ['civil-war', 'homecoming', 'far-from-home', 'no-way-home', 'brand-new-day'],
     singles: ['no-way-home', 'brand-new-day']
-  },
-  {
-    id: 'sony-venom', label: 'Sony · Venom', color: '#b3c8dc',
-    summary: 'Eddie convive con el simbionte y visita brevemente el MCU en las escenas de créditos.',
-    films: ['venom', 'venom-carnage', 'venom-last-dance']
-  },
-  {
-    id: 'spiderverse', label: 'Spider-Verse · Miles Morales', color: '#70dbee',
-    summary: 'Miles conoce a otros Spider-Man y desafía las reglas de la Sociedad Araña.',
-    films: ['into-spider-verse', 'across-spider-verse']
   },
   {
     id: 'avengers', label: 'Avengers · Saga del Infinito', color: '#78dfc1',
@@ -98,13 +87,8 @@ const routes = [
   },
   {
     id: 'mcu-street', label: 'Daredevil y los héroes urbanos', color: '#f5a898', connected: false,
-    summary: 'Matt Murdock, Frank Castle, Clint Barton y Maya Lopez se enfrentan al crimen de Nueva York y a Kingpin.',
-    films: ['daredevil', 'the-punisher', 'hawkeye', 'echo', 'daredevil-born-again']
-  },
-  {
-    id: 'mcu-fury', label: 'Nick Fury y los Skrull', color: '#adc5a2',
-    summary: 'Fury regresa a la Tierra para detener una infiltración skrull y se reencuentra con Talos.',
-    films: ['secret-invasion']
+    summary: 'Matt Murdock y Frank Castle combaten el crimen de Nueva York. Clint Barton se alía con Kate Bishop.',
+    films: ['daredevil', 'the-punisher', 'hawkeye']
   },
   {
     id: 'mcu-loki', label: 'Loki y la AVT', color: '#91d2aa',
@@ -137,11 +121,6 @@ const routes = [
     films: ['x-men-first-class', 'days-of-future-past', 'x-men-apocalypse', 'dark-phoenix']
   },
   {
-    id: 'wolverine', label: 'Wolverine de Fox', color: '#e7b36d',
-    summary: 'Las aventuras de Logan exploran su pasado y su retiro en Japón.',
-    films: ['wolverine-origins', 'the-wolverine']
-  },
-  {
     id: 'logan', label: 'El futuro de Logan', color: '#c39e82',
     summary: 'En 2029, un Logan envejecido protege a Laura. Ambos son relevantes para Deadpool & Wolverine.',
     films: ['logan']
@@ -152,19 +131,9 @@ const routes = [
     films: ['deadpool', 'deadpool-2', 'deadpool-wolverine']
   },
   {
-    id: 'new-mutants', label: 'Los nuevos mutantes', color: '#b4a3c6',
-    summary: 'Un grupo de jóvenes mutantes intenta escapar de una instalación que los mantiene aislados.',
-    films: ['new-mutants']
-  },
-  {
     id: 'fantastic-four-fox', label: 'Cuatro Fantásticos · Fox', color: '#9aacfd',
     summary: 'El equipo de 2005 descubre sus poderes y se enfrenta a la amenaza que trae Silver Surfer.',
     films: ['fantastic-four-2005', 'silver-surfer']
-  },
-  {
-    id: 'fantastic-four-2015', label: 'Cuatro Fantásticos · 2015', color: '#a8b3de',
-    summary: 'Un reinicio vuelve a contar el origen del equipo con otro reparto.',
-    films: ['fantastic-four-2015']
   },
   {
     id: 'blade', label: 'Blade', color: '#fa8a92',
@@ -280,7 +249,6 @@ const specialEdges = [
   { from: 'spider-man-3', to: 'no-way-home', kind: 'crossover', label: 'Llega Peter de Tobey Maguire', source: spiderCrossover },
   { from: 'amazing-spider-man-2', to: 'no-way-home', kind: 'crossover', label: 'Llega Peter de Andrew Garfield', source: spiderCrossover },
   { from: 'far-from-home', to: 'no-way-home', kind: 'crossover', label: 'El hechizo de Doctor Strange abre el cruce', source: spiderCrossover },
-  { from: 'venom-carnage', to: 'no-way-home', kind: 'crossover', label: 'Eddie Brock pasa brevemente al MCU durante los créditos', source: venomCrossover },
   { from: 'no-way-home', to: 'brand-new-day', kind: 'continuity', label: 'Continúa el Peter de Tom Holland' },
   { from: 'iron-man-2', to: 'avengers', kind: 'continuity', label: 'Tony Stark se incorpora al equipo', source: doomsdayGuide },
   { from: 'thor', to: 'avengers', kind: 'continuity', label: 'Thor se une a los Avengers para detener a Loki', source: doomsdayGuide },
@@ -305,16 +273,12 @@ const specialEdges = [
   { from: 'falcon-winter-soldier', to: 'thunderbolts', kind: 'continuity', label: 'Bucky y John Walker regresan con los Nuevos Avengers', source: doomsdayGuide },
   { from: 'black-widow', to: 'hawkeye', kind: 'continuity', label: 'Yelena busca a Clint por la muerte de Natasha', source: marvelSeries + 'hawkeye/1' },
   { from: 'endgame', to: 'hawkeye', kind: 'continuity', label: 'Clint queda marcado por su pasado como Ronin', source: marvelSeries + 'hawkeye/1' },
-  { from: 'hawkeye', to: 'echo', kind: 'continuity', label: 'Maya rompe con Fisk y vuelve a su comunidad', source: marvelSeries + 'echo/1' },
-  { from: 'echo', to: 'daredevil-born-again', kind: 'continuity', label: 'La vuelta de Kingpin encamina su enfrentamiento con Matt', source: marvelSeries + 'daredevil-born-again/1' },
-  { from: 'daredevil', to: 'daredevil-born-again', kind: 'continuity', label: 'Matt Murdock y Wilson Fisk reanudan su enfrentamiento', source: marvelSeries + 'daredevil-born-again/1' },
   { from: 'daredevil', to: 'the-punisher', kind: 'continuity', label: 'Frank Castle continúa la historia iniciada en Daredevil', source: marvelSeries + 'the-punisher/1' },
   { from: 'the-punisher', to: 'brand-new-day', kind: 'crossover', label: 'Frank Castle se cruza con Peter Parker', source: 'https://dev.sonypictures.com/movies/spidermanbrandnewday' },
   { from: 'daredevil', to: 'she-hulk', kind: 'crossover', label: 'Matt Murdock y Jennifer Walters se conocen', source: marvelSeries + 'she-hulk-attorney-at-law/1' },
   { from: 'incredible-hulk', to: 'she-hulk', kind: 'context', label: 'Bruce Banner ayuda a Jennifer Walters a entender sus poderes', source: marvelSeries + 'she-hulk-attorney-at-law/1' },
   { from: 'captain-marvel', to: 'the-marvels', kind: 'continuity', label: 'Carol Danvers vuelve junto a Monica Rambeau', source: 'https://www.marvel.com/movies/the-marvels' },
   { from: 'ms-marvel', to: 'the-marvels', kind: 'continuity', label: 'Kamala Khan forma equipo con Carol y Monica', source: 'https://www.marvel.com/movies/the-marvels' },
-  { from: 'captain-marvel', to: 'secret-invasion', kind: 'context', label: 'Nick Fury y Talos se conocieron en la visita de Carol', source: marvelSeries + 'secret-invasion/1' },
   { from: 'wakanda-forever', to: 'ironheart', kind: 'continuity', label: 'Riri Williams regresa a Chicago después de Wakanda', source: marvelSeries + 'ironheart/1' },
   { from: 'x-men-last-stand', to: 'days-of-future-past', kind: 'crossover', label: 'Los X-Men de la línea original envían a Logan a 1973', source: futurePast },
   { from: 'x-men-first-class', to: 'days-of-future-past', kind: 'crossover', label: 'Dos generaciones de X-Men coinciden por el viaje de 1973', source: futurePast },

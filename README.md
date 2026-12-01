@@ -13,7 +13,7 @@ Arrastra el mapa con el botón izquierdo del mouse o con el dedo. Usa la rueda p
 - El orden de estreno comienza con *Iron Man* y permite saltar directamente a cualquiera de las seis fases. [Ver los estrenos](https://pierosc.github.io/marvel/#timeline)
 - El orden de la historia empieza con Steve Rogers en la Segunda Guerra Mundial. Las portadas muestran en qué época sucede cada aventura. Las historias de Deadpool y de los Cuatro Fantásticos tienen tramos propios. [Ver la cronología narrativa](https://pierosc.github.io/marvel/#timeline/story)
 
-La selección reúne 69 películas y 16 fichas de series o temporadas relacionadas con sus historias, como *WandaVision*, *Loki*, *Agatha All Along*, *Ms. Marvel* y *Daredevil: Born Again*. La animación incluida corresponde a *Spider-Verse* y *What If…?*.
+La selección reúne 60 películas y 13 fichas de series o temporadas relacionadas con sus historias, como *WandaVision*, *Loki*, *Agatha All Along* y *Ms. Marvel*. La animación incluida corresponde a *What If…?*.
 
 ## GitHub Pages
 

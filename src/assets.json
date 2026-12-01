@@ -403,14 +403,6 @@
       "url": "https://japanposter.co.uk/cdn/shop/files/IMG_6923.jpg?v=1718245762",
       "source": "https://japanposter.co.uk/products/spiderman-original-release-japanese-movie-poster-2002-b2-size-51-x-73cm-e214"
     },
-    "venom": {
-      "title": "Venom",
-      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venom_onesheet_1400x2100_0.jpg?itok=1I2LVyst",
-      "source": "https://www.sonypictures.com/movies/venom",
-      "year": 2018,
-      "file": "assets/posters/venom.jpg",
-      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venom_onesheet_1400x2100_0.jpg?itok=1I2LVyst"
-    },
     "spider-man-into-the-spider-verse": {
       "title": "Spider-Man: Into the Spider-Verse",
       "url": "https://www.popmovee.com/uploads/1/9/6/2/19626163/spider-man-into-the-spider-verse-movie-2018-poster1_1_orig.jpg",
@@ -520,38 +512,6 @@
       "file": "assets/posters/avengers-doomsday.jpg",
       "fileSource": "https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_final_poster_53e86aac.jpeg?region=370,0,560,730&width=420"
     },
-    "venom-carnage": {
-      "title": "Venom: Let There Be Carnage",
-      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venomlettherebecarnage_onesheet_1400x2100.jpg?itok=L-1lbMYu",
-      "source": "https://www.sonypictures.com/movies/venomlettherebecarnage",
-      "year": 2021,
-      "file": "assets/posters/venom-carnage.jpg",
-      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venomlettherebecarnage_onesheet_1400x2100.jpg?itok=L-1lbMYu"
-    },
-    "venom-last-dance": {
-      "title": "Venom: The Last Dance",
-      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venomthelastdance_onesheet_1400x2100_rating.jpg?itok=FaJYCWE4",
-      "source": "https://www.sonypictures.com/movies/venomthelastdance",
-      "year": 2024,
-      "file": "assets/posters/venom-last-dance.jpg",
-      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/venomthelastdance_onesheet_1400x2100_rating.jpg?itok=FaJYCWE4"
-    },
-    "into-spider-verse": {
-      "title": "Spider-Man: Into the Spider-Verse",
-      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spidermanintothespiderverse_onesheet_1400x2100_2026.jpg?itok=C7PWnY6k",
-      "source": "https://www.sonypictures.com/movies/spidermanintothespiderverse",
-      "year": 2018,
-      "file": "assets/posters/into-spider-verse.jpg",
-      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spidermanintothespiderverse_onesheet_1400x2100_2026.jpg?itok=C7PWnY6k"
-    },
-    "across-spider-verse": {
-      "title": "Spider-Man: Across the Spider-Verse",
-      "url": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spidermanacrossthespiderverse_onesheet_1400x2100_2026.jpg?itok=VxkNuB00",
-      "source": "https://www.sonypictures.com/movies/spidermanacrossthespiderverse",
-      "year": 2023,
-      "file": "assets/posters/across-spider-verse.jpg",
-      "fileSource": "https://www.sonypictures.com/sites/default/files/styles/max_860x460/public/title-key-art/spidermanacrossthespiderverse_onesheet_1400x2100_2026.jpg?itok=VxkNuB00"
-    },
     "wandavision": {
       "title": "WandaVision",
       "url": "https://lumiere-a.akamaihd.net/v1/images/br_digital_payoff_keyart_v3_lg_44751099.jpeg?width=380",
@@ -616,22 +576,6 @@
       "file": "assets/posters/she-hulk.jpg",
       "fileSource": "https://lumiere-a.akamaihd.net/v1/images/shehulk_payoff_1-sheet_litho_rgb_7ae85577.jpeg?width=380"
     },
-    "secret-invasion": {
-      "title": "Secret Invasion",
-      "url": "https://lumiere-a.akamaihd.net/v1/images/secretinvasion_teaser_digital_ka_v8b_lg_79a1fa00.jpeg?width=380",
-      "source": "https://press.disneyplus.com/media-kits/secret-invasion",
-      "year": 2023,
-      "file": "assets/posters/secret-invasion.jpg",
-      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/secretinvasion_teaser_digital_ka_v8b_lg_79a1fa00.jpeg?width=380"
-    },
-    "echo": {
-      "title": "Echo",
-      "url": "https://lumiere-a.akamaihd.net/v1/images/echo_teaser_digital_ka_v4_lg_93bc3b27.jpeg?width=380",
-      "source": "https://press.disneyplus.com/media-kits/echo",
-      "year": 2024,
-      "file": "assets/posters/echo.jpg",
-      "fileSource": "https://lumiere-a.akamaihd.net/v1/images/echo_teaser_digital_ka_v4_lg_93bc3b27.jpeg?width=380"
-    },
     "agatha-all-along": {
       "title": "Agatha All Along",
       "url": "https://lumiere-a.akamaihd.net/v1/images/agatha_all_along_digital_ka_payoff_v4_lg_d6651e8e.jpeg?width=380",
@@ -655,14 +599,6 @@
       "year": 2015,
       "file": "assets/posters/daredevil.jpg",
       "fileSource": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/a618e383-9f93-4bc2-9dda-39efd40eebb7/compose?format=jpeg&width=380"
-    },
-    "daredevil-born-again": {
-      "title": "Daredevil: Born Again",
-      "url": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/3C4E700D1954C432B282378F71D90743A2E2BEB4041136CEBDD23F8C656A7D4A/compose?format=jpeg&width=380",
-      "source": "https://www.disneyplus.com/explore/articles/daredevil-born-again-season-2",
-      "year": 2025,
-      "file": "assets/posters/daredevil-born-again.jpg",
-      "fileSource": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/3C4E700D1954C432B282378F71D90743A2E2BEB4041136CEBDD23F8C656A7D4A/compose?format=jpeg&width=380"
     },
     "the-punisher": {
       "title": "Marvel's The Punisher",

@@ -90,36 +90,6 @@
     "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
   },
   {
-    "id": "wolverine-origins",
-    "title": "X-Men Orígenes: Wolverine",
-    "originalTitle": "X-Men Origins: Wolverine",
-    "year": 2009,
-    "phase": 0,
-    "universe": "xmen",
-    "saga": "Wolverine · línea original",
-    "chronology": 1979,
-    "era": "Principalmente 1979",
-    "tagline": "Antes del héroe, existió un arma.",
-    "synopsis": "La historia de James Logan recorre su relación con Victor Creed y su paso por una unidad militar de operaciones especiales. Tras intentar abandonar la violencia, Logan acepta un procedimiento que recubre su esqueleto de adamantium. La búsqueda de venganza termina revelando las manipulaciones del programa Arma X.",
-    "moments": [
-      "Logan y Victor combaten juntos durante décadas.",
-      "Stryker transforma a Logan con adamantium.",
-      "Una bala de adamantium borra parte de sus recuerdos."
-    ],
-    "connection": "Explica la amnesia de Logan y ofrece una versión temprana de Wade Wilson, diferente de la continuidad posterior de Deadpool.",
-    "characters": [
-      "Wolverine",
-      "Victor Creed",
-      "William Stryker",
-      "Kayla Silverfox",
-      "Wade Wilson"
-    ],
-    "color": "#bd9051",
-    "wikiTitle": "X-Men_Origins:_Wolverine",
-    "source": "https://en.wikipedia.org/wiki/X-Men_Origins:_Wolverine",
-    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
-  },
-  {
     "id": "x-men-first-class",
     "title": "X-Men: Primera generación",
     "originalTitle": "X-Men: First Class",
@@ -147,36 +117,6 @@
     "color": "#e1c148",
     "wikiTitle": "X-Men:_First_Class",
     "source": "https://en.wikipedia.org/wiki/X-Men:_First_Class",
-    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
-  },
-  {
-    "id": "the-wolverine",
-    "title": "Wolverine: Inmortal",
-    "originalTitle": "The Wolverine",
-    "year": 2013,
-    "phase": 0,
-    "universe": "xmen",
-    "saga": "Wolverine · línea original",
-    "chronology": 2013,
-    "era": "Después de La batalla final",
-    "tagline": "Incluso un inmortal puede perderlo todo.",
-    "synopsis": "Atormentado por la muerte de Jean, Logan viaja a Japón para despedirse de un hombre al que salvó durante la guerra. Allí queda atrapado en una lucha familiar por poder y herencia. Cuando su capacidad de curación empieza a fallar, debe elegir cómo vivir con su dolor.",
-    "moments": [
-      "Logan vuelve a encontrarse con la familia Yashida.",
-      "Su factor curativo queda debilitado.",
-      "Combate al Samurai de Plata y recupera su voluntad de vivir."
-    ],
-    "connection": "La escena final reúne a Logan con Xavier y Magneto ante la amenaza que desemboca en Days of Future Past.",
-    "characters": [
-      "Wolverine",
-      "Mariko Yashida",
-      "Yukio",
-      "Viper",
-      "Ichirō Yashida"
-    ],
-    "color": "#b84948",
-    "wikiTitle": "The_Wolverine_(film)",
-    "source": "https://en.wikipedia.org/wiki/The_Wolverine_(film)",
     "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
   },
   {
@@ -360,36 +300,6 @@
     "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
   },
   {
-    "id": "new-mutants",
-    "title": "Los nuevos mutantes",
-    "originalTitle": "The New Mutants",
-    "year": 2020,
-    "phase": 0,
-    "universe": "xmen",
-    "saga": "Nuevos mutantes",
-    "chronology": 2020,
-    "era": "Época no precisada",
-    "tagline": "El miedo también tiene superpoderes.",
-    "synopsis": "Cinco adolescentes mutantes permanecen aislados en una instalación que promete ayudarlos a controlar sus poderes. Dani descubre que las pesadillas de sus compañeros cobran forma y que el centro oculta un propósito mucho más oscuro. Para escapar, deberán confiar entre sí y enfrentarse a sus propios traumas.",
-    "moments": [
-      "Dani llega al centro dirigido por la doctora Reyes.",
-      "El grupo descubre su conexión con la corporación Essex.",
-      "Los jóvenes se unen contra el Oso Demonio y abandonan la instalación."
-    ],
-    "connection": "Es una historia lateral de la franquicia X-Men; su fecha y su encaje exacto entre las otras películas no están fijados.",
-    "characters": [
-      "Dani Moonstar",
-      "Rahne Sinclair",
-      "Illyana Rasputin",
-      "Sam Guthrie",
-      "Roberto da Costa"
-    ],
-    "color": "#719398",
-    "wikiTitle": "The_New_Mutants_(film)",
-    "source": "https://en.wikipedia.org/wiki/The_New_Mutants_(film)",
-    "chronologyNote": "La franquicia contiene una línea original, una línea alterada en 1973 y futuros alternativos; el orden es orientativo."
-  },
-  {
     "id": "spider-man-2002",
     "title": "Spider-Man",
     "originalTitle": "Spider-Man",
@@ -540,156 +450,6 @@
     "chronologyNote": "Fechas narrativas orientativas; esta continuidad es independiente del MCU."
   },
   {
-    "id": "into-spider-verse",
-    "title": "Spider-Man: Un nuevo universo",
-    "originalTitle": "Spider-Man: Into the Spider-Verse",
-    "year": 2018,
-    "phase": 0,
-    "universe": "spiderverse",
-    "saga": "Spider-Verse",
-    "chronology": 2018,
-    "era": "Tierra de Miles Morales",
-    "tagline": "Cualquiera puede llevar la máscara.",
-    "synopsis": "Miles Morales recibe poderes arácnidos y presencia la muerte del Spider-Man de su mundo. Un experimento de Kingpin trae a Nueva York a héroes de otras realidades. Para devolverlos a casa y salvar a su ciudad, Miles debe dejar de imitar a los demás y descubrir su propia manera de ser Spider-Man.",
-    "moments": [
-      "El colisionador reúne a varios héroes arácnidos.",
-      "Miles descubre que su tío Aaron es el Merodeador.",
-      "Acepta sus poderes y detiene a Kingpin."
-    ],
-    "connection": "Presenta a Miles, Gwen y el multiverso animado; sus vínculos continúan en Across the Spider-Verse.",
-    "characters": [
-      "Miles Morales",
-      "Gwen Stacy",
-      "Peter B. Parker",
-      "Kingpin",
-      "Aaron Davis"
-    ],
-    "color": "#d94b79",
-    "wikiTitle": "Spider-Man:_Into_the_Spider-Verse",
-    "source": "https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse",
-    "chronologyNote": "Fechas narrativas orientativas; esta continuidad es independiente del MCU."
-  },
-  {
-    "id": "across-spider-verse",
-    "title": "Spider-Man: A través del Spider-Verso",
-    "originalTitle": "Spider-Man: Across the Spider-Verse",
-    "year": 2023,
-    "phase": 0,
-    "universe": "spiderverse",
-    "saga": "Spider-Verse",
-    "chronology": 2019,
-    "era": "Después de Un nuevo universo",
-    "tagline": "Nadie debería escribir tu destino.",
-    "synopsis": "Miles vuelve a encontrarse con Gwen y descubre una organización de héroes arácnidos que protege el multiverso. Miguel O’Hara considera inevitables ciertas tragedias, pero Miles se niega a aceptar ese destino. Mientras la Mancha se vuelve más peligrosa, su intento de volver a casa lo lleva a la realidad equivocada.",
-    "moments": [
-      "La Mancha convierte su resentimiento en una amenaza dimensional.",
-      "Miles rechaza el sacrificio que Miguel considera necesario.",
-      "Acaba en la Tierra-42, donde otra versión suya es el Merodeador."
-    ],
-    "connection": "Termina con una historia abierta que prepara Beyond the Spider-Verse; esa secuela no forma parte de los resúmenes estrenados.",
-    "characters": [
-      "Miles Morales",
-      "Gwen Stacy",
-      "Miguel O’Hara",
-      "La Mancha",
-      "Hobie Brown"
-    ],
-    "color": "#ab68dd",
-    "wikiTitle": "Spider-Man:_Across_the_Spider-Verse",
-    "source": "https://en.wikipedia.org/wiki/Spider-Man:_Across_the_Spider-Verse",
-    "chronologyNote": "Fechas narrativas orientativas; esta continuidad es independiente del MCU."
-  },
-  {
-    "id": "venom",
-    "title": "Venom",
-    "originalTitle": "Venom",
-    "year": 2018,
-    "phase": 0,
-    "universe": "sony",
-    "saga": "Venom",
-    "chronology": 2018,
-    "era": "Inicio de la saga Venom",
-    "tagline": "Dos voces dentro del mismo héroe.",
-    "synopsis": "El periodista Eddie Brock investiga a una corporación que experimenta con organismos extraterrestres. Uno de esos simbiontes se une a él y le concede una fuerza brutal a cambio de compartir su cuerpo. Eddie y Venom deben aprender a colaborar para impedir una invasión que su propio anfitrión ha ayudado a descubrir.",
-    "moments": [
-      "Eddie se convierte en el huésped de Venom.",
-      "La Fundación Vida intenta traer más simbiontes a la Tierra.",
-      "Eddie y Venom detienen a Riot."
-    ],
-    "connection": "Inicia la relación entre Eddie y Venom y presenta a Cletus Kasady para la siguiente película.",
-    "characters": [
-      "Eddie Brock",
-      "Venom",
-      "Anne Weying",
-      "Carlton Drake",
-      "Riot"
-    ],
-    "color": "#718591",
-    "wikiTitle": "Venom_(2018_film)",
-    "source": "https://en.wikipedia.org/wiki/Venom_(2018_film)",
-    "chronologyNote": "Las películas de Sony no forman una cronología narrativa única; el orden de cada saga se interpreta por separado."
-  },
-  {
-    "id": "venom-carnage",
-    "title": "Venom: Carnage liberado",
-    "originalTitle": "Venom: Let There Be Carnage",
-    "year": 2021,
-    "phase": 0,
-    "universe": "sony",
-    "saga": "Venom",
-    "chronology": 2021,
-    "era": "Después de Venom",
-    "tagline": "La convivencia puede ser monstruosa.",
-    "synopsis": "Eddie intenta convivir con Venom mientras entrevista al asesino Cletus Kasady. Un encuentro entre ambos da origen a Carnage, un simbionte que comparte la violencia de su huésped. Separados por sus propias discusiones, Eddie y Venom deben reconciliarse para frenar a una amenaza que los supera.",
-    "moments": [
-      "Kasady obtiene un simbionte y escapa de prisión.",
-      "Eddie y Venom se separan por sus desacuerdos.",
-      "Se reúnen para enfrentar a Carnage y Shriek."
-    ],
-    "connection": "La escena final desplaza a Eddie al MCU; No Way Home muestra su regreso y deja un fragmento del simbionte.",
-    "characters": [
-      "Eddie Brock",
-      "Venom",
-      "Cletus Kasady",
-      "Carnage",
-      "Shriek"
-    ],
-    "color": "#b84746",
-    "wikiTitle": "Venom:_Let_There_Be_Carnage",
-    "source": "https://en.wikipedia.org/wiki/Venom:_Let_There_Be_Carnage",
-    "chronologyNote": "Las películas de Sony no forman una cronología narrativa única; el orden de cada saga se interpreta por separado."
-  },
-  {
-    "id": "venom-last-dance",
-    "title": "Venom: El último baile",
-    "originalTitle": "Venom: The Last Dance",
-    "year": 2024,
-    "phase": 0,
-    "universe": "sony",
-    "saga": "Venom",
-    "chronology": 2024,
-    "era": "Después de Carnage liberado",
-    "tagline": "El final exige soltar a alguien.",
-    "synopsis": "Eddie y Venom son perseguidos por fuerzas militares y criaturas enviadas por Knull, el creador de los simbiontes. Su vínculo contiene la clave capaz de liberar a esa entidad. La huida los conduce a un laboratorio secreto, donde deben elegir entre su supervivencia compartida y la seguridad del mundo.",
-    "moments": [
-      "Los cazadores de Knull rastrean el vínculo de Eddie y Venom.",
-      "El enfrentamiento alcanza una instalación militar secreta.",
-      "Venom se sacrifica para destruir a los cazadores."
-    ],
-    "connection": "Cierra la trilogía de Eddie Brock con una despedida y deja abierta la amenaza de Knull.",
-    "characters": [
-      "Eddie Brock",
-      "Venom",
-      "Rex Strickland",
-      "Teddy Payne",
-      "Knull"
-    ],
-    "color": "#4aa6b6",
-    "wikiTitle": "Venom:_The_Last_Dance",
-    "source": "https://en.wikipedia.org/wiki/Venom:_The_Last_Dance",
-    "chronologyNote": "Las películas de Sony no forman una cronología narrativa única; el orden de cada saga se interpreta por separado."
-  },
-  {
     "id": "blade",
     "title": "Blade",
     "originalTitle": "Blade",
@@ -836,36 +596,6 @@
     "color": "#8badd1",
     "wikiTitle": "Fantastic_Four:_Rise_of_the_Silver_Surfer",
     "source": "https://en.wikipedia.org/wiki/Fantastic_Four:_Rise_of_the_Silver_Surfer",
-    "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
-  },
-  {
-    "id": "fantastic-four-2015",
-    "title": "Los 4 Fantásticos (2015)",
-    "originalTitle": "Fantastic Four",
-    "year": 2015,
-    "phase": 0,
-    "universe": "classics",
-    "saga": "Fantastic Four · Josh Trank",
-    "chronology": 2015,
-    "era": "Continuidad independiente",
-    "tagline": "Cruzar el límite transforma para siempre.",
-    "synopsis": "Un grupo de jóvenes científicos construye un dispositivo para viajar a otra dimensión. Una expedición precipitada termina en un accidente que altera sus cuerpos y deja a Victor atrás. Cuando las autoridades quieren convertirlos en armas, los supervivientes deben reunirse y detener la amenaza surgida del mundo que descubrieron.",
-    "moments": [
-      "El viaje a la Dimensión Cero termina en una catástrofe.",
-      "Los supervivientes son estudiados por el ejército.",
-      "El equipo combate a un Victor transformado."
-    ],
-    "connection": "Es un reinicio independiente de las películas de 2005 y 2007 y de The Fantastic Four: First Steps.",
-    "characters": [
-      "Reed Richards",
-      "Sue Storm",
-      "Johnny Storm",
-      "Ben Grimm",
-      "Victor von Doom"
-    ],
-    "color": "#718b9c",
-    "wikiTitle": "Fantastic_Four_(2015_film)",
-    "source": "https://en.wikipedia.org/wiki/Fantastic_Four_(2015_film)",
     "chronologyNote": "Colección de adaptaciones independientes. El año sirve como referencia de estreno salvo que la historia indique otra época; no implica continuidad compartida."
   },
   {

@@ -18,7 +18,7 @@
       "La llegada de Frank Castle enfrenta a Matt a una idea opuesta de la justicia.",
       "Fisk usa sus contactos para volver a tomar el control y pone a prueba a Matt."
     ],
-    "connection": "Presenta las versiones de Matt Murdock, Wilson Fisk y Frank Castle que reaparecen en las historias de Nueva York del MCU, incluida Daredevil: Born Again.",
+    "connection": "Presenta a Matt Murdock, Wilson Fisk y Frank Castle en las historias de Nueva York del MCU.",
     "source": "https://www.disneyplus.com/browse/entity-b03f0bdc-ebd5-44df-a16a-1a180a88873a",
     "color": "#d85859"
   },
@@ -41,7 +41,7 @@
       "La investigación lleva a Frank hasta un antiguo compañero de guerra.",
       "Frank protege a Amy y regresa al conflicto que había intentado dejar atrás."
     ],
-    "connection": "Desarrolla al Frank Castle presentado en Daredevil. Jon Bernthal retoma el papel en Daredevil: Born Again y Spider-Man: Brand New Day.",
+    "connection": "Desarrolla al Frank Castle presentado en Daredevil. Jon Bernthal retoma el papel en Spider-Man: Brand New Day.",
     "source": "https://www.disneyplus.com/browse/entity-bbe154ae-af21-49dd-8129-90077e61c991",
     "color": "#a9b2bd"
   },
@@ -190,29 +190,6 @@
     "color": "#ae91ef"
   },
   {
-    "id": "echo",
-    "title": "Echo",
-    "originalTitle": "Echo",
-    "year": 2024,
-    "chronology": 2025.4,
-    "era": "Después de Hawkeye",
-    "universe": "mcu",
-    "saga": "Héroes de Nueva York",
-    "kind": "series",
-    "episodes": 5,
-    "tagline": "Maya regresa al lugar que dejó atrás para desafiar a Fisk.",
-    "synopsis": "Perseguida por la organización de Wilson Fisk, Maya Lopez vuelve a Oklahoma. Su familia y la historia de su pueblo choctaw la ayudan a entender el legado que había dejado atrás. Cuando Fisk intenta recuperar su lealtad, Maya elige qué relación quiere tener con él y con su comunidad.",
-    "characters": ["Maya Lopez", "Wilson Fisk", "Chula", "Bonnie", "Henry Lopez", "Matt Murdock"],
-    "moments": [
-      "Maya abandona Nueva York y regresa a su comunidad en Oklahoma.",
-      "Al reencontrarse con su familia, Maya empieza a comprender el vínculo con sus antepasadas.",
-      "Fisk vuelve a Nueva York y considera entrar en política."
-    ],
-    "connection": "Continúa a Maya después de Hawkeye y muestra un paso hacia la carrera política de Fisk en Daredevil: Born Again.",
-    "source": "https://press.disneyplus.com/media-kits/echo",
-    "color": "#b96b64"
-  },
-  {
     "id": "she-hulk",
     "title": "She-Hulk: Defensora de héroes",
     "originalTitle": "She-Hulk: Attorney at Law",
@@ -282,29 +259,6 @@
     "color": "#d87578"
   },
   {
-    "id": "secret-invasion",
-    "title": "Invasión secreta",
-    "originalTitle": "Secret Invasion",
-    "year": 2023,
-    "chronology": 2026.38,
-    "era": "Después del Blip · décadas después de Capitana Marvel",
-    "universe": "mcu",
-    "saga": "Saga del Multiverso",
-    "kind": "series",
-    "episodes": 6,
-    "tagline": "Nick Fury descubre una conspiración de infiltrados skrull.",
-    "synopsis": "Nick Fury regresa a la Tierra cuando una facción skrull usa sus disfraces para provocar una crisis internacional. Talos y su hija G’iah se ven involucrados en el conflicto desde posiciones diferentes. Fury tiene que confrontar las consecuencias de una promesa que le hizo al pueblo skrull décadas antes.",
-    "characters": ["Nick Fury", "Talos", "G’iah", "Gravik", "Sonya Falsworth", "Maria Hill"],
-    "moments": [
-      "Fury y Talos investigan una operación para enfrentar a distintas potencias.",
-      "Gravik usa el resentimiento por la promesa incumplida para ganar apoyo.",
-      "G’iah enfrenta a Gravik mientras Fury intenta evitar una guerra abierta."
-    ],
-    "connection": "Retoma la relación de Fury con los skrull que comenzó en Capitana Marvel y desarrolla el conflicto del pueblo desplazado.",
-    "source": "https://press.disneyplus.com/media-kits/secret-invasion",
-    "color": "#76bd96"
-  },
-  {
     "id": "agatha-all-along",
     "title": "Agatha en todas partes",
     "originalTitle": "Agatha All Along",
@@ -326,29 +280,6 @@
     "connection": "Retoma Westview, a Agatha y a los hijos de Wanda. La búsqueda de los hermanos vuelve a aparecer en VisionQuest.",
     "source": "https://thewaltdisneycompany.com/news/a-magical-look-at-the-making-of-agatha-all-along-with-kathryn-hahn-and-jac-schaeffer/",
     "color": "#ae85d8"
-  },
-  {
-    "id": "daredevil-born-again",
-    "title": "Daredevil: Born Again",
-    "originalTitle": "Daredevil: Born Again",
-    "year": 2025,
-    "chronology": 2026.9,
-    "era": "Después de Echo · dos temporadas estrenadas",
-    "universe": "mcu",
-    "saga": "Héroes de Nueva York",
-    "kind": "series",
-    "seasons": 2,
-    "tagline": "Fisk llega a la alcaldía y Matt vuelve a ponerse la máscara.",
-    "synopsis": "Matt Murdock intenta ejercer su profesión lejos de la máscara, mientras Wilson Fisk gana poder político en Nueva York. El alcalde convierte a los justicieros en objetivo de su campaña. Matt se ve obligado a buscar aliados para resistir mientras Fisk endurece su control de la ciudad.",
-    "characters": ["Matt Murdock", "Wilson Fisk", "Vanessa Fisk", "Karen Page", "Frank Castle", "Jessica Jones"],
-    "moments": [
-      "Fisk se lanza a la política y Matt intenta trabajar solo como abogado.",
-      "Matt vuelve a actuar como Daredevil y se reencuentra con Frank Castle.",
-      "La ofensiva de Fisk contra los justicieros empuja a Matt y a sus aliados a resistir."
-    ],
-    "connection": "Reúne al Matt y al Fisk de la serie original y retoma la ambición política mostrada en Echo.",
-    "source": "https://www.disneyplus.com/explore/articles/daredevil-born-again-season-2",
-    "color": "#d34d55"
   },
   {
     "id": "visionquest",

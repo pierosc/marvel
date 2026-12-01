@@ -3,8 +3,6 @@ export const universes = [
   { id: 'mcu', name: 'Universo Marvel', short: 'MCU', color: '#ef3340', description: 'De una armadura en una cueva a las fronteras del multiverso.' },
   { id: 'xmen', name: 'X-Men', short: 'X-Men', color: '#e9bc51', description: 'Mutantes, futuros alternativos y la lucha por pertenecer.' },
   { id: 'spiderman', name: 'Spider-Man', short: 'Spider-Man', color: '#ed4356', description: 'Las historias de Peter Parker de Sam Raimi y Marc Webb.' },
-  { id: 'spiderverse', name: 'Spider-Verse', short: 'Spider-Verse', color: '#bb79ee', description: 'Miles Morales descubre que cualquiera puede llevar la máscara.' },
-  { id: 'sony', name: 'Universo Sony', short: 'Sony', color: '#b3bbc9', description: 'Simbiontes, antihéroes y otros rincones del mundo arácnido.' },
   { id: 'classics', name: 'Otros universos', short: 'Clásicos', color: '#f69b59', description: 'Blade, los Cuatro Fantásticos y las adaptaciones independientes.' }
 ];
 const storyOrder = item => item.storyOrder ?? (item.timeKind ? Infinity : item.chronology);
