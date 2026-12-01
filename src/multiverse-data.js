@@ -316,8 +316,47 @@ const firstGroupCenter = 70;
 const headingToLane = 96;
 const laneToHeading = 94;
 const laneSpacing = 112;
+const collapsedGroupSpacing = 84;
 const highlightById = new Map(highlights.map(node => [node.id, node]));
 const assignedFilms = new Set(routes.flatMap(route => route.films));
+
+function layoutGroups(groups, collapsedGroups) {
+  let groupCenter = firstGroupCenter;
+  let lastCenter = firstGroupCenter;
+  const positioned = groups.map(group => {
+    const y = groupCenter;
+    const lanes = collapsedGroups?.has(group.id) ? [] : group.lanes.map((lane, index) => ({
+      ...lane, y: y + headingToLane + index * laneSpacing
+    }));
+    const lastLane = lanes.at(-1);
+    lastCenter = lastLane?.y ?? y;
+    groupCenter = lastCenter + (lastLane ? laneToHeading : collapsedGroupSpacing);
+    return { ...group, y, lanes };
+  });
+  return {
+    groups: positioned,
+    lanes: positioned.flatMap(group => group.lanes),
+    height: lastCenter + laneToHeading
+  };
+}
+
+export function foldMultiverseGraph(graph, collapsedGroups) {
+  if (!graph.groups.some(group => collapsedGroups.has(group.id))) return graph;
+
+  const layout = layoutGroups(graph.groups, collapsedGroups);
+  const laneById = new Map(layout.lanes.map(lane => [lane.id, lane]));
+  const nodes = graph.nodes.flatMap(node => {
+    const lane = laneById.get(node.lane);
+    return lane ? [{ ...node, y: lane.y }] : [];
+  });
+  const visibleIds = new Set(nodes.map(node => node.id));
+  return {
+    ...graph,
+    ...layout,
+    nodes,
+    edges: graph.edges.filter(edge => visibleIds.has(edge.from) && visibleIds.has(edge.to))
+  };
+}
 
 export function createMultiverseGraph(movies) {
   const screened = movies.filter(movie => movie.universe !== 'animation' || movie.id === 'what-if');
@@ -333,19 +372,14 @@ export function createMultiverseGraph(movies) {
     films: unassigned
   });
 
-  const groups = [];
-  let groupCenter = firstGroupCenter;
-  for (const group of routeGroups) {
-    const groupRoutes = available.filter(route => route.group === group.id);
-    if (!groupRoutes.length) continue;
-    const groupLanes = groupRoutes.map((route, index) => ({
-      ...route, y: groupCenter + headingToLane + index * laneSpacing,
-      color: group.color, connected: route.connected ?? true
-    }));
-    groups.push({ ...group, y: groupCenter, lanes: groupLanes });
-    groupCenter = groupLanes.at(-1).y + laneToHeading;
-  }
-  const lanes = groups.flatMap(group => group.lanes);
+  const groups = routeGroups.map(group => ({
+    ...group,
+    lanes: available.filter(route => route.group === group.id).map(route => ({
+      ...route, color: group.color, connected: route.connected ?? true
+    }))
+  })).filter(group => group.lanes.length);
+  const layout = layoutGroups(groups);
+  const { lanes } = layout;
   const nodes = lanes.flatMap(lane => lane.films.map(id => {
     const movie = movieById.get(id);
     return {
@@ -370,13 +404,11 @@ export function createMultiverseGraph(movies) {
   }
 
   return {
+    ...layout,
     width: axis.width,
-    height: lanes.at(-1).y + 94,
     ticks: axis.ticks,
     initialX: axis.initialX,
     initialFocusX: axis.initialFocusX,
-    groups,
-    lanes,
     nodes,
     edges: [...edgesByEndpoints.values()]
   };
