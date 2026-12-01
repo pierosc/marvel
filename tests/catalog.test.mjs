@@ -128,8 +128,10 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
     assert.equal(app.querySelector('.mv-header, .mv-intro, .mv-details'), null);
     const movieNodes = [...app.querySelectorAll('#mcu-rail button[data-map-movie]')];
     assert.deepEqual(movieNodes.map(node => node.dataset.mapMovie).sort(), all.map(movie => movie.id).sort());
-    const legend = [...app.querySelectorAll('.mv-priority-legend li[data-priority]')];
-    assert.deepEqual(legend.map(item => [item.dataset.priority, item.textContent.trim()]), Object.entries(doomsdayLevels));
+    const priorityControls = [...app.querySelectorAll('.mv-priority-legend button[data-priority-control]')];
+    assert.deepEqual(priorityControls.map(item => [item.dataset.priorityControl, item.textContent.trim()]),
+      Object.entries(doomsdayLevels));
+    assert.ok(priorityControls.every(button => button.getAttribute('aria-pressed') === 'false'));
     for (const node of movieNodes) {
       const id = node.dataset.mapMovie;
       const priority = getDoomsdayPriority(id);
@@ -141,13 +143,21 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
     }
     assert.equal(app.querySelector('[data-multiverse-node="avengers-doomsday"]').dataset.priority, undefined);
     const lanes = [...app.querySelectorAll('#mcu-rail .mv-lane[data-lane]')];
+    const headings = [...app.querySelectorAll('#mcu-rail .mv-earth-group[data-earth-group]')];
+    assert.deepEqual([...new Set(lanes.map(lane => lane.dataset.earthGroup))],
+      headings.map(heading => heading.dataset.earthGroup));
     assert.ok(lanes.every(lane => lane.querySelector('.mv-lane-summary')?.textContent.trim()));
     for (const lane of lanes) {
       const button = lane.querySelector('.mv-lane-earth-trigger');
       assert.equal(button?.dataset.earthLane, lane.dataset.lane);
       const description = app.ownerDocument.getElementById(button.getAttribute('aria-describedby'));
       assert.ok(description?.textContent.trim(), lane.dataset.lane + ' has an accessible Earth label');
+      const heading = headings.find(item => item.dataset.earthGroup === lane.dataset.earthGroup);
+      assert.equal(lane.closest('section')?.getAttribute('aria-labelledby'), heading?.id);
     }
+    const mcuLanes = lanes.filter(lane => lane.dataset.earthGroup === 'earth-616');
+    assert.ok(['mcu-spider', 'avengers', 'mcu-magic'].every(id => mcuLanes.some(lane => lane.dataset.lane === id)));
+    assert.equal(new Set(mcuLanes.map(lane => lane.style.getPropertyValue('--lane-color'))).size, 1);
     const removedLanes = ['sony-others', 'ghost-rider', 'punisher', 'standalones', 'sony-venom',
       'spiderverse', 'mcu-fury', 'wolverine', 'new-mutants', 'fantastic-four-2015'];
     assert.ok(!lanes.some(lane => removedLanes.includes(lane.dataset.lane)));
@@ -157,6 +167,8 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
     }
     const noWayHome = '#mcu-rail button[data-map-movie="no-way-home"]';
     assert.equal(app.querySelectorAll(noWayHome).length, 1, 'the crossover has one shared poster');
+    assert.equal(app.querySelector(noWayHome).style.top,
+      app.querySelector('.mv-lane[data-lane="mcu-spider"]').parentElement.style.top);
     const paths = [...app.querySelectorAll('#mcu-rail path[data-to="no-way-home"][data-kind="crossover"]')];
     for (const id of ['amazing-spider-man-2', 'far-from-home', 'spider-man-3']) {
       assert.ok(paths.some(path => path.dataset.from === id), id + ' reaches the same No Way Home stop');
@@ -166,6 +178,12 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
     assert.ok(app.querySelector('#mcu-rail path[data-to="avengers-doomsday"][data-kind="announced"][data-from="fantastic-four-first-steps"]'));
     assert.ok(app.querySelector('#mcu-rail path[data-to="avengers-doomsday"][data-kind="announced"][data-from="deadpool-wolverine"]'));
     assert.equal(await checkPosters(app, entry), Object.values(posters).filter(poster => poster.file).length);
+    const optional = 'button[data-priority-control="optional"]';
+    await clickControl(optional);
+    assert.equal(app.querySelector(optional).getAttribute('aria-pressed'), 'true');
+    assert.equal(app.querySelector('.multiverse-map').dataset.highlightPriority, 'optional');
+    assert.equal(app.querySelector(noWayHome).dataset.priorityEmphasis, 'muted');
+    assert.ok(app.querySelector('.mv-node[data-priority="optional"][data-priority-emphasis="highlighted"]'));
     await clickControl(noWayHome);
     assert.equal(location.hash, '#movie/no-way-home/1');
     assert.equal(app.querySelector('#film-title').textContent, mcu.find(film => film.id === 'no-way-home').title);
@@ -176,6 +194,10 @@ test('Both Pages URLs hydrate the prerendered multiverse and open No Way Home', 
     await clickControl('[data-action="timeline"]');
     assert.equal(location.hash, '#multiverse');
     assert.equal(app.ownerDocument.activeElement, app.querySelector(noWayHome));
+    assert.equal(app.querySelector('.multiverse-map').dataset.highlightPriority, 'optional');
+    await clickControl(optional);
+    assert.equal(app.querySelector(optional).getAttribute('aria-pressed'), 'false');
+    assert.equal(app.querySelector('.multiverse-map').dataset.highlightPriority, undefined);
 
     await clickControl('[data-action="timeline"]');
     assert.equal(location.hash, '#timeline');

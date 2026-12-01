@@ -231,36 +231,51 @@ function useMapTooltip(railRef, zoom) {
     onPointerLeave: () => leave(active.trigger)
   }, priority && h('span', { className: 'mv-tooltip-film', 'aria-hidden': true }, item.title),
     priority ? h('strong', null, item.text) : item.text,
-    priority && h('span', null, item.reason));
+    priority && h('span', null, item.reason),
+    !priority && item.summary && h('span', { className: 'mv-tooltip-route-summary' }, item.summary));
   return { triggerProps, tooltip };
 }
 
-function LaneLabels({ graph, mapTooltip }) {
-  return graph.lanes.map(lane => {
-    const earth = getLaneEarth(lane.id);
-    return h('div', { className: 'mv-lane-row', key: lane.id, style: { top: lane.y } },
-      h('div', { className: 'mv-lane', 'data-lane': lane.id, style: { '--lane-color': lane.color } },
-        earth ? h('button', {
-          className: 'mv-lane-earth-trigger',
-          type: 'button',
-          'data-earth-lane': lane.id,
-          ...mapTooltip.triggerProps({ type: 'earth', id: lane.id, text: earth })
-        }, h('strong', null, lane.label), h('span', { className: 'mv-lane-info', 'aria-hidden': true }, 'i')) :
-          h('strong', null, lane.label),
-        earth && h('span', { id: tooltipId('earth', lane.id) + '-description', hidden: true }, earth),
-        lane.summary && h('span', { className: 'mv-lane-summary' }, lane.summary)
-      )
+function LaneLabel({ lane, mapTooltip }) {
+  const earth = getLaneEarth(lane.id);
+  return h('div', { className: 'mv-lane-row', style: { top: lane.y } },
+    h('div', { className: 'mv-lane', 'data-lane': lane.id, 'data-earth-group': lane.group,
+      style: { '--lane-color': lane.color } },
+      earth ? h('button', {
+        className: 'mv-lane-earth-trigger',
+        type: 'button',
+        'data-earth-lane': lane.id,
+        ...mapTooltip.triggerProps({ type: 'earth', id: lane.id, text: earth, summary: lane.summary })
+      }, h('strong', null, lane.label), h('span', { className: 'mv-lane-info', 'aria-hidden': true }, 'i')) :
+        h('strong', null, lane.label),
+      earth && h('span', { id: tooltipId('earth', lane.id) + '-description', hidden: true }, earth),
+      lane.summary && h('span', { className: 'mv-lane-summary' }, lane.summary)
+    )
+  );
+}
+
+function LaneLabels({ groups, mapTooltip }) {
+  return groups.map(group => {
+    const heading = 'mv-earth-group-' + group.id;
+    return h('section', { key: group.id, 'aria-labelledby': heading },
+      h('div', { className: 'mv-earth-group-row', style: { top: group.y, '--lane-color': group.color } },
+        h('h2', { id: heading, className: 'mv-earth-group', 'data-earth-group': group.id }, group.label)
+      ),
+      group.lanes.map(lane => h(LaneLabel, { key: lane.id, lane, mapTooltip }))
     );
   });
 }
 
-function MapNode({ graph, node, movie, poster, scenes, index, mapTooltip, onSelect }) {
+function MapNode({ graph, node, movie, poster, scenes, index, mapTooltip, activePriority, onSelect }) {
   const label = node.label || movie?.title;
   const title = movie?.title || label;
   const date = node.timeLabel ?? node.year;
   const series = movie?.kind === 'series';
   const priority = movie && !series ? getDoomsdayPriority(movie.id) : undefined;
   const priorityLabel = priority && doomsdayLevels[priority.level];
+  const emphasis = activePriority && priority
+    ? priority.level === activePriority ? 'highlighted' : 'muted'
+    : undefined;
   const milestone = node.id === crossoverId ? 'crossover' : node.status;
   const photos = !poster && scenes?.filter(scene => scene.url && scene.source);
   const image = poster || (photos?.length ? { url: photos[0].url, fallbackUrl: photos[1]?.url } : undefined);
@@ -272,6 +287,7 @@ function MapNode({ graph, node, movie, poster, scenes, index, mapTooltip, onSele
     'data-multiverse-node': node.id,
     'data-media-kind': movie ? (series ? 'series' : 'film') : undefined,
     'data-priority': priority?.level,
+    'data-priority-emphasis': emphasis,
     'data-time-kind': node.timeKind,
     'data-story-time': node.timeYear,
     'data-lane': node.lane,
@@ -296,12 +312,27 @@ function MapNode({ graph, node, movie, poster, scenes, index, mapTooltip, onSele
   );
 }
 
-function PriorityLegend() {
-  return h('section', { className: 'mv-priority-legend', 'aria-label': 'Prioridad de las películas rumbo a Doomsday' },
+function PriorityLegend({ selected, preview, onPreview, onSelect }) {
+  return h('section', {
+    className: 'mv-priority-legend', 'aria-label': 'Resaltar películas por prioridad rumbo a Doomsday',
+    onKeyDown: event => {
+      if (event.key === 'Escape') onSelect(null);
+    }
+  },
     h('h2', null, 'Rumbo a Doomsday'),
     h('ul', null, Object.entries(doomsdayLevels).map(([level, label]) =>
       h('li', { key: level, 'data-priority': level },
-        h('span', { className: 'mv-priority-swatch', 'aria-hidden': true }), label)
+        h('button', {
+          type: 'button', 'data-priority-control': level, 'aria-controls': 'mcu-rail',
+          'aria-pressed': selected === level,
+          'data-preview': preview === level ? '' : undefined,
+          onPointerEnter: event => {
+            if (event.pointerType === 'mouse') onPreview(level);
+          },
+          onPointerLeave: () => onPreview(null),
+          onClick: () => onSelect(level)
+        }, h('span', { className: 'mv-priority-swatch', 'aria-hidden': true }), label)
+      )
     ))
   );
 }
@@ -360,12 +391,18 @@ function Tools({ graph, menu, scrollable, zoomControls, onPan, onLane, onJump, o
           h('button', { type: 'button', 'data-action': 'full', onClick: onFullscreen }, 'Pantalla completa')
         ),
         h(Legend, { graph }),
-        h('ul', { className: 'mv-route-menu', 'aria-label': 'Ir a una ruta' },
-          graph.lanes.map(lane =>
-            h('li', { key: lane.id },
-              h('button', {
-                type: 'button', 'data-multiverse-lane-jump': lane.id, onClick: () => onLane(lane)
-              }, h('i', { 'aria-hidden': true, style: { '--lane-color': lane.color } }), lane.label)
+        graph.groups.map(group =>
+          h('section', { className: 'mv-route-group', key: group.id, 'data-earth-group': group.id,
+            style: { '--lane-color': group.color } },
+            h('h3', null, group.label),
+            h('ul', { className: 'mv-route-menu', 'aria-label': group.label },
+              group.lanes.map(lane =>
+                h('li', { key: lane.id },
+                  h('button', {
+                    type: 'button', 'data-multiverse-lane-jump': lane.id, onClick: () => onLane(lane)
+                  }, lane.label)
+                )
+              )
             )
           )
         )
@@ -514,7 +551,8 @@ function indexGraph(movies) {
   };
 }
 
-export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPosition, initialZoom, onOpenMovie, onOpenIndex, onOpenTimeline, onFullscreen }) {
+export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPosition, initialZoom,
+  selectedPriority, onPriorityChange, onOpenMovie, onOpenIndex, onOpenTimeline, onFullscreen }) {
   const rail = useRef(null);
   const stage = useRef(null);
   const content = useRef(null);
@@ -527,6 +565,8 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
   const mapTooltip = useMapTooltip(rail, zoom);
   const canScroll = useScrollControls(rail, stage);
   const [showDoomsday, setShowDoomsday] = useState(false);
+  const [previewPriority, setPreviewPriority] = useState(null);
+  const activePriority = previewPriority ?? selectedPriority;
   const posters = assets.posters || {};
 
   useLayoutEffect(() => {
@@ -595,7 +635,13 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
     else if (node.id === doomsdayId) setShowDoomsday(true);
   }
 
-  return h('main', { id: 'content', className: 'multiverse-map', tabIndex: -1, 'aria-label': 'Mapa del multiverso' },
+  function selectPriority(level) {
+    setPreviewPriority(null);
+    onPriorityChange(level === selectedPriority ? null : level);
+  }
+
+  return h('main', { id: 'content', className: 'multiverse-map', tabIndex: -1,
+    'aria-label': 'Mapa del multiverso', 'data-highlight-priority': activePriority ?? undefined },
     h(Tools, {
       graph, menu, scrollable: canScroll, zoomControls, onPan: moveMap,
       onLane: fromMenu(jumpToLane), onJump: fromMenu(id => focusNode(rail.current, id)),
@@ -626,18 +672,19 @@ export function MultiverseMap({ movies, assets = {}, stills = {}, hasSavedPositi
             }))
           ),
           h(Connections, { graph }),
-          h(LaneLabels, { graph, mapTooltip }),
+          h(LaneLabels, { groups: graph.groups, mapTooltip }),
           graph.nodes.map((node, index) => {
             const id = filmId(node);
             return h(MapNode, {
               key: node.id, graph, node, index, movie: graph.movieById.get(id),
-              poster: posters[id], scenes: stills[id], mapTooltip, onSelect: selectNode
+              poster: posters[id], scenes: stills[id], mapTooltip, activePriority, onSelect: selectNode
             });
           })
         )
       )
     ),
-    h(PriorityLegend),
+    h(PriorityLegend, { selected: selectedPriority, preview: previewPriority,
+      onPreview: setPreviewPriority, onSelect: selectPriority }),
     mapTooltip.tooltip,
     showDoomsday && h(DoomsdayDialog, {
       graph, onClose: () => setShowDoomsday(false),

@@ -13,135 +13,149 @@ const marvelTimeline = 'https://www.marvel.com/articles/movies/mcu-timeline-orde
 const marvelSeries = 'https://www.marvel.com/tv-shows/';
 const visionTrilogy = 'https://www.disneyplus.com/explore/articles/marvel-visionquest';
 
+const routeGroups = [
+  { id: 'earth-96283', label: 'Tierra-96283', color: '#c5a09c' },
+  { id: 'earth-120703', label: 'Tierra-120703', color: '#99bcc9' },
+  { id: 'earth-616', label: 'Tierra-616 · MCU', color: '#8db8a7' },
+  { id: 'avt', label: 'AVT · Fuera del tiempo', color: '#b6b49e' },
+  { id: 'earth-828', label: 'Tierra-828', color: '#9bb9cf' },
+  { id: 'multiverse', label: 'Multiverso', color: '#baabca' },
+  { id: 'earth-10005', label: 'Tierra-10005 y ramas de Fox', color: '#b4a1c6' },
+  { id: 'earth-121698', label: 'Tierra-121698', color: '#a6b7c8' },
+  { id: 'earth-26320', label: 'Tierra-26320', color: '#bfa797' },
+  { id: 'earth-701306', label: 'Tierra-701306', color: '#be9fa7' },
+  { id: 'other', label: 'Otras continuidades', color: '#a9b5bc' }
+];
+
 const routes = [
   {
-    id: 'raimi', label: 'Tobey Maguire', color: '#ff8177',
+    id: 'raimi', label: 'Tobey Maguire', group: 'earth-96283',
     summary: 'El Peter de Sam Raimi afronta al Duende Verde, al Doctor Octopus y al Hombre de Arena.',
     films: ['spider-man-2002', 'spider-man-2', 'spider-man-3']
   },
   {
-    id: 'webb', label: 'Andrew Garfield', color: '#71ccfa',
+    id: 'webb', label: 'Andrew Garfield', group: 'earth-120703',
     summary: 'El Peter de Marc Webb investiga a Oscorp y pierde a Gwen Stacy.',
     films: ['amazing-spider-man', 'amazing-spider-man-2']
   },
   {
-    id: 'mcu-spider', label: 'Tom Holland', color: '#ffca70',
+    id: 'mcu-spider', label: 'Tom Holland', group: 'earth-616',
     summary: 'Tony Stark recluta al Peter del MCU. Mysterio revela su identidad y los tres Spider-Man se encuentran.',
     films: ['civil-war', 'homecoming', 'far-from-home', 'no-way-home', 'brand-new-day'],
     singles: ['no-way-home', 'brand-new-day']
   },
   {
-    id: 'avengers', label: 'Avengers · Saga del Infinito', color: '#78dfc1',
+    id: 'avengers', label: 'Avengers · Saga del Infinito', group: 'earth-616',
     summary: 'Los Avengers se forman, se enfrentan a Ultrón y reúnen las Gemas para revertir la victoria de Thanos.',
     films: ['avengers', 'age-of-ultron', 'infinity-war', 'endgame']
   },
   {
-    id: 'mcu-iron', label: 'Iron Man', color: '#ff965d',
+    id: 'mcu-iron', label: 'Iron Man', group: 'earth-616',
     summary: 'Tony Stark construye una armadura y decide qué hacer con el poder de su tecnología.',
     films: ['iron-man', 'iron-man-2', 'iron-man-3']
   },
   {
-    id: 'mcu-cap', label: 'Capitán América y aliados', color: '#79abbc',
+    id: 'mcu-cap', label: 'Capitán América y aliados', group: 'earth-616',
     summary: 'Steve y Bucky afrontan el legado de Hydra. Sam toma el escudo y Yelena se une a los Nuevos Avengers.',
     films: ['first-avenger', 'winter-soldier', 'black-widow', 'falcon-winter-soldier', 'brave-new-world', 'thunderbolts']
   },
   {
-    id: 'mcu-asgard', label: 'Thor y Asgard', color: '#b9a6ec',
+    id: 'mcu-asgard', label: 'Thor y Asgard', group: 'earth-616',
     summary: 'Thor pasa de aspirar al trono a defender a los supervivientes de Asgard.',
     films: ['thor', 'dark-world', 'ragnarok', 'love-thunder']
   },
   {
-    id: 'mcu-guardians', label: 'Guardianes de la Galaxia', color: '#b6d67a',
+    id: 'mcu-guardians', label: 'Guardianes de la Galaxia', group: 'earth-616',
     summary: 'Un grupo de fugitivos se convierte en familia a lo largo de tres aventuras cósmicas.',
     films: ['guardians', 'guardians-2', 'guardians-3']
   },
   {
-    id: 'mcu-quantum', label: 'Ant-Man · Reino Cuántico', color: '#ff918f',
+    id: 'mcu-quantum', label: 'Ant-Man · Reino Cuántico', group: 'earth-616',
     summary: 'Scott y Hope exploran el Reino Cuántico hasta enfrentarse allí a Kang.',
     films: ['ant-man', 'ant-man-wasp', 'quantumania']
   },
   {
-    id: 'mcu-marvels', label: 'Capitana Marvel y las Marvels', color: '#93b7fb',
+    id: 'mcu-marvels', label: 'Capitana Marvel y las Marvels', group: 'earth-616',
     summary: 'Carol recupera su pasado y después forma equipo con Monica Rambeau y Kamala Khan.',
     films: ['captain-marvel', 'ms-marvel', 'the-marvels'], singles: ['ms-marvel']
   },
   {
-    id: 'mcu-wakanda', label: 'Wakanda y Talokan', color: '#b287e8',
+    id: 'mcu-wakanda', label: 'Wakanda y Talokan', group: 'earth-616',
     summary: 'T’Challa abre Wakanda al mundo. Shuri asume su legado cuando aparece Namor.',
     films: ['black-panther', 'wakanda-forever', 'ironheart']
   },
   {
-    id: 'mcu-magic', label: 'Doctor Strange · Multiverso', color: '#f0c57a',
+    id: 'mcu-magic', label: 'Doctor Strange · Multiverso', group: 'earth-616',
     summary: 'Strange aprende las artes místicas y después atraviesa realidades con América Chávez.',
     films: ['doctor-strange', 'multiverse-madness']
   },
   {
-    id: 'mcu-world', label: 'Otras historias del MCU', color: '#a9bccf', connected: false,
+    id: 'mcu-world', label: 'Otras historias del MCU', group: 'earth-616', connected: false,
     summary: 'Hulk, Shang-Chi y los Eternos protagonizan historias independientes. Jennifer Walters se convierte en She-Hulk.',
     films: ['incredible-hulk', 'shang-chi', 'eternals', 'she-hulk']
   },
   {
-    id: 'mcu-wanda', label: 'Wanda, Agatha y Visión', color: '#ed99aa', connected: false,
+    id: 'mcu-wanda', label: 'Wanda, Agatha y Visión', group: 'earth-616', connected: false,
     summary: 'Westview reúne a Wanda, Visión y Agatha. La bruja recorre la Senda de las Brujas y Visión busca su pasado.',
     films: ['wandavision', 'agatha-all-along', 'visionquest']
   },
   {
-    id: 'mcu-street', label: 'Daredevil y los héroes urbanos', color: '#f5a898', connected: false,
+    id: 'mcu-street', label: 'Daredevil y los héroes urbanos', group: 'earth-616', connected: false,
     summary: 'Matt Murdock y Frank Castle combaten el crimen de Nueva York. Clint Barton se alía con Kate Bishop.',
     films: ['daredevil', 'the-punisher', 'hawkeye']
   },
   {
-    id: 'mcu-loki', label: 'Loki y la AVT', color: '#91d2aa',
+    id: 'mcu-loki', label: 'Loki y la AVT', group: 'avt',
     summary: 'Una variante de Loki escapa en Nueva York. La Autoridad de Variación Temporal existe fuera del calendario ordinario.',
     films: ['loki-s1', 'loki-s2']
   },
   {
-    id: 'mcu-variants', label: 'What If…? · Realidades alternativas', color: '#d9a7da',
+    id: 'mcu-variants', label: 'What If…? · Realidades alternativas', group: 'multiverse',
     summary: 'El Vigilante observa mundos donde decisiones distintas cambian el destino de los héroes.',
     films: ['what-if']
   },
   {
-    id: 'fantastic-four-828', label: 'Cuatro Fantásticos · Tierra-828', color: '#8bc9fb',
+    id: 'fantastic-four-828', label: 'Cuatro Fantásticos · Tierra-828', group: 'earth-828',
     summary: 'Reed, Sue, Johnny y Ben protegen un mundo retrofuturista. Es la familia anunciada para Doomsday.',
     films: ['fantastic-four-first-steps']
   },
   {
-    id: 'doomsday', label: 'Avengers: Doomsday', color: '#d9ec80',
+    id: 'doomsday', label: 'Avengers: Doomsday', group: 'multiverse',
     summary: 'Avengers, Nuevos Avengers, X-Men, Wakanda, Talokan y los Cuatro Fantásticos están anunciados.',
     films: ['avengers-doomsday']
   },
   {
-    id: 'xmen-original', label: 'X-Men · Línea original', color: '#d3a7ff',
+    id: 'xmen-original', label: 'X-Men · Línea original', group: 'earth-10005',
     summary: 'Xavier y Magneto se enfrentan por el futuro de los mutantes hasta la amenaza de los Centinelas.',
     films: ['x-men', 'x2', 'x-men-last-stand']
   },
   {
-    id: 'xmen-revised', label: 'X-Men · Pasado reescrito', color: '#c995ef', connected: false,
+    id: 'xmen-revised', label: 'X-Men · Pasado reescrito', group: 'earth-10005', connected: false,
     summary: 'Primera generación presenta a los jóvenes Xavier y Magneto. El viaje de 1973 cambia su futuro.',
     films: ['x-men-first-class', 'days-of-future-past', 'x-men-apocalypse', 'dark-phoenix']
   },
   {
-    id: 'logan', label: 'El futuro de Logan', color: '#c39e82',
+    id: 'logan', label: 'El futuro de Logan', group: 'earth-10005',
     summary: 'En 2029, un Logan envejecido protege a Laura. Ambos son relevantes para Deadpool & Wolverine.',
     films: ['logan']
   },
   {
-    id: 'deadpool', label: 'Deadpool', color: '#f49ba6',
+    id: 'deadpool', label: 'Deadpool', group: 'earth-10005',
     summary: 'Wade se convierte en Deadpool, forma X-Force y acaba saltando entre realidades con Wolverine.',
     films: ['deadpool', 'deadpool-2', 'deadpool-wolverine']
   },
   {
-    id: 'fantastic-four-fox', label: 'Cuatro Fantásticos · Fox', color: '#9aacfd',
+    id: 'fantastic-four-fox', label: 'Cuatro Fantásticos · Fox', group: 'earth-121698',
     summary: 'El equipo de 2005 descubre sus poderes y se enfrenta a la amenaza que trae Silver Surfer.',
     films: ['fantastic-four-2005', 'silver-surfer']
   },
   {
-    id: 'blade', label: 'Blade', color: '#fa8a92',
+    id: 'blade', label: 'Blade', group: 'earth-26320',
     summary: 'El cazador de Wesley Snipes defiende a los humanos y se alía con los Nightstalkers.',
     films: ['blade', 'blade-2', 'blade-trinity']
   },
   {
-    id: 'daredevil', label: 'Daredevil y Elektra', color: '#df9aaf',
+    id: 'daredevil', label: 'Daredevil y Elektra', group: 'earth-701306',
     summary: 'Elektra conoce a Matt Murdock y continúa su historia en una película propia.',
     films: ['daredevil-2003', 'elektra']
   }
@@ -298,7 +312,9 @@ const specialEdges = [
   { from: 'fantastic-four-first-steps', to: 'avengers-doomsday', kind: 'announced', label: 'Los Cuatro Fantásticos de la Tierra-828', source: doomsdayDirectors }
 ];
 
-const laneStart = 94;
+const firstGroupCenter = 70;
+const headingToLane = 96;
+const laneToHeading = 94;
 const laneSpacing = 112;
 const highlightById = new Map(highlights.map(node => [node.id, node]));
 const assignedFilms = new Set(routes.flatMap(route => route.films));
@@ -312,25 +328,33 @@ export function createMultiverseGraph(movies) {
   })).filter(route => route.films.length);
   const unassigned = [...movieById.keys()].filter(id => !assignedFilms.has(id));
   if (unassigned.length) available.push({
-    id: 'more-films', label: 'Otras películas del catálogo', color: '#a9bccf', connected: false,
+    id: 'more-films', label: 'Otras películas del catálogo', group: 'other', connected: false,
     summary: 'Películas del catálogo que aún no tienen una conexión asignada.',
     films: unassigned
   });
 
-  const lanes = available.map((route, index) => ({
-    ...route, y: laneStart + index * laneSpacing, connected: route.connected ?? true
-  }));
-  const laneById = new Map(lanes.map(lane => [lane.id, lane]));
+  const groups = [];
+  let groupCenter = firstGroupCenter;
+  for (const group of routeGroups) {
+    const groupRoutes = available.filter(route => route.group === group.id);
+    if (!groupRoutes.length) continue;
+    const groupLanes = groupRoutes.map((route, index) => ({
+      ...route, y: groupCenter + headingToLane + index * laneSpacing,
+      color: group.color, connected: route.connected ?? true
+    }));
+    groups.push({ ...group, y: groupCenter, lanes: groupLanes });
+    groupCenter = groupLanes.at(-1).y + laneToHeading;
+  }
+  const lanes = groups.flatMap(group => group.lanes);
   const nodes = lanes.flatMap(lane => lane.films.map(id => {
     const movie = movieById.get(id);
-    const anchorLane = id === 'no-way-home' ? laneById.get('webb') ?? lane : lane;
     return {
       id, movieId: movie?.id, label: movie?.title, year: movie?.year,
       source: movie?.source,
       ...highlightById.get(id),
       lane: lane.id,
       ...axis.position(id),
-      y: anchorLane.y
+      y: lane.y
     };
   }));
 
@@ -351,6 +375,7 @@ export function createMultiverseGraph(movies) {
     ticks: axis.ticks,
     initialX: axis.initialX,
     initialFocusX: axis.initialFocusX,
+    groups,
     lanes,
     nodes,
     edges: [...edgesByEndpoints.values()]

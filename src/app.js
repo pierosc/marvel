@@ -57,6 +57,7 @@ export function App({ dataset, initialHash = '' }) {
   const [notes, setNotes] = useState(false);
   const [seen, setSeen] = useState([]);
   const [guide, setGuide] = useState(null);
+  const [selectedPriority, setSelectedPriority] = useState(null);
   const guideTrigger = useRef(null);
   const mapPositions = useRef({});
   const pendingFocus = useRef(null);
@@ -222,6 +223,7 @@ export function App({ dataset, initialHash = '' }) {
     ? h(MultiverseMap, {
       movies: films, assets, stills, hasSavedPosition: Boolean(mapPositions.current.multiverse),
       initialZoom: mapPositions.current.multiverse?.zoom ?? startPosition.zoom,
+      selectedPriority, onPriorityChange: setSelectedPriority,
       onOpenMovie: openMapFilm, onOpenIndex: openGuide,
       onOpenTimeline: () => switchMap('release'), onFullscreen: fullscreen
     })
